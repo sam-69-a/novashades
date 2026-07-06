@@ -1,0 +1,103 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Section } from "@/components/site/Section";
+import { site, services } from "@/lib/site";
+import { Phone, Mail, MessageCircle, MapPin } from "lucide-react";
+import { useState } from "react";
+
+const title = "Contact Nova Shades — Book a Free Site Survey in Kenya";
+const description = "Call, WhatsApp or request a free on-site survey. Nova Shades installs across Nairobi, Kiambu, Mombasa, Nakuru, Kisumu and beyond.";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: "/contact" },
+    ],
+    links: [{ rel: "canonical", href: "/contact" }],
+  }),
+  component: ContactPage,
+});
+
+function ContactPage() {
+  const [submitted, setSubmitted] = useState(false);
+  return (
+    <Section eyebrow="Contact" title="Let's build something exceptional" description="Reach us the way you prefer. We reply within one business hour, weekdays 8am\u20136pm.">
+      <div className="mt-14 grid gap-8 md:grid-cols-[1.1fr_1fr]">
+        <div className="rounded-2xl border border-white/10 bg-card p-8">
+          {submitted ? (
+            <div className="py-16 text-center">
+              <div className="text-3xl">\u2713</div>
+              <h3 className="mt-3 text-2xl font-bold">Thanks \u2014 we'll be in touch.</h3>
+              <p className="mt-2 text-muted-foreground">Your request is with our estimator team.</p>
+            </div>
+          ) : (
+            <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="space-y-4">
+              <h3 className="text-2xl font-bold">Book a free site survey</h3>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Full name" name="name" required />
+                <Field label="Phone" name="phone" type="tel" required />
+              </div>
+              <Field label="Email" name="email" type="email" required />
+              <div>
+                <label className="mb-1.5 block text-sm font-medium">Service</label>
+                <select className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary">
+                  {services.map(s => <option key={s.slug}>{s.name}</option>)}
+                </select>
+              </div>
+              <Field label="Site location" name="location" placeholder="e.g. Karen, Nairobi" />
+              <div>
+                <label className="mb-1.5 block text-sm font-medium">Project brief</label>
+                <textarea rows={4} className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" placeholder="Tell us about your project \u2014 number of cars, roofing preference, timeline\u2026" />
+              </div>
+              <button type="submit" className="w-full rounded-md bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-elevated hover:scale-[1.01] transition-transform">
+                Request survey
+              </button>
+              <p className="text-center text-xs text-muted-foreground">Prefer instant? <Link to="/estimator" className="text-primary underline">Try the estimator</Link></p>
+            </form>
+          )}
+        </div>
+
+        <div className="space-y-6">
+          <a href={site.phoneHref} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-6 transition-colors hover:border-primary/40">
+            <div className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary"><Phone className="h-5 w-5" /></div>
+            <div><div className="font-bold">Call us</div><div className="text-muted-foreground">{site.phone}</div></div>
+          </a>
+          <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-6 transition-colors hover:border-primary/40">
+            <div className="grid h-11 w-11 place-items-center rounded-lg bg-whatsapp/15 text-whatsapp"><MessageCircle className="h-5 w-5" /></div>
+            <div><div className="font-bold">WhatsApp</div><div className="text-muted-foreground">Instant chat with our team</div></div>
+          </a>
+          <a href={`mailto:${site.email}`} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-6 transition-colors hover:border-primary/40">
+            <div className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary"><Mail className="h-5 w-5" /></div>
+            <div><div className="font-bold">Email</div><div className="text-muted-foreground">{site.email}</div></div>
+          </a>
+          <div className="rounded-2xl border border-white/10 bg-card p-6">
+            <div className="flex items-start gap-4">
+              <div className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary"><MapPin className="h-5 w-5" /></div>
+              <div><div className="font-bold">Workshop</div><div className="text-muted-foreground">{site.address}</div></div>
+            </div>
+            <div className="mt-4 aspect-video overflow-hidden rounded-lg border border-white/10">
+              <iframe
+                title="Nova Shades location"
+                src="https://www.google.com/maps?q=Industrial+Area,+Nairobi&output=embed"
+                className="h-full w-full grayscale"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+function Field({ label, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) {
+  return (
+    <div>
+      <label className="mb-1.5 block text-sm font-medium">{label}</label>
+      <input {...props} className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" />
+    </div>
+  );
+}
