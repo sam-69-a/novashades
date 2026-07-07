@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Phone, MessageCircle, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { site } from "@/lib/site";
+import { Logo } from "@/components/site/Logo";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -18,11 +19,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-background/70 backdrop-blur-xl">
       <div className="container-x flex h-16 items-center justify-between md:h-20">
-        <Link to="/" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-md bg-primary text-primary-foreground font-display text-lg font-black">N</span>
-          <span className="font-display text-lg font-bold tracking-tight">
-            NOVA <span className="text-primary">SHADES</span>
-          </span>
+        <Link to="/" aria-label={site.name}>
+          <Logo />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">

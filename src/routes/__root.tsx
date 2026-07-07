@@ -51,8 +51,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-const title = "Nova Shades Solutions — Premium Car Shades, Carports & Tensile Structures in Kenya";
-const description = "Nova Shades designs, fabricates and installs premium car parking shades, cantilever carports, tensile structures, pergolas and shade sails across Kenya. Warranty-backed engineering.";
+const title = "Nova Shades & Fabricators — Car Shades, Fencing & Steel Fabrication in Kenya";
+const description = "Nova Shades & Fabricators designs, fabricates and installs premium car parking shades, tensile structures, clearview fencing, modern gates, doors, windows and balcony grills across Kenya.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({

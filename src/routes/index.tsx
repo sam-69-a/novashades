@@ -35,7 +35,7 @@ function Home() {
               <span className="bg-gradient-to-r from-primary to-white bg-clip-text text-transparent">engineered to last decades.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground md:text-xl">
-              We design, fabricate and install cantilever carports, tensile canopies and pergolas for Kenya's most demanding residential, commercial and institutional projects.
+              Nova Shades &amp; Fabricators designs, fabricates and installs cantilever carports, tensile canopies, clearview fencing, modern gates and balcony grills across Kenya.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/estimator" className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-elevated transition-transform hover:scale-[1.02]">
