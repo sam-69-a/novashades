@@ -8,7 +8,8 @@ const nav = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Portfolio" },
-  { to: "/estimator", label: "Cost Estimator" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/estimator", label: "Estimator" },
   { to: "/blog", label: "Journal" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
@@ -17,13 +18,14 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-white/5 bg-background/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-xl">
       <div className="container-x flex h-16 items-center justify-between md:h-20">
+        {/* Left-aligned logo + SEO tagline — the standard, most recognisable placement for brand and search snippets */}
         <Link to="/" aria-label={site.name}>
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {nav.map((item) => (
             <Link
               key={item.to}
@@ -48,14 +50,14 @@ export function Header() {
           >
             <MessageCircle className="h-4 w-4" /> Get Quote
           </a>
-          <button onClick={() => setOpen(!open)} className="rounded-md p-2 lg:hidden" aria-label="Toggle menu">
+          <button onClick={() => setOpen(!open)} className="rounded-md p-2 xl:hidden" aria-label="Toggle menu">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       {open && (
-        <div className="border-t border-white/5 lg:hidden">
+        <div className="border-t border-white/5 xl:hidden">
           <nav className="container-x flex flex-col gap-1 py-3">
             {nav.map((item) => (
               <Link

@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Check, Pencil, Save, X, ShieldCheck } from "lucide-react";
 import { Section } from "@/components/site/Section";
-import { services, site, shadePriceByCars, fencingPriceByType, fabricationPriceByType, type ServiceCategory } from "@/lib/site";
+import { services, site, faqs, type ServiceCategory, type CarPriceRow } from "@/lib/site";
+import { usePrices } from "@/lib/prices";
+import svcCantilever from "@/assets/svc-cantilever.jpg";
 
-const title = "Services — Shades, Fencing, Gates & Fabrication in Kenya | Nova Shades";
-const description = "Cantilever carports, tensile structures, clearview fencing, chainlink, wrought iron, modern gates, doors, windows and balcony grills. Design, fabrication and nationwide installation.";
+const title = "Car Shades, Fencing, Gates & Fabrication Services in Nairobi | Nova Shades";
+const description = "Cantilever & curved car shades, tensile structures, clearview fencing, chainlink, wrought iron, modern gates, doors, windows and balcony grills. Transparent Nairobi prices.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -14,36 +17,46 @@ export const Route = createFileRoute("/services")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: "/services" },
+      { property: "og:image", content: svcCantilever },
+      { name: "twitter:image", content: svcCantilever },
     ],
     links: [{ rel: "canonical", href: "/services" }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map(f => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }),
+    }],
   }),
   component: ServicesPage,
 });
 
 const categoryMeta: Record<ServiceCategory, { eyebrow: string; title: string; description: string }> = {
-  shade: {
-    eyebrow: "Shade & Canopy",
-    title: "Car shades, tensile & pergolas",
-    description: "Engineered shade for driveways, courtyards, walkways and rooftops.",
-  },
-  fencing: {
-    eyebrow: "Perimeter Security",
-    title: "Modern fencing solutions",
-    description: "Clearview anti-climb, concrete post & chainlink, and wrought iron picket \u2014 fabricated in Nairobi, installed nationwide.",
-  },
-  fabrication: {
-    eyebrow: "Steel & Aluminium",
-    title: "Gates, doors, windows & grills",
-    description: "Contemporary architectural fabrication for homes, apartments and commercial developments.",
-  },
+  shade: { eyebrow: "Shade & Canopy", title: "Car shades, tensile & pergolas", description: "Engineered shade for driveways, courtyards, walkways and rooftops in Nairobi." },
+  fencing: { eyebrow: "Perimeter Security", title: "Modern fencing solutions", description: "Clearview anti-climb, concrete post & chainlink, and wrought iron picket \u2014 fabricated in Nairobi." },
+  fabrication: { eyebrow: "Steel & Aluminium", title: "Gates, doors, windows & grills", description: "Contemporary architectural fabrication for homes, apartments and commercial developments." },
 };
 
 function ServicesPage() {
-  const categories: ServiceCategory[] = ["shade", "fencing", "fabrication"];
+  const prices = usePrices();
 
   return (
     <>
-      {categories.map((cat, idx) => {
+      <Section
+        eyebrow="Our services"
+        title="Car Shades, Fencing & Steel Fabrication in Nairobi"
+        description="Every Nova structure is designed, fabricated and installed in-house by our Nairobi team. Browse the full catalogue below."
+        h1
+        patterned
+      />
+
+      {(["shade", "fencing", "fabrication"] as ServiceCategory[]).map((cat, idx) => {
         const list = services.filter(s => s.category === cat);
         const meta = categoryMeta[cat];
         return (
@@ -54,92 +67,193 @@ function ServicesPage() {
             description={meta.description}
             className={idx % 2 === 1 ? "border-t border-white/5 bg-[oklch(0.13_0.04_258)]" : ""}
           >
-            <div className="mt-14 grid gap-6 md:grid-cols-2">
-              {list.map((s, i) => (
-                <div key={s.slug} className="group rounded-2xl border border-white/10 bg-card p-7 transition-all hover:border-primary/40">
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-display text-sm font-bold text-primary">0{i + 1}</span>
-                    <span className="text-xs text-muted-foreground">from KSh {s.from.toLocaleString()} {s.unit}</span>
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              {list.map((s) => (
+                <article key={s.slug} className="group overflow-hidden rounded-2xl border border-white/10 bg-card transition-all hover:border-primary/40">
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <img
+                      src={s.image}
+                      alt={`${s.name} \u2014 Nova Shades Nairobi`}
+                      loading="lazy" width={1024} height={640}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
                   </div>
-                  <h3 className="mt-3 text-2xl font-bold">{s.name}</h3>
-                  <p className="mt-2 text-muted-foreground">{s.blurb}</p>
-                  <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                    <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Engineered wind-load calculations</li>
-                    <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Certified welded steel structure</li>
-                    <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> 10-year structural warranty</li>
-                  </ul>
-                  <div className="mt-6 flex gap-3">
-                    <Link to="/estimator" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:scale-[1.02] transition-transform">
-                      Estimate <ArrowRight className="h-4 w-4" />
-                    </Link>
-                    <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10">
-                      WhatsApp us
-                    </a>
+                  <div className="p-7">
+                    <h3 className="text-2xl font-bold">{s.name}</h3>
+                    <p className="mt-2 text-muted-foreground">{s.blurb}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-foreground/80">{s.info}</p>
+                    <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                      <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Engineered wind-load calculations</li>
+                      <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Certified welded steel structure</li>
+                      <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Powder-coated finish, installed in Nairobi</li>
+                    </ul>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      <Link to="/estimator" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:scale-[1.02] transition-transform">
+                        Estimate <ArrowRight className="h-4 w-4" />
+                      </Link>
+                      <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10">
+                        WhatsApp us
+                      </a>
+                    </div>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </Section>
         );
       })}
 
-      {/* Transparent pricing tables */}
-      <Section eyebrow="Transparent pricing" title="Benchmarked Kenya market rates" description="Real prices, not vague ranges. Final quote confirmed after a free site survey." className="border-t border-white/5">
-        <div className="mt-12 grid gap-8 lg:grid-cols-3">
-          {/* Shades */}
-          <PriceTable
-            heading="Cantilever Car Shades"
-            subheading="HDPE, installed in Nairobi metro. Add ~35% for PVC waterproof."
-            rows={Object.entries(shadePriceByCars).map(([k, v]) => ({
-              label: `${k} car${+k > 1 ? "s" : ""}`,
-              price: `KSh ${v.toLocaleString()}`,
-            }))}
-          />
-          {/* Fencing */}
-          <PriceTable
-            heading="Fencing (per metre installed)"
-            subheading="All fencing is fabricated in-house and installed with concrete-set posts."
-            rows={Object.values(fencingPriceByType).map(f => ({
-              label: `${f.name}`,
-              price: `KSh ${f.perMeter.toLocaleString()}/m`,
-              hint: f.note,
-            }))}
-          />
-          {/* Fabrication */}
-          <PriceTable
-            heading="Gates, Doors, Windows & Grills"
-            subheading="Per m\u00b2 installed. Includes fabrication, primer, powder-coat and installation."
-            rows={Object.values(fabricationPriceByType).map(f => ({
-              label: f.name,
-              price: `KSh ${f.perM2.toLocaleString()}/m\u00b2`,
-              hint: f.note,
-            }))}
-          />
+      {/* Cantilever pricing table */}
+      <Section
+        eyebrow="Transparent pricing"
+        title="Cantilever Car Shade Prices in Nairobi"
+        description="Installed prices for 1\u20136 car cantilever shades. HDPE (90% UV, non-waterproof) and PVC (100% UV, waterproof)."
+        className="border-t border-white/5"
+      >
+        <PriceTableCars rows={prices.cantilever} admin={prices.admin} onSave={prices.updateCantilever} />
+      </Section>
+
+      {/* Curved pricing table */}
+      <Section
+        eyebrow="Premium curve"
+        title="Curved Car Shade Prices in Nairobi"
+        description="Curved shades cost slightly more than cantilever because the pre-bent steel arches take more fabrication time and precision."
+        className="border-t border-white/5 bg-[oklch(0.13_0.04_258)]"
+      >
+        <PriceTableCars rows={prices.curved} admin={prices.admin} onSave={prices.updateCurved} />
+      </Section>
+
+      {/* Fencing pricing */}
+      <Section eyebrow="Perimeter" title="Fencing prices per metre installed" className="border-t border-white/5">
+        <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-card">
+          <table className="w-full text-sm">
+            <thead className="bg-white/5 text-left text-xs uppercase tracking-wider text-muted-foreground">
+              <tr><th className="p-4">Type</th><th className="p-4 text-right">Price / metre (KES)</th></tr>
+            </thead>
+            <tbody>
+              {Object.entries(prices.fencing).map(([id, f]) => (
+                <tr key={id} className="border-t border-white/5">
+                  <td className="p-4"><div className="font-medium">{f.name}</div><div className="text-xs text-muted-foreground">{f.note}</div></td>
+                  <td className="p-4 text-right font-display font-bold text-primary">
+                    {prices.admin ? (
+                      <input type="number" defaultValue={f.perMeter} onBlur={(e) => prices.updateFencing(id, +e.target.value)} className="w-28 rounded border border-primary/40 bg-background px-2 py-1 text-right" />
+                    ) : `KSh ${f.perMeter.toLocaleString()}`}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-        <p className="mt-8 text-center text-xs text-muted-foreground">Prices are indicative for Nairobi metro. Coast, Rift Valley and Western attract transport plus 8\u201315%.</p>
+      </Section>
+
+      {/* Fabrication pricing */}
+      <Section eyebrow="Fabrication" title="Gates, Doors, Windows & Grills \u2014 per m\u00b2" className="border-t border-white/5 bg-[oklch(0.13_0.04_258)]">
+        <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-card">
+          <table className="w-full text-sm">
+            <thead className="bg-white/5 text-left text-xs uppercase tracking-wider text-muted-foreground">
+              <tr><th className="p-4">Item</th><th className="p-4 text-right">Price / m\u00b2 (KES)</th></tr>
+            </thead>
+            <tbody>
+              {Object.entries(prices.fabrication).map(([id, f]) => (
+                <tr key={id} className="border-t border-white/5">
+                  <td className="p-4"><div className="font-medium">{f.name}</div><div className="text-xs text-muted-foreground">{f.note}</div></td>
+                  <td className="p-4 text-right font-display font-bold text-primary">
+                    {prices.admin ? (
+                      <input type="number" defaultValue={f.perM2} onBlur={(e) => prices.updateFabrication(id, +e.target.value)} className="w-28 rounded border border-primary/40 bg-background px-2 py-1 text-right" />
+                    ) : `KSh ${f.perM2.toLocaleString()}`}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-8 flex items-center justify-center gap-3">
+          <button onClick={prices.toggleAdmin} className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-muted-foreground hover:bg-white/10">
+            {prices.admin ? "Exit admin (prices locked)" : "Admin \u2014 edit prices"}
+          </button>
+          {prices.admin && (
+            <button onClick={prices.reset} className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-xs hover:bg-white/10">
+              Reset to defaults
+            </button>
+          )}
+        </div>
+      </Section>
+
+      {/* FAQ / educational content */}
+      <Section eyebrow="What to know" title="90% vs 100% Waterproof \u2014 and What Drives Price" description="Quick answers to the questions we hear most often." className="border-t border-white/5">
+        <div className="mx-auto mt-10 max-w-3xl space-y-4">
+          {faqs.map((f) => (
+            <details key={f.q} className="group rounded-2xl border border-white/10 bg-card p-6 open:border-primary/40">
+              <summary className="flex cursor-pointer items-start justify-between gap-4 font-display text-lg font-bold">
+                <span>{f.q}</span>
+                <span className="mt-1 text-primary transition-transform group-open:rotate-45"><X className="h-5 w-5 rotate-45" /></span>
+              </summary>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{f.a}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-10 text-center text-sm text-muted-foreground">
+          <ShieldCheck className="mr-1 inline h-4 w-4 text-primary" /> {site.hours}
+        </p>
       </Section>
     </>
   );
 }
 
-function PriceTable({ heading, subheading, rows }: {
-  heading: string; subheading: string; rows: { label: string; price: string; hint?: string }[];
-}) {
+function PriceTableCars({ rows, admin, onSave }: { rows: CarPriceRow[]; admin: boolean; onSave: (rows: CarPriceRow[]) => void }) {
+  const [draft, setDraft] = useState(rows);
+  const [dirty, setDirty] = useState(false);
+  const update = (i: number, field: "hdpe" | "pvc" | "size", v: string | number) => {
+    const next = draft.map((r, idx) => idx === i ? { ...r, [field]: v } : r);
+    setDraft(next); setDirty(true);
+  };
   return (
-    <div className="rounded-2xl border border-white/10 bg-card p-7">
-      <h3 className="font-display text-xl font-bold">{heading}</h3>
-      <p className="mt-1 text-xs text-muted-foreground">{subheading}</p>
-      <ul className="mt-5 divide-y divide-white/5">
-        {rows.map(r => (
-          <li key={r.label} className="flex items-start justify-between gap-3 py-3">
-            <div>
-              <div className="text-sm font-medium">{r.label}</div>
-              {r.hint && <div className="text-[11px] text-muted-foreground">{r.hint}</div>}
-            </div>
-            <div className="whitespace-nowrap font-display text-sm font-bold text-primary">{r.price}</div>
-          </li>
-        ))}
-      </ul>
+    <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-card">
+      <table className="w-full text-sm">
+        <thead className="bg-white/5 text-left text-xs uppercase tracking-wider text-muted-foreground">
+          <tr>
+            <th className="p-4">Bays</th>
+            <th className="p-4">Approx. size</th>
+            <th className="p-4 text-right">HDPE \u2014 90% UV (non-waterproof)</th>
+            <th className="p-4 text-right">PVC \u2014 100% UV (waterproof)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {(admin ? draft : rows).map((r, i) => (
+            <tr key={r.cars} className="border-t border-white/5">
+              <td className="p-4 font-display text-lg font-bold text-primary">{r.cars} car{r.cars > 1 ? "s" : ""}</td>
+              <td className="p-4 text-muted-foreground">
+                {admin ? (
+                  <input defaultValue={r.size} onChange={(e) => update(i, "size", e.target.value)} className="w-full rounded border border-primary/40 bg-background px-2 py-1" />
+                ) : r.size}
+              </td>
+              <td className="p-4 text-right font-medium">
+                {admin ? (
+                  <input type="number" defaultValue={r.hdpe} onChange={(e) => update(i, "hdpe", +e.target.value)} className="w-32 rounded border border-primary/40 bg-background px-2 py-1 text-right" />
+                ) : `KSh ${r.hdpe.toLocaleString()}`}
+              </td>
+              <td className="p-4 text-right font-display font-bold text-primary">
+                {admin ? (
+                  <input type="number" defaultValue={r.pvc} onChange={(e) => update(i, "pvc", +e.target.value)} className="w-32 rounded border border-primary/40 bg-background px-2 py-1 text-right" />
+                ) : `KSh ${r.pvc.toLocaleString()}`}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {admin && (
+        <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-white/5 p-4">
+          <p className="text-xs text-muted-foreground"><Pencil className="mr-1 inline h-3 w-3" /> Edit any cell, then save.</p>
+          <button
+            onClick={() => { onSave(draft); setDirty(false); }}
+            disabled={!dirty}
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-40"
+          >
+            <Save className="h-4 w-4" /> Save prices
+          </button>
+        </div>
+      )}
     </div>
   );
 }

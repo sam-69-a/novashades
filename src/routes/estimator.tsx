@@ -1,15 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Section } from "@/components/site/Section";
-import {
-  materials, counties, site,
-  shadePriceByCars, shadeServiceMultiplier,
-  fencingPriceByType, fabricationPriceByType,
-} from "@/lib/site";
+import { materials, site, shadePriceByCars, shadeServiceMultiplier } from "@/lib/site";
+import { usePrices } from "@/lib/prices";
 import { Calculator, MessageCircle, Phone, ArrowRight } from "lucide-react";
+import svcCantilever from "@/assets/svc-cantilever.jpg";
 
-const title = "Instant Cost Estimator — Shades, Fencing & Fabrication in Kenya | Nova Shades";
-const description = "Get an instant, transparent estimate for your car parking shade, fencing, gate, door or balcony grill project in Kenya. No sign-up.";
+const title = "Instant Cost Estimator \u2014 Car Shades, Fencing & Fabrication in Nairobi | Nova Shades";
+const description = "Get an instant, transparent estimate for your car parking shade, fencing, gate, door or balcony grill project in Nairobi. No sign-up.";
 
 export const Route = createFileRoute("/estimator")({
   head: () => ({
@@ -19,6 +17,7 @@ export const Route = createFileRoute("/estimator")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: "/estimator" },
+      { property: "og:image", content: svcCantilever },
     ],
     links: [{ rel: "canonical", href: "/estimator" }],
   }),
@@ -33,24 +32,20 @@ const shadeTypes = [
   { id: "curved", name: "Curved / Arched" },
   { id: "tensile", name: "Tensile Structure" },
   { id: "pergolas", name: "Pergola / Louvered" },
-  { id: "solar", name: "Solar Carport" },
 ];
 
 function EstimatorPage() {
+  const prices = usePrices();
   const [mode, setMode] = useState<Mode>("shade");
-  const [county, setCounty] = useState(counties[0]);
 
-  // Shade state
   const [cars, setCars] = useState(2);
   const [shadeType, setShadeType] = useState("cantilever");
   const [materialId, setMaterialId] = useState("hdpe");
   const [addons, setAddons] = useState<Record<string, boolean>>({ lights: false, gutters: false, branding: false });
 
-  // Fencing state
   const [fenceType, setFenceType] = useState("clearview");
   const [fenceMeters, setFenceMeters] = useState(30);
 
-  // Fabrication state
   const [fabType, setFabType] = useState("gate_sliding");
   const [fabM2, setFabM2] = useState(9);
 
@@ -65,77 +60,52 @@ function EstimatorPage() {
         (addons.lights ? 22000 * cars : 0) +
         (addons.gutters ? 3500 * Math.ceil(area / 10) : 0) +
         (addons.branding ? 18000 : 0);
-      const total = subtotal + addonTotal;
-      const timeline = area < 60 ? "5\u20137 days" : area < 200 ? "1\u20132 weeks" : "3\u20134 weeks";
       return {
-        total, subtotal, addonTotal, timeline,
+        total: subtotal + addonTotal,
         summary: [
           ["Cars", `${cars}`],
           ["Coverage", `~${area} m\u00b2`],
           ["Structure", shadeTypes.find(s => s.id === shadeType)!.name],
           ["Material", mat.name],
-          ["Base rate", `KSh ${base.toLocaleString()}`],
           ["Extras", `KSh ${addonTotal.toLocaleString()}`],
-        ],
-        summaryLine: `${shadeTypes.find(s => s.id === shadeType)!.name} for ${cars} car${cars>1?"s":""}, ${mat.name}`,
+        ] as [string, string][],
+        summaryLine: `${shadeTypes.find(s => s.id === shadeType)!.name} for ${cars} car${cars > 1 ? "s" : ""}, ${mat.name}`,
       };
     }
     if (mode === "fencing") {
-      const f = fencingPriceByType[fenceType];
-      const subtotal = f.perMeter * fenceMeters;
-      const addonTotal = 0;
-      const total = subtotal;
-      const timeline = fenceMeters < 30 ? "3\u20135 days" : fenceMeters < 100 ? "1\u20132 weeks" : "2\u20134 weeks";
+      const f = prices.fencing[fenceType];
+      const total = f.perMeter * fenceMeters;
       return {
-        total, subtotal, addonTotal, timeline,
-        summary: [
-          ["Fence type", f.name],
-          ["Spec", f.note],
-          ["Length", `${fenceMeters} m`],
-          ["Rate", `KSh ${f.perMeter.toLocaleString()}/m`],
-        ],
+        total,
+        summary: [["Fence type", f.name], ["Spec", f.note], ["Length", `${fenceMeters} m`], ["Rate", `KSh ${f.perMeter.toLocaleString()}/m`]] as [string, string][],
         summaryLine: `${f.name}, ${fenceMeters}m`,
       };
     }
-    // fabrication
-    const f = fabricationPriceByType[fabType];
-    const subtotal = f.perM2 * fabM2;
-    const addonTotal = 0;
-    const total = subtotal;
-    const timeline = fabM2 < 6 ? "5\u20137 days" : fabM2 < 15 ? "1\u20132 weeks" : "2\u20133 weeks";
+    const f = prices.fabrication[fabType];
+    const total = f.perM2 * fabM2;
     return {
-      total, subtotal, addonTotal, timeline,
-      summary: [
-        ["Item", f.name],
-        ["Spec", f.note],
-        ["Size", `${fabM2} m\u00b2`],
-        ["Rate", `KSh ${f.perM2.toLocaleString()}/m\u00b2`],
-      ],
+      total,
+      summary: [["Item", f.name], ["Spec", f.note], ["Size", `${fabM2} m\u00b2`], ["Rate", `KSh ${f.perM2.toLocaleString()}/m\u00b2`]] as [string, string][],
       summaryLine: `${f.name}, ${fabM2}m\u00b2`,
     };
-  }, [mode, cars, shadeType, materialId, addons, fenceType, fenceMeters, fabType, fabM2]);
+  }, [mode, cars, shadeType, materialId, addons, fenceType, fenceMeters, fabType, fabM2, prices]);
 
   const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    `Hi Nova, I'd like a formal quote:\n\u2022 ${result.summaryLine}\n\u2022 County: ${county}\n\u2022 Estimated: KSh ${Math.round(result.total).toLocaleString()}`
+    `Hi Nova, I'd like a formal quote:\n\u2022 ${result.summaryLine}\n\u2022 Location: Nairobi\n\u2022 Estimated: KSh ${Math.round(result.total).toLocaleString()}`
   )}`;
 
   return (
-    <Section eyebrow="Instant estimator" title="Price your project in 30 seconds" description="Transparent numbers, no sign-up. Refine on-site during your free survey.">
-      {/* Mode tabs */}
+    <Section eyebrow="Instant estimator" title="Price Your Project in 30 Seconds" description="Transparent numbers. Refine on-site during your survey." h1 patterned>
       <div className="mx-auto mt-10 inline-flex rounded-xl border border-white/10 bg-card p-1">
         {(["shade", "fencing", "fabrication"] as Mode[]).map(m => (
-          <button
-            key={m}
-            onClick={() => setMode(m)}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold capitalize transition-colors ${mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
-          >
+          <button key={m} onClick={() => setMode(m)}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold capitalize transition-colors ${mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>
             {m === "fabrication" ? "Gates & Grills" : m === "shade" ? "Shades" : "Fencing"}
           </button>
         ))}
       </div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-        {/* Form */}
         <div className="rounded-2xl border border-white/10 bg-card p-8">
           <div className="mb-6 flex items-center gap-3 text-primary">
             <Calculator className="h-5 w-5" />
@@ -150,12 +120,9 @@ function EstimatorPage() {
                   <span className="font-display text-2xl font-bold text-primary">{cars}</span>
                 </div>
                 <input type="range" min={1} max={10} value={cars} onChange={(e) => setCars(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
-                <div className="mt-1 flex justify-between text-xs text-muted-foreground"><span>1 car</span><span>10 cars</span></div>
               </div>
               <ChoiceGroup label="Structure type">
-                {shadeTypes.map(s => (
-                  <Chip key={s.id} active={shadeType === s.id} onClick={() => setShadeType(s.id)}>{s.name}</Chip>
-                ))}
+                {shadeTypes.map(s => <Chip key={s.id} active={shadeType === s.id} onClick={() => setShadeType(s.id)}>{s.name}</Chip>)}
               </ChoiceGroup>
               <ChoiceGroup label="Roofing material">
                 {materials.map(m => (
@@ -169,7 +136,7 @@ function EstimatorPage() {
                 <label className="mb-3 block text-sm font-medium">Optional extras</label>
                 <div className="grid gap-2 sm:grid-cols-3">
                   {[["lights", "LED lighting"], ["gutters", "Rain gutters"], ["branding", "Branding / signage"]].map(([k, l]) => (
-                    <label key={k} className={`flex cursor-pointer items-center gap-2 rounded-lg border p-3 text-sm transition-colors ${addons[k] ? "border-primary bg-primary/10" : "border-white/10 bg-background hover:bg-white/5"}`}>
+                    <label key={k} className={`flex cursor-pointer items-center gap-2 rounded-lg border p-3 text-sm ${addons[k] ? "border-primary bg-primary/10" : "border-white/10 bg-background hover:bg-white/5"}`}>
                       <input type="checkbox" checked={!!addons[k]} onChange={(e) => setAddons({ ...addons, [k]: e.target.checked })} className="accent-[color:var(--primary)]" />
                       {l}
                     </label>
@@ -182,10 +149,9 @@ function EstimatorPage() {
           {mode === "fencing" && (
             <div className="space-y-8">
               <ChoiceGroup label="Fence type">
-                {Object.entries(fencingPriceByType).map(([id, f]) => (
+                {Object.entries(prices.fencing).map(([id, f]) => (
                   <Chip key={id} active={fenceType === id} onClick={() => setFenceType(id)}>
-                    <span className="block">{f.name}</span>
-                    <span className="block text-xs opacity-70">{f.note}</span>
+                    <span className="block">{f.name}</span><span className="block text-xs opacity-70">{f.note}</span>
                   </Chip>
                 ))}
               </ChoiceGroup>
@@ -195,7 +161,6 @@ function EstimatorPage() {
                   <span className="font-display text-2xl font-bold text-primary">{fenceMeters} m</span>
                 </div>
                 <input type="range" min={10} max={500} step={5} value={fenceMeters} onChange={(e) => setFenceMeters(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
-                <div className="mt-1 flex justify-between text-xs text-muted-foreground"><span>10 m</span><span>500 m</span></div>
               </div>
             </div>
           )}
@@ -203,10 +168,9 @@ function EstimatorPage() {
           {mode === "fabrication" && (
             <div className="space-y-8">
               <ChoiceGroup label="Item type">
-                {Object.entries(fabricationPriceByType).map(([id, f]) => (
+                {Object.entries(prices.fabrication).map(([id, f]) => (
                   <Chip key={id} active={fabType === id} onClick={() => setFabType(id)}>
-                    <span className="block">{f.name}</span>
-                    <span className="block text-xs opacity-70">{f.note}</span>
+                    <span className="block">{f.name}</span><span className="block text-xs opacity-70">{f.note}</span>
                   </Chip>
                 ))}
               </ChoiceGroup>
@@ -216,29 +180,26 @@ function EstimatorPage() {
                   <span className="font-display text-2xl font-bold text-primary">{fabM2} m\u00b2</span>
                 </div>
                 <input type="range" min={1} max={40} value={fabM2} onChange={(e) => setFabM2(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
-                <div className="mt-1 flex justify-between text-xs text-muted-foreground"><span>1 m\u00b2</span><span>40 m\u00b2</span></div>
               </div>
             </div>
           )}
 
-          <div className="mt-8">
-            <label className="mb-2 block text-sm font-medium">County</label>
-            <select value={county} onChange={(e) => setCounty(e.target.value)} className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary">
-              {counties.map(c => <option key={c}>{c}</option>)}
-            </select>
+          <div className="mt-8 rounded-md bg-white/5 p-3 text-sm text-muted-foreground">
+            Installations in <span className="text-foreground font-medium">Nairobi</span>. Sites outside Nairobi metro quoted separately for transport.
           </div>
         </div>
 
-        {/* Result */}
         <div className="sticky top-24 h-fit rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/15 via-card to-card p-8 shadow-elevated">
           <div className="text-sm font-semibold uppercase tracking-wider text-primary">Estimated project</div>
           <div className="mt-3 font-display text-5xl font-black text-balance">KSh {Math.round(result.total).toLocaleString()}</div>
-          <p className="mt-2 text-sm text-muted-foreground">Ballpark, VAT exclusive. Final quote after site survey.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Indicative, VAT exclusive. Final quote after site survey.</p>
 
           <dl className="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm">
-            {result.summary.map(([k, v]) => <Row key={k} k={k} v={v} />)}
-            <Row k="Timeline" v={result.timeline} />
-            <Row k="County" v={county} />
+            {result.summary.map(([k, v]) => (
+              <div key={k} className="flex items-baseline justify-between gap-4">
+                <dt className="text-muted-foreground">{k}</dt><dd className="text-right font-medium">{v}</dd>
+              </div>
+            ))}
           </dl>
 
           <div className="mt-6 space-y-3">
@@ -249,6 +210,7 @@ function EstimatorPage() {
               <Phone className="h-4 w-4" /> {site.phone}
             </a>
           </div>
+          <p className="mt-4 text-center text-xs text-muted-foreground">{site.hours}</p>
         </div>
       </div>
     </Section>
@@ -256,25 +218,12 @@ function EstimatorPage() {
 }
 
 function ChoiceGroup({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="mb-2 block text-sm font-medium">{label}</label>
-      <div className="flex flex-wrap gap-2">{children}</div>
-    </div>
-  );
+  return <div><label className="mb-2 block text-sm font-medium">{label}</label><div className="flex flex-wrap gap-2">{children}</div></div>;
 }
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" onClick={onClick} className={`rounded-lg border px-3 py-2 text-left text-sm transition-colors ${active ? "border-primary bg-primary/10 text-foreground" : "border-white/10 bg-background text-muted-foreground hover:bg-white/5"}`}>
       {children}
     </button>
-  );
-}
-function Row({ k, v }: { k: string; v: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4">
-      <dt className="text-muted-foreground">{k}</dt>
-      <dd className="text-right font-medium">{v}</dd>
-    </div>
   );
 }
