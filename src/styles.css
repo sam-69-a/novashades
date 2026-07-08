@@ -97,6 +97,13 @@
   border: 1px solid color-mix(in oklab, white 8%, transparent);
 }
 
+@utility bg-pattern {
+  background-image: url("/bg-pattern.jpg");
+  background-size: 600px 600px;
+  background-repeat: repeat;
+  mix-blend-mode: screen;
+}
+
 @utility text-balance {
   text-wrap: balance;
 }
