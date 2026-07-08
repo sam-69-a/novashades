@@ -98,7 +98,7 @@
 }
 
 @utility bg-pattern {
-  background-image: url("/src/assets/bg-pattern.jpg");
+  background-image: url("/bg-pattern.jpg");
   background-size: 600px 600px;
   background-repeat: repeat;
   mix-blend-mode: screen;

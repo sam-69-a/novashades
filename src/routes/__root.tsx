@@ -51,8 +51,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-const title = "Nova Shades & Fabricators — Car Shades, Fencing & Steel Fabrication in Kenya";
-const description = "Nova Shades & Fabricators designs, fabricates and installs premium car parking shades, tensile structures, clearview fencing, modern gates, doors, windows and balcony grills across Kenya.";
+const title = "Nova Shades & Fabricators \u2014 Car Shades, Fencing & Steel Fabrication in Nairobi";
+const description = "Kenya's premium car shades, clearview fencing, modern gates, doors, windows and balcony grill company \u2014 designed, fabricated and installed across Nairobi.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
