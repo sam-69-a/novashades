@@ -94,22 +94,38 @@ function BlogPage() {
         )}
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {posts.map((p) => (
-          <article key={p.id} className="group relative flex flex-col rounded-2xl border border-white/10 bg-card p-7 hover:border-primary/40">
-            <span className="text-xs font-semibold uppercase tracking-wider text-primary">{p.cat}</span>
-            <h3 className="mt-3 flex-1 text-xl font-bold text-balance">{p.t}</h3>
-            <p className="mt-3 text-sm text-muted-foreground">{p.d}</p>
-            <button onClick={() => setReading(p)} className="mt-6 self-start text-sm font-semibold text-primary hover:underline">Read guide \u2192</button>
-            {admin && (
-              <div className="absolute right-3 top-3 flex gap-1.5">
-                <button onClick={() => startEdit(p)} className="grid h-8 w-8 place-items-center rounded-md bg-background/90 hover:bg-primary hover:text-primary-foreground" aria-label="Edit"><Pencil className="h-4 w-4" /></button>
-                <button onClick={() => remove(p.id)} className="grid h-8 w-8 place-items-center rounded-md bg-background/90 text-destructive hover:bg-destructive hover:text-destructive-foreground" aria-label="Delete"><Trash2 className="h-4 w-4" /></button>
+      {(() => {
+        const grouped = posts.reduce<Record<string, Post[]>>((acc, p) => {
+          (acc[p.cat] ||= []).push(p); return acc;
+        }, {});
+        const order = ["Materials", "Pricing", "Design", "Commercial"];
+        const cats = [...order.filter(c => grouped[c]), ...Object.keys(grouped).filter(c => !order.includes(c))];
+        return (
+          <div className="mt-10 space-y-14">
+            {cats.map((cat) => (
+              <div key={cat}>
+                <h2 className="mb-5 border-l-4 border-primary pl-4 font-display text-2xl font-bold">{cat}</h2>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {grouped[cat].map((p) => (
+                    <article key={p.id} className="group relative flex flex-col rounded-2xl border border-white/10 bg-card p-7 hover:border-primary/40">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-primary">{p.cat}</span>
+                      <h3 className="mt-3 flex-1 text-xl font-bold text-balance">{p.t}</h3>
+                      <p className="mt-3 text-sm text-muted-foreground">{p.d}</p>
+                      <button onClick={() => setReading(p)} className="mt-6 self-start text-sm font-semibold text-primary hover:underline">Read guide →</button>
+                      {admin && (
+                        <div className="absolute right-3 top-3 flex gap-1.5">
+                          <button onClick={() => startEdit(p)} className="grid h-8 w-8 place-items-center rounded-md bg-background/90 hover:bg-primary hover:text-primary-foreground" aria-label="Edit"><Pencil className="h-4 w-4" /></button>
+                          <button onClick={() => remove(p.id)} className="grid h-8 w-8 place-items-center rounded-md bg-background/90 text-destructive hover:bg-destructive hover:text-destructive-foreground" aria-label="Delete"><Trash2 className="h-4 w-4" /></button>
+                        </div>
+                      )}
+                    </article>
+                  ))}
+                </div>
               </div>
-            )}
-          </article>
-        ))}
-      </div>
+            ))}
+          </div>
+        );
+      })()}
 
       {reading && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-background/85 p-4 backdrop-blur" onClick={() => setReading(null)}>
