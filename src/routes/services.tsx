@@ -6,8 +6,8 @@ import { services, site, faqs, type ServiceCategory, type CarPriceRow } from "@/
 import { usePrices } from "@/lib/prices";
 import svcCantilever from "@/assets/svc-cantilever.jpg";
 
-const title = "Car Shades, Fencing, Gates & Fabrication Services in Nairobi | Nova Shades";
-const description = "Cantilever & curved car shades, tensile structures, clearview fencing, chainlink, wrought iron, modern gates, doors, windows and balcony grills. Transparent Nairobi prices.";
+const title = "Car Shades, Fencing, Gates, Stairs & Fabrication Services in Kenya | Nova Shades";
+const description = "Cantilever & curved car shades, tensile structures, clearview fencing, chainlink, wrought iron, modern gates, doors, windows, in-house stairs and balcony grills. Transparent Kenya prices.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -38,9 +38,9 @@ export const Route = createFileRoute("/services")({
 });
 
 const categoryMeta: Record<ServiceCategory, { eyebrow: string; title: string; description: string }> = {
-  shade: { eyebrow: "Shade & Canopy", title: "Car shades, tensile & pergolas", description: "Engineered shade for driveways, courtyards, walkways and rooftops in Nairobi." },
-  fencing: { eyebrow: "Perimeter Security", title: "Modern fencing solutions", description: "Clearview anti-climb, concrete post & chainlink, and wrought iron picket \u2014 fabricated in Nairobi." },
-  fabrication: { eyebrow: "Steel & Aluminium", title: "Gates, doors, windows & grills", description: "Contemporary architectural fabrication for homes, apartments and commercial developments." },
+  shade: { eyebrow: "Shade & Canopy", title: "Car shades, tensile & pergolas", description: "Engineered shade for driveways, courtyards, walkways and rooftops — installed across Kenya." },
+  fencing: { eyebrow: "Perimeter Security", title: "Modern fencing solutions", description: "Clearview anti-climb, concrete post & chainlink, and wrought iron picket — installed countrywide." },
+  fabrication: { eyebrow: "Steel & Aluminium", title: "Gates, doors, windows, stairs & grills", description: "Contemporary architectural fabrication for homes, apartments and commercial developments." },
 };
 
 function ServicesPage() {
@@ -50,8 +50,8 @@ function ServicesPage() {
     <>
       <Section
         eyebrow="Our services"
-        title="Car Shades, Fencing & Steel Fabrication in Nairobi"
-        description="Every Nova structure is designed, fabricated and installed in-house by our Nairobi team. Browse the full catalogue below."
+        title="Car Shades, Fencing, Stairs & Steel Fabrication in Kenya"
+        description="Every Nova project is designed and finished by our own team — fabricated in our workshop where possible, or assembled on site when the structure is too large to transport. Browse the full catalogue below."
         h1
         patterned
       />
@@ -73,7 +73,7 @@ function ServicesPage() {
                   <div className="aspect-[16/10] overflow-hidden">
                     <img
                       src={s.image}
-                      alt={`${s.name} \u2014 Nova Shades Nairobi`}
+                      alt={`${s.name} — Nova Shades & Fabricators`}
                       loading="lazy" width={1024} height={640}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
@@ -85,7 +85,7 @@ function ServicesPage() {
                     <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
                       <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Engineered wind-load calculations</li>
                       <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Certified welded steel structure</li>
-                      <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Powder-coated finish, installed in Nairobi</li>
+                      <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Installed across Kenya</li>
                     </ul>
                     <div className="mt-6 flex flex-wrap gap-3">
                       <Link to="/estimator" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:scale-[1.02] transition-transform">
@@ -106,8 +106,8 @@ function ServicesPage() {
       {/* Cantilever pricing table */}
       <Section
         eyebrow="Transparent pricing"
-        title="Cantilever Car Shade Prices in Nairobi"
-        description="Installed prices for 1\u20136 car cantilever shades. HDPE (90% UV, non-waterproof) and PVC (100% UV, waterproof)."
+        title="Cantilever Car Shade Prices"
+        description="Installed prices for 1 to 6 car cantilever shades. HDPE (90% UV, non-waterproof) and PVC (100% UV, waterproof)."
         className="border-t border-white/5"
       >
         <PriceTableCars rows={prices.cantilever} admin={prices.admin} onSave={prices.updateCantilever} />
@@ -116,7 +116,7 @@ function ServicesPage() {
       {/* Curved pricing table */}
       <Section
         eyebrow="Premium curve"
-        title="Curved Car Shade Prices in Nairobi"
+        title="Curved Car Shade Prices"
         description="Curved shades cost slightly more than cantilever because the pre-bent steel arches take more fabrication time and precision."
         className="border-t border-white/5 bg-[oklch(0.13_0.04_258)]"
       >
@@ -181,7 +181,7 @@ function ServicesPage() {
       </Section>
 
       {/* FAQ / educational content */}
-      <Section eyebrow="What to know" title="90% vs 100% Waterproof \u2014 and What Drives Price" description="Quick answers to the questions we hear most often." className="border-t border-white/5">
+      <Section eyebrow="What to know" title="90% vs 100% Waterproof — and Factors Affecting Prices in Kenya" description="Quick answers to the questions we hear most often." className="border-t border-white/5">
         <div className="mx-auto mt-10 max-w-3xl space-y-4">
           {faqs.map((f) => (
             <details key={f.q} className="group rounded-2xl border border-white/10 bg-card p-6 open:border-primary/40">

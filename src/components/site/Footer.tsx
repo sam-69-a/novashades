@@ -2,15 +2,20 @@ import { Link } from "@tanstack/react-router";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { site, services } from "@/lib/site";
 import { Logo } from "@/components/site/Logo";
+import footerBg from "@/assets/footer-bg.jpg";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-[oklch(0.13_0.04_258)]">
+    <footer className="relative isolate overflow-hidden border-t border-white/5">
+      <img src={footerBg} alt="" aria-hidden loading="lazy" width={1920} height={720} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-background/85 via-background/90 to-background" />
+
       <div className="container-x grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo />
+          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.22em] text-primary">{site.tagline}</p>
           <p className="mt-4 max-w-md text-sm text-muted-foreground">
-            {site.tagline}. Engineered structures, secure perimeters and architectural steelwork \u2014 installed nationwide with warranty-backed workmanship.
+            Engineered structures, secure perimeters and architectural steelwork — designed, fabricated and installed for clients across Kenya.
           </p>
           <div className="mt-5 space-y-2 text-sm text-muted-foreground">
             <a href={site.phoneHref} className="flex items-center gap-2 hover:text-foreground"><Phone className="h-4 w-4 text-primary" />{site.phone}</a>
@@ -39,10 +44,10 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/5">
+      <div className="border-t border-white/5 bg-background/60 backdrop-blur">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted-foreground md:flex-row">
           <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <p>Shades \u00b7 Fencing \u00b7 Gates \u00b7 Fabrication</p>
+          <p>Shades • Fencing • Gates • Stairs • Fabrication</p>
         </div>
       </div>
     </footer>
