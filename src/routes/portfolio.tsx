@@ -8,8 +8,8 @@ import institutional from "@/assets/project-institutional.jpg";
 import heroImg from "@/assets/hero-shade.jpg";
 import { Plus, Pencil, Trash2, X, Save } from "lucide-react";
 
-const title = "Portfolio \u2014 Shades, Fencing & Fabrication Projects in Nairobi | Nova Shades";
-const description = "Selected residential, commercial, hospitality and institutional shade, fencing and steelwork projects delivered by Nova Shades & Fabricators in Nairobi.";
+const title = "Portfolio — Shades, Fencing & Fabrication Projects Across Kenya | Nova Shades";
+const description = "Selected residential, commercial, hospitality and institutional shade, fencing and steelwork projects delivered by Nova Shades & Fabricators across Kenya.";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -90,7 +90,7 @@ function PortfolioPage() {
   };
 
   return (
-    <Section eyebrow="Selected work" title="Nova Shades Portfolio \u2014 Projects Delivered in Nairobi" description="Every project below was engineered in-house and installed by our own crews." h1 patterned>
+    <Section eyebrow="Selected work" title="Nova Shades Portfolio — Projects Delivered Across Kenya" description="Every project below was designed, fabricated and installed by our own team." h1 patterned>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <button onClick={toggleAdmin} className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-muted-foreground hover:bg-white/10">
           {admin ? "Exit admin mode" : "Admin"}
