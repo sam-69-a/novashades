@@ -66,7 +66,7 @@ function GalleryPage() {
   const remove = (id: string) => { if (confirm("Remove this item?")) persist(items.filter(i => i.id !== id)); };
 
   return (
-    <Section eyebrow="Field gallery" title="Project Photos & Videos" description="Real installations from our Nairobi team. Fresh media added regularly." h1 patterned>
+    <Section eyebrow="Field gallery" title="Project Photos & Videos" description="Real installations from our field crews across Kenya. Fresh media added regularly." h1 patterned>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <button onClick={toggleAdmin} className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-muted-foreground hover:bg-white/10">
           {admin ? "Exit admin mode" : "Admin"}
