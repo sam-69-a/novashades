@@ -185,7 +185,7 @@ function EstimatorPage() {
           )}
 
           <div className="mt-8 rounded-md bg-white/5 p-3 text-sm text-muted-foreground">
-            Installations in <span className="text-foreground font-medium">Nairobi</span>. Sites outside Nairobi metro quoted separately for transport.
+            Installations across <span className="text-foreground font-medium">Kenya</span>. Distant sites are quoted separately for transport.
           </div>
         </div>
 

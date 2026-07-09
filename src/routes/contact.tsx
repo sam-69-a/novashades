@@ -41,7 +41,7 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   return (
-    <Section eyebrow="Contact" title="Contact Nova Shades \u2014 Nairobi" description="Reach us the way you prefer. We book site visits 7 days a week." h1 patterned>
+    <Section eyebrow="Contact" title="Contact Nova Shades — Serving Clients Across Kenya" description="Reach us the way you prefer. We book site visits any day of the week." h1 patterned>
       <div className="mt-14 grid gap-8 md:grid-cols-[1.1fr_1fr]">
         <div className="rounded-2xl border border-white/10 bg-card p-8">
           {submitted ? (
@@ -53,7 +53,7 @@ function ContactPage() {
           ) : (
             <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="space-y-4">
               <h2 className="text-2xl font-bold">Book a site survey</h2>
-              <p className="text-sm text-muted-foreground">Site visits within Nairobi are complimentary for confirmed enquiries. Distant sites are quoted for transport up-front.</p>
+              <p className="text-sm text-muted-foreground">Distant sites are quoted for transport up-front — this covers travel where the destination is far and helps us commit our team fully to your project.</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Full name" name="name" required />
                 <Field label="Phone" name="phone" type="tel" required />
@@ -101,7 +101,7 @@ function ContactPage() {
               <div><div className="font-bold">Workshop</div><div className="text-muted-foreground">{site.address}</div></div>
             </div>
             <div className="mt-4 aspect-video overflow-hidden rounded-lg border border-white/10">
-              <iframe title="Nova Shades Nairobi" src="https://www.google.com/maps?q=Nairobi,+Kenya&output=embed" className="h-full w-full grayscale" loading="lazy" />
+              <iframe title="Nova Shades Kenya coverage" src="https://www.google.com/maps?q=Kenya&output=embed" className="h-full w-full grayscale" loading="lazy" />
             </div>
           </div>
         </div>
