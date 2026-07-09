@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import heroImg from "@/assets/hero-shade.jpg";
 
-const title = "Nova Shades Journal \u2014 Guides on Car Shades, Fencing & Fabrication in Kenya";
-const description = "Guides on car shade materials, cost planning, fencing choices and fabrication tips \u2014 written by Nova's Nairobi engineers.";
+const title = "Nova Shades Journal — Guides on Car Shades, Fencing & Fabrication in Kenya";
+const description = "Guides on car shade materials, cost planning, fencing choices and fabrication tips — written by Nova's engineering team.";
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
