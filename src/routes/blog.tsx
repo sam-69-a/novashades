@@ -36,16 +36,16 @@ const KEY = "nova_blog_v1";
 const ADMIN_KEY = "nova_admin_v1";
 
 const seed: Post[] = [
-  { id: "b1", cat: "Materials", t: "90% UV vs 100% Waterproof: Which Shade Fabric Fits You?", d: "Breathable HDPE or fully waterproof PVC \u2014 the honest comparison.",
-    body: "HDPE 90% UV blocks the sun and drops parking heat, but rain passes through as a fine mist. PVC 100% is a solid membrane \u2014 no UV, no rain \u2014 and costs 25\u201340% more because the fabric, frame and drainage detailing are all heavier. Choose PVC when you park daily and can't wash a wet car; choose HDPE for compounds and cost-sensitive homes." },
-  { id: "b2", cat: "Pricing", t: "Factors Affecting Car Shade Prices in Kenya", d: "Six real things that move the price, explained transparently.",
-    body: "Prices in Kenya move with: (1) material \u2014 PVC vs HDPE, (2) structure type \u2014 cantilever and curved cost more than standard, (3) size and span \u2014 wider spans need thicker steel, (4) site conditions \u2014 rocky ground, slopes, tie-ins to existing walls, (5) location \u2014 outside Nairobi adds transport, (6) finish \u2014 powder-coat and premium hardware add cost but life." },
-  { id: "b3", cat: "Design", t: "Cantilever vs Standard Carports \u2014 Which Should You Choose?", d: "Column-free elegance vs cost-effective posts.",
-    body: "Cantilever shades are anchored on one side only \u2014 no columns in front of the car. They look premium and make driveways easier to use, but cost 30\u201350% more than standard four-post shades. Standard shades are cheaper and simpler; ideal when budget matters more than aesthetics." },
-  { id: "b4", cat: "Inspiration", t: "5 Curved Shade Designs Transforming Nairobi Homes", d: "From gentle arches to bold parabolic profiles.",
-    body: "Curved shades read as architecture rather than as a car park. Popular profiles: gentle arch, half-barrel, wave, parabolic and butterfly. All can be executed in either HDPE or PVC, though PVC holds curved geometry more cleanly over the long term." },
-  { id: "b5", cat: "Maintenance", t: "Shade Maintenance: A 12-Month Checklist", d: "Simple checks that add years to your structure's life.",
+  { id: "b1", cat: "Materials", t: "90% UV vs 100% Waterproof: Which Shade Fabric Fits You?", d: "Breathable HDPE or fully waterproof PVC — the honest comparison.",
+    body: "HDPE 90% UV blocks the sun and drops parking heat, but rain passes through as a fine mist. PVC 100% is a solid membrane — no UV, no rain — and costs 25 to 40% more because the fabric, frame and drainage detailing are all heavier. Choose PVC when you park daily and can't wash a wet car; choose HDPE for compounds and cost-sensitive homes." },
+  { id: "b2", cat: "Materials", t: "Shade Maintenance: A 12-Month Checklist", d: "Simple checks that add years to your structure's life.",
     body: "Every 6 months: rinse fabric with a hose, tighten visible bolts, inspect cable tension, check drainage. Annually: touch up paint on scratches, re-tension fabric if slack, and photograph corners for future comparison." },
+  { id: "b3", cat: "Pricing", t: "Factors Affecting Prices in Kenya", d: "Six real things that move the price across every Nova service.",
+    body: "Prices in Kenya move with: (1) material — PVC vs HDPE, structural steel vs tubular, wood vs plain metal, (2) structure type — cantilever and curved shades cost more than standard; sliding automated gates more than manual; (3) size and span — wider spans need thicker steel, (4) site conditions — rocky ground, slopes, tie-ins to existing walls, difficult access, (5) location — remote sites add transport, (6) finish — the coating, glazing and hardware you choose set the final look and lifespan." },
+  { id: "b4", cat: "Design", t: "Cantilever vs Standard Carports — Which Should You Choose?", d: "Column-free elegance vs cost-effective posts.",
+    body: "Cantilever shades are anchored on one side only — no columns in front of the car. They look premium and make driveways easier to use, but cost 30 to 50% more than standard four-post shades. Standard shades are cheaper and simpler; ideal when budget matters more than aesthetics." },
+  { id: "b5", cat: "Design", t: "5 Curved Shade Designs Transforming Kenyan Homes", d: "From gentle arches to bold parabolic profiles.",
+    body: "Curved shades read as architecture rather than as a car park. Popular profiles: gentle arch, half-barrel, wave, parabolic and butterfly. All can be executed in either HDPE or PVC, though PVC holds curved geometry more cleanly over the long term." },
   { id: "b6", cat: "Commercial", t: "Office Parking Shade Planning: Capacity, Drainage & Branding", d: "What facility managers need to spec before RFQs go out.",
     body: "Confirm bay dimensions (2.5m x 5.0m minimum), drainage direction, whether staff pass under fabric daily (waterproof required), and whether you'll add company branding. All four decisions shift the cost and structure choice." },
 ];
