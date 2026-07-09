@@ -19,13 +19,12 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-xl">
-      <div className="container-x flex h-16 items-center justify-between md:h-20">
-        {/* Left-aligned logo + SEO tagline — the standard, most recognisable placement for brand and search snippets */}
-        <Link to="/" aria-label={site.name}>
+      <div className="container-x flex h-16 items-center gap-4 md:h-20">
+        <Link to="/" aria-label={site.name} className="shrink-0">
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-1 xl:flex">
+        <nav className="ml-2 hidden flex-1 items-center gap-1 xl:flex">
           {nav.map((item) => (
             <Link
               key={item.to}
@@ -39,14 +38,14 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <a href={site.phoneHref} className="hidden items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-foreground/90 hover:text-foreground md:inline-flex">
+        <div className="ml-auto flex shrink-0 items-center gap-3 pl-2 md:gap-4 md:pl-4">
+          <a href={site.phoneHref} className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium text-foreground/90 hover:text-foreground md:inline-flex">
             <Phone className="h-4 w-4 text-primary" /> {site.phone}
           </a>
           <a
             href={site.whatsappHref}
             target="_blank" rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-elevated transition-transform hover:scale-[1.02] md:inline-flex"
+            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-elevated transition-transform hover:scale-[1.02] md:ml-2 md:inline-flex"
           >
             <MessageCircle className="h-4 w-4" /> Get Quote
           </a>
@@ -71,10 +70,13 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
+            <a href={site.phoneHref} className="mt-1 inline-flex items-center gap-2 rounded-md px-3 py-2.5 text-sm font-medium text-foreground">
+              <Phone className="h-4 w-4 text-primary" /> {site.phone}
+            </a>
             <a
               href={site.whatsappHref}
               target="_blank" rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
+              className="mt-1 inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
             >
               <MessageCircle className="h-4 w-4" /> WhatsApp Quote
             </a>
