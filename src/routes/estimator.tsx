@@ -91,7 +91,7 @@ function EstimatorPage() {
   }, [mode, cars, shadeType, materialId, addons, fenceType, fenceMeters, fabType, fabM2, prices]);
 
   const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    `Hi Nova, I'd like a formal quote:\n\u2022 ${result.summaryLine}\n\u2022 Location: Nairobi\n\u2022 Estimated: KSh ${Math.round(result.total).toLocaleString()}`
+    `Hi Nova, I'd like a formal quote:\n• ${result.summaryLine}\n• Estimated: KSh ${Math.round(result.total).toLocaleString()}`
   )}`;
 
   return (
