@@ -2,7 +2,7 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant light (&:where(.light, .light *));
 
 @theme inline {
   --font-display: "Urbanist", ui-sans-serif, system-ui, sans-serif;
@@ -38,6 +38,7 @@
   --color-steel: var(--steel);
   --color-sky: var(--sky);
   --color-whatsapp: var(--whatsapp);
+  --color-panel: var(--panel);
 
   --shadow-elevated: 0 30px 80px -30px color-mix(in oklab, var(--sky) 40%, transparent);
   --shadow-card: 0 10px 30px -15px oklch(0 0 0 / 0.5);
@@ -50,22 +51,22 @@
 :root {
   --radius: 0.75rem;
 
-  /* Steel & Sky palette */
-  --background: oklch(0.16 0.04 258);    /* #0A1929 */
-  --foreground: oklch(0.98 0.005 240);   /* #F8FAFC */
-  --card: oklch(0.20 0.05 258);
+  /* Dark (default) — reduced blue saturation */
+  --background: oklch(0.17 0.025 258);
+  --foreground: oklch(0.98 0.005 240);
+  --card: oklch(0.22 0.03 258);
   --card-foreground: oklch(0.98 0.005 240);
-  --popover: oklch(0.20 0.05 258);
+  --popover: oklch(0.22 0.03 258);
   --popover-foreground: oklch(0.98 0.005 240);
 
-  --primary: oklch(0.78 0.14 235);       /* #38BDF8 sky */
+  --primary: oklch(0.78 0.14 235);
   --primary-foreground: oklch(0.16 0.04 258);
 
-  --secondary: oklch(0.28 0.06 258);     /* steel */
+  --secondary: oklch(0.30 0.04 258);
   --secondary-foreground: oklch(0.98 0.005 240);
 
-  --muted: oklch(0.24 0.04 258);
-  --muted-foreground: oklch(0.72 0.02 250);
+  --muted: oklch(0.26 0.025 258);
+  --muted-foreground: oklch(0.74 0.015 250);
 
   --accent: oklch(0.78 0.14 235);
   --accent-foreground: oklch(0.16 0.04 258);
@@ -78,15 +79,50 @@
   --ring: oklch(0.78 0.14 235);
 
   --ink: oklch(0.10 0.03 258);
-  --steel: oklch(0.32 0.06 258);
+  --steel: oklch(0.32 0.04 258);
   --sky: oklch(0.78 0.14 235);
   --whatsapp: oklch(0.68 0.18 145);
+
+  /* Alternate section band — muted, less blue */
+  --panel: oklch(0.20 0.02 258);
+}
+
+.light {
+  --background: oklch(0.98 0.005 240);
+  --foreground: oklch(0.18 0.03 258);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 258);
+
+  --primary: oklch(0.55 0.16 240);
+  --primary-foreground: oklch(0.98 0.005 240);
+
+  --secondary: oklch(0.94 0.01 250);
+  --secondary-foreground: oklch(0.18 0.03 258);
+
+  --muted: oklch(0.95 0.008 250);
+  --muted-foreground: oklch(0.44 0.02 258);
+
+  --accent: oklch(0.55 0.16 240);
+  --accent-foreground: oklch(0.98 0.005 240);
+
+  --border: oklch(0.18 0.03 258 / 12%);
+  --input: oklch(0.18 0.03 258 / 14%);
+  --ring: oklch(0.55 0.16 240);
+
+  --ink: oklch(0.18 0.03 258);
+  --steel: oklch(0.60 0.02 258);
+  --sky: oklch(0.55 0.16 240);
+  --whatsapp: oklch(0.55 0.18 145);
+
+  --panel: oklch(0.96 0.008 250);
 }
 
 @utility container-x {
   width: 100%;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1rem;
   max-width: 80rem;
   @media (min-width: 768px) { padding-inline: 2rem; }
 }
@@ -99,9 +135,13 @@
 
 @utility bg-pattern {
   background-image: url("/bg-pattern.jpg");
-  background-size: 600px 600px;
-  background-repeat: repeat;
-  mix-blend-mode: screen;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@utility panel-band {
+  background: var(--panel);
 }
 
 @utility text-balance {
@@ -110,6 +150,7 @@
 
 @layer base {
   * { border-color: var(--color-border); }
+  html, body { overflow-x: hidden; max-width: 100vw; }
   html { scroll-behavior: smooth; }
   body {
     background: var(--color-background);
