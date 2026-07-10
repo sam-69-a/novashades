@@ -15,7 +15,7 @@ export function Footer() {
           <Logo />
           <p className="mt-2 text-xs font-semibold uppercase tracking-[0.22em] text-primary">{site.tagline}</p>
           <p className="mt-4 max-w-md text-sm text-muted-foreground">
-            Engineered structures, secure perimeters and architectural steelwork — designed, fabricated and installed for clients across Kenya.
+            Engineered structures, secure perimeters and architectural steelwork - designed, fabricated and installed for clients across Kenya.
           </p>
           <div className="mt-5 space-y-2 text-sm text-muted-foreground">
             <a href={site.phoneHref} className="flex items-center gap-2 hover:text-foreground"><Phone className="h-4 w-4 text-primary" />{site.phone}</a>

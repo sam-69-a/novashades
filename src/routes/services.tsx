@@ -38,8 +38,8 @@ export const Route = createFileRoute("/services")({
 });
 
 const categoryMeta: Record<ServiceCategory, { eyebrow: string; title: string; description: string }> = {
-  shade: { eyebrow: "Shade & Canopy", title: "Car shades, tensile & pergolas", description: "Engineered shade for driveways, courtyards, walkways and rooftops — installed across Kenya." },
-  fencing: { eyebrow: "Perimeter Security", title: "Modern fencing solutions", description: "Clearview anti-climb, concrete post & chainlink, and wrought iron picket — installed countrywide." },
+  shade: { eyebrow: "Shade & Canopy", title: "Car shades, tensile & pergolas", description: "Engineered shade for driveways, courtyards, walkways and rooftops - installed across Kenya." },
+  fencing: { eyebrow: "Perimeter Security", title: "Modern fencing solutions", description: "Clearview anti-climb, concrete post & chainlink, and wrought iron picket - installed countrywide." },
   fabrication: { eyebrow: "Steel & Aluminium", title: "Gates, doors, windows, stairs & grills", description: "Contemporary architectural fabrication for homes, apartments and commercial developments." },
 };
 
@@ -51,7 +51,7 @@ function ServicesPage() {
       <Section
         eyebrow="Our services"
         title="Car Shades, Fencing, Stairs & Steel Fabrication in Kenya"
-        description="Every Nova project is designed and finished by our own team — fabricated in our workshop where possible, or assembled on site when the structure is too large to transport. Browse the full catalogue below."
+        description="Every Nova project is designed and finished by our own team - fabricated in our workshop where possible, or assembled on site when the structure is too large to transport. Browse the full catalogue below."
         h1
         patterned
       />
@@ -73,7 +73,7 @@ function ServicesPage() {
                   <div className="aspect-[16/10] overflow-hidden">
                     <img
                       src={s.image}
-                      alt={`${s.name} — Nova Shades & Fabricators`}
+                      alt={`${s.name} - Nova Shades & Fabricators`}
                       loading="lazy" width={1024} height={640}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
@@ -147,11 +147,11 @@ function ServicesPage() {
       </Section>
 
       {/* Fabrication pricing */}
-      <Section eyebrow="Fabrication" title="Gates, Doors, Windows & Grills \u2014 per m\u00b2" className="border-t border-white/5 bg-panel">
+      <Section eyebrow="Fabrication" title="Gates, Doors, Windows & Grills - per m2" className="border-t border-white/5 bg-panel">
         <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-card">
           <table className="w-full text-sm">
             <thead className="bg-white/5 text-left text-xs uppercase tracking-wider text-muted-foreground">
-              <tr><th className="p-4">Item</th><th className="p-4 text-right">Price / m\u00b2 (KES)</th></tr>
+              <tr><th className="p-4">Item</th><th className="p-4 text-right">Price / m2 (KES)</th></tr>
             </thead>
             <tbody>
               {Object.entries(prices.fabrication).map(([id, f]) => (
@@ -170,7 +170,7 @@ function ServicesPage() {
 
         <div className="mt-8 flex items-center justify-center gap-3">
           <button onClick={prices.toggleAdmin} className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-muted-foreground hover:bg-white/10">
-            {prices.admin ? "Exit admin (prices locked)" : "Admin \u2014 edit prices"}
+            {prices.admin ? "Exit admin (prices locked)" : "Admin - edit prices"}
           </button>
           {prices.admin && (
             <button onClick={prices.reset} className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-xs hover:bg-white/10">
@@ -181,7 +181,7 @@ function ServicesPage() {
       </Section>
 
       {/* FAQ / educational content */}
-      <Section eyebrow="What to know" title="90% vs 100% Waterproof — and Factors Affecting Prices in Kenya" description="Quick answers to the questions we hear most often." className="border-t border-white/5">
+      <Section eyebrow="What to know" title="90% vs 100% Waterproof - and Factors Affecting Prices in Kenya" description="Quick answers to the questions we hear most often." className="border-t border-white/5">
         <div className="mx-auto mt-10 max-w-3xl space-y-4">
           {faqs.map((f) => (
             <details key={f.q} className="group rounded-2xl border border-white/10 bg-card p-6 open:border-primary/40">
@@ -215,8 +215,8 @@ function PriceTableCars({ rows, admin, onSave }: { rows: CarPriceRow[]; admin: b
           <tr>
             <th className="p-4">Bays</th>
             <th className="p-4">Approx. size</th>
-            <th className="p-4 text-right">HDPE \u2014 90% UV (non-waterproof)</th>
-            <th className="p-4 text-right">PVC \u2014 100% UV (waterproof)</th>
+            <th className="p-4 text-right">HDPE - 90% UV (non-waterproof)</th>
+            <th className="p-4 text-right">PVC - 100% UV (waterproof)</th>
           </tr>
         </thead>
         <tbody>

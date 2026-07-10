@@ -10,8 +10,8 @@ import { Section } from "@/components/site/Section";
 import { services, site } from "@/lib/site";
 import { AdminBar, useAdmin, useStats, defaultStats, type SiteStats } from "@/lib/admin";
 
-const title = "Nova Shades & Fabricators — Kenya's Premium Car Shades, Fencing & Steel Fabrication";
-const description = "Kenya's premium fabricators. Car shades, clearview fencing, modern gates, doors, windows, in-house stairs and balcony grills — designed and installed for clients across the country.";
+const title = "Nova Shades & Fabricators - Kenya's Premium Car Shades, Fencing & Steel Fabrication";
+const description = "Kenya's premium fabricators. Car shades, clearview fencing, modern gates, doors, windows, in-house stairs and balcony grills - designed and installed for clients across the country.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -87,7 +87,7 @@ function Home() {
 
       <StatsBand admin={admin} stats={stats} onSave={update} />
 
-      <Section eyebrow="What we build" title="From driveways to hotel courtyards" description="Every Nova project is designed, engineered and finished by our own team — fabricated in-house where possible, or assembled on site when the structure is too large to transport." patterned>
+      <Section eyebrow="What we build" title="From driveways to hotel courtyards" description="Every Nova project is designed, engineered and finished by our own team - fabricated in-house where possible, or assembled on site when the structure is too large to transport." patterned>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.slice(0, 6).map((s) => (
             <Link key={s.slug} to="/services" className="group overflow-hidden rounded-2xl border border-white/10 bg-card transition-all hover:-translate-y-1 hover:border-primary/40">
@@ -123,9 +123,9 @@ function Home() {
       <Section eyebrow="Why Nova" title="Engineering-first. Design-obsessed.">
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {[
-            { icon: Ruler, title: "In-house structural design", body: "Every canopy is calculated for wind load, span and fabric tension — signed off by a registered engineer before fabrication starts." },
+            { icon: Ruler, title: "In-house structural design", body: "Every canopy is calculated for wind load, span and fabric tension - signed off by a registered engineer before fabrication starts." },
             { icon: HardHat, title: "Certified installation crews", body: "Trained on rigging, welding and safe working at height. OSHA compliant, insured, uniformed." },
-            { icon: Sparkles, title: "Finish exactly to your brief", body: "You choose the colour, coating and hardware. We fabricate around your specification — not around ours." },
+            { icon: Sparkles, title: "Finish exactly to your brief", body: "You choose the colour, coating and hardware. We fabricate around your specification - not around ours." },
           ].map((f) => (
             <div key={f.title} className="glass rounded-2xl p-7">
               <f.icon className="h-8 w-8 text-primary" />
@@ -161,7 +161,7 @@ function Home() {
             <div className="relative z-10 grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
               <div>
                 <h2 className="text-3xl font-bold text-balance md:text-5xl">Ready to price your project?</h2>
-                <p className="mt-4 max-w-xl text-muted-foreground md:text-lg">Use our instant estimator or book an on-site survey. Reach out any time — phone or WhatsApp.</p>
+                <p className="mt-4 max-w-xl text-muted-foreground md:text-lg">Use our instant estimator or book an on-site survey. Reach out any time - phone or WhatsApp.</p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
                 <Link to="/estimator" className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-elevated hover:scale-[1.02] transition-transform">

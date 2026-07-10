@@ -5,8 +5,8 @@ import { Phone, Mail, MessageCircle, MapPin, Clock } from "lucide-react";
 import { useState } from "react";
 import heroImg from "@/assets/hero-shade.jpg";
 
-const title = "Contact Nova Shades \u2014 Book a Site Survey in Nairobi";
-const description = "Call, WhatsApp or request an on-site survey. Nova Shades installs across Nairobi \u2014 reach out any time, we book site visits 7 days a week.";
+const title = "Contact Nova Shades - Book a Site Survey in Nairobi";
+const description = "Call, WhatsApp or request an on-site survey. Nova Shades installs across Nairobi - reach out any time, we book site visits 7 days a week.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -41,19 +41,19 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   return (
-    <Section eyebrow="Contact" title="Contact Nova Shades — Serving Clients Across Kenya" description="Reach us the way you prefer. We book site visits any day of the week." h1 patterned>
+    <Section eyebrow="Contact" title="Contact Nova Shades - Serving Clients Across Kenya" description="Reach us the way you prefer. We book site visits any day of the week." h1 patterned>
       <div className="mt-14 grid gap-8 md:grid-cols-[1.1fr_1fr]">
         <div className="rounded-2xl border border-white/10 bg-card p-8">
           {submitted ? (
             <div className="py-16 text-center">
-              <div className="text-3xl">\u2713</div>
-              <h3 className="mt-3 text-2xl font-bold">Thanks \u2014 we'll be in touch.</h3>
+              <div className="text-3xl">✓</div>
+              <h3 className="mt-3 text-2xl font-bold">Thanks - we'll be in touch.</h3>
               <p className="mt-2 text-muted-foreground">Your request is with our estimator team.</p>
             </div>
           ) : (
             <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="space-y-4">
               <h2 className="text-2xl font-bold">Book a site survey</h2>
-              <p className="text-sm text-muted-foreground">Distant sites are quoted for transport up-front — this covers travel where the destination is far and helps us commit our team fully to your project.</p>
+              <p className="text-sm text-muted-foreground">Distant sites are quoted for transport up-front - this covers travel where the destination is far and helps us commit our team fully to your project.</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Full name" name="name" required />
                 <Field label="Phone" name="phone" type="tel" required />
@@ -68,7 +68,7 @@ function ContactPage() {
               <Field label="Site location" name="location" placeholder="e.g. Karen, Nairobi" />
               <div>
                 <label className="mb-1.5 block text-sm font-medium">Project brief</label>
-                <textarea rows={4} className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" placeholder="Tell us about your project \u2014 number of cars, roofing preference, any details\u2026" />
+                <textarea rows={4} className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" placeholder="Tell us about your project - number of cars, roofing preference, any details..." />
               </div>
               <button type="submit" className="w-full rounded-md bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-elevated hover:scale-[1.01] transition-transform">
                 Request survey

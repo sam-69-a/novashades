@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import heroImg from "@/assets/hero-shade.jpg";
 
-const title = "Nova Shades Journal — Guides on Car Shades, Fencing & Fabrication in Kenya";
-const description = "Guides on car shade materials, cost planning, fencing choices and fabrication tips — written by Nova's engineering team.";
+const title = "Nova Shades Journal - Guides on Car Shades, Fencing & Fabrication in Kenya";
+const description = "Guides on car shade materials, cost planning, fencing choices and fabrication tips - written by Nova's engineering team.";
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
@@ -36,14 +36,14 @@ const KEY = "nova_blog_v1";
 const ADMIN_KEY = "nova_admin_v1";
 
 const seed: Post[] = [
-  { id: "b1", cat: "Materials", t: "90% UV vs 100% Waterproof: Which Shade Fabric Fits You?", d: "Breathable HDPE or fully waterproof PVC — the honest comparison.",
-    body: "HDPE 90% UV blocks the sun and drops parking heat, but rain passes through as a fine mist. PVC 100% is a solid membrane — no UV, no rain — and costs 25 to 40% more because the fabric, frame and drainage detailing are all heavier. Choose PVC when you park daily and can't wash a wet car; choose HDPE for compounds and cost-sensitive homes." },
+  { id: "b1", cat: "Materials", t: "90% UV vs 100% Waterproof: Which Shade Fabric Fits You?", d: "Breathable HDPE or fully waterproof PVC - the honest comparison.",
+    body: "HDPE 90% UV blocks the sun and drops parking heat, but rain passes through as a fine mist. PVC 100% is a solid membrane - no UV, no rain - and costs 25 to 40% more because the fabric, frame and drainage detailing are all heavier. Choose PVC when you park daily and can't wash a wet car; choose HDPE for compounds and cost-sensitive homes." },
   { id: "b2", cat: "Materials", t: "Shade Maintenance: A 12-Month Checklist", d: "Simple checks that add years to your structure's life.",
     body: "Every 6 months: rinse fabric with a hose, tighten visible bolts, inspect cable tension, check drainage. Annually: touch up paint on scratches, re-tension fabric if slack, and photograph corners for future comparison." },
   { id: "b3", cat: "Pricing", t: "Factors Affecting Prices in Kenya", d: "Six real things that move the price across every Nova service.",
-    body: "Prices in Kenya move with: (1) material — PVC vs HDPE, structural steel vs tubular, wood vs plain metal, (2) structure type — cantilever and curved shades cost more than standard; sliding automated gates more than manual; (3) size and span — wider spans need thicker steel, (4) site conditions — rocky ground, slopes, tie-ins to existing walls, difficult access, (5) location — remote sites add transport, (6) finish — the coating, glazing and hardware you choose set the final look and lifespan." },
-  { id: "b4", cat: "Design", t: "Cantilever vs Standard Carports — Which Should You Choose?", d: "Column-free elegance vs cost-effective posts.",
-    body: "Cantilever shades are anchored on one side only — no columns in front of the car. They look premium and make driveways easier to use, but cost 30 to 50% more than standard four-post shades. Standard shades are cheaper and simpler; ideal when budget matters more than aesthetics." },
+    body: "Prices in Kenya move with: (1) material - PVC vs HDPE, structural steel vs tubular, wood vs plain metal, (2) structure type - cantilever and curved shades cost more than standard; sliding automated gates more than manual; (3) size and span - wider spans need thicker steel, (4) site conditions - rocky ground, slopes, tie-ins to existing walls, difficult access, (5) location - remote sites add transport, (6) finish - the coating, glazing and hardware you choose set the final look and lifespan." },
+  { id: "b4", cat: "Design", t: "Cantilever vs Standard Carports - Which Should You Choose?", d: "Column-free elegance vs cost-effective posts.",
+    body: "Cantilever shades are anchored on one side only - no columns in front of the car. They look premium and make driveways easier to use, but cost 30 to 50% more than standard four-post shades. Standard shades are cheaper and simpler; ideal when budget matters more than aesthetics." },
   { id: "b5", cat: "Design", t: "5 Curved Shade Designs Transforming Kenyan Homes", d: "From gentle arches to bold parabolic profiles.",
     body: "Curved shades read as architecture rather than as a car park. Popular profiles: gentle arch, half-barrel, wave, parabolic and butterfly. All can be executed in either HDPE or PVC, though PVC holds curved geometry more cleanly over the long term." },
   { id: "b6", cat: "Commercial", t: "Office Parking Shade Planning: Capacity, Drainage & Branding", d: "What facility managers need to spec before RFQs go out.",
@@ -82,7 +82,7 @@ function BlogPage() {
   const remove = (id: string) => { if (confirm("Remove this post?")) persist(posts.filter(p => p.id !== id)); };
 
   return (
-    <Section eyebrow="Journal" title="Nova Shades Journal \u2014 Guides & Field Notes" description="Written by the people who design and install Nova structures every week." h1 patterned>
+    <Section eyebrow="Journal" title="Nova Shades Journal - Guides & Field Notes" description="Written by the people who design and install Nova structures every week." h1 patterned>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <button onClick={toggleAdmin} className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-muted-foreground hover:bg-white/10">
           {admin ? "Exit admin mode" : "Admin"}
