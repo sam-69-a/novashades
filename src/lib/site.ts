@@ -69,7 +69,7 @@ export const services: Service[] = [
     name: "Curved & Arched Car Shades",
     category: "shade",
     blurb: "Sleek arched profile for hotels, apartments and executive residences.",
-    info: "Curved shades use pre-bent steel arches, a more advanced fabrication process that adds ~15–25% to the price. The reward is a graceful profile, better rain runoff and a premium look that suits hotels, apartments and villas.",
+    info: "Curved shades use pre-bent steel arches, a more advanced fabrication process that adds ~15-25% to the price. The reward is a graceful profile, better rain runoff and a premium look that suits hotels, apartments and villas.",
     image: svcCurved,
     unit: "per car",
     from: 140000,
@@ -289,7 +289,7 @@ export const counties = ["Nairobi", "Nakuru", "Mombasa", "Kisumu", "Eldoret", "N
 export const faqs = [
   {
     q: "What is the difference between 90% UV and 100% UV waterproof shade materials?",
-    a: "90% UV shade fabric (HDPE) is a breathable knitted cloth that blocks about 90–95% of harmful UV rays and drastically cuts heat, but it lets rain pass through in a fine mist. It is lighter, cheaper, and ideal for parking where dust and sun matter more than rainfall. 100% UV waterproof material (PVC-coated polyester) is a solid membrane that blocks all UV and every drop of rain. It costs 25–40% more because the fabric itself is more expensive, requires stronger frames to carry rainwater load, and needs gutters and drainage detailing.",
+    a: "90% UV shade fabric (HDPE) is a breathable knitted cloth that blocks about 90-95% of harmful UV rays and drastically cuts heat, but it lets rain pass through in a fine mist. It is lighter, cheaper, and ideal for parking where dust and sun matter more than rainfall. 100% UV waterproof material (PVC-coated polyester) is a solid membrane that blocks all UV and every drop of rain. It costs 25-40% more because the fabric itself is more expensive, requires stronger frames to carry rainwater load, and needs gutters and drainage detailing.",
   },
   {
     q: "What factors affect prices in Kenya (across shades, fencing, gates & fabrication)?",
@@ -297,7 +297,7 @@ export const faqs = [
   },
   {
     q: "How long does installation take?",
-    a: "Small residential shades take 3–5 days from site survey to handover. Larger commercial projects (10+ bays, tensile structures, full perimeter fencing) run 2–4 weeks depending on fabrication load.",
+    a: "Small residential shades take 3-5 days from site survey to handover. Larger commercial projects (10+ bays, tensile structures, full perimeter fencing) run 2-4 weeks depending on fabrication load.",
   },
   {
     q: "Do you install across Kenya?",
