@@ -67,7 +67,7 @@ function ServicesPage() {
             description={meta.description}
             className={idx % 2 === 1 ? "border-t border-white/5 bg-panel" : ""}
           >
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <div className="mt-12 grid gap-6 lg:grid-cols-2">
               {list.map((s) => (
                 <article key={s.slug} className="group overflow-hidden rounded-2xl border border-border bg-card transition-all hover:border-primary/40">
                   <div className="grid gap-0 md:grid-cols-2">
