@@ -278,7 +278,8 @@ export const fabricationPriceByType: Record<string, { name: string; perM2: numbe
   door_security: { name: "Security Door", perM2: 15000, note: "Reinforced steel, multi-lock" },
   window: { name: "Aluminium Window", perM2: 12000, note: "Tinted glass options" },
   grill: { name: "Balcony Grill / Rail", perM2: 8000, note: "Contemporary steel design" },
-  stairs: { name: "In-House Stairs (per flight)", perM2: 145000, note: "Steel structure with wood or steel finish" },
+  stairs: { name: "Staircase + Railings (per flight)", perM2: 145000, note: "Full package: steel structure + timber treads + balustrade" },
+  stair_railings: { name: "Staircase Railings Only (per metre)", perM2: 6500, note: "For existing concrete or timber staircases" },
 };
 
 /** We install countrywide. */
