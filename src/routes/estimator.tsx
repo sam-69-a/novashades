@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Section } from "@/components/site/Section";
-import { materials, site, shadePriceByCars, shadeServiceMultiplier } from "@/lib/site";
+import { materials, site, shadePriceByCars, shadeServiceMultiplier } from "@/lib/site"
+import { useSiteContent } from "@/lib/content";
 import { usePrices } from "@/lib/prices";
 import { Calculator, MessageCircle, Phone, ArrowRight } from "lucide-react";
 import svcCantilever from "@/assets/svc-cantilever.jpg";
@@ -36,6 +37,7 @@ const shadeTypes = [
 
 function EstimatorPage() {
   const prices = usePrices();
+  const { content, phoneHref, whatsappHref: waRoot } = useSiteContent();
   const [mode, setMode] = useState<Mode>("shade");
 
   const [cars, setCars] = useState(2);
@@ -206,8 +208,8 @@ function EstimatorPage() {
             <a href={waLink} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-primary-foreground hover:scale-[1.01] transition-transform">
               <MessageCircle className="h-4 w-4" /> Send to WhatsApp <ArrowRight className="h-4 w-4" />
             </a>
-            <a href={site.phoneHref} className="flex w-full items-center justify-center gap-2 rounded-md border border-white/15 bg-white/5 px-4 py-3 font-semibold hover:bg-white/10">
-              <Phone className="h-4 w-4" /> {site.phone}
+            <a href={phoneHref} className="flex w-full items-center justify-center gap-2 rounded-md border border-white/15 bg-white/5 px-4 py-3 font-semibold hover:bg-white/10">
+              <Phone className="h-4 w-4" /> {content.phone}
             </a>
           </div>
           <p className="mt-4 text-center text-xs text-muted-foreground">{site.hours}</p>

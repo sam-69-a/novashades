@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Section } from "@/components/site/Section";
-import { site, services } from "@/lib/site";
+import { site, services } from "@/lib/site"
+import { useSiteContent } from "@/lib/content";
 import { Phone, Mail, MessageCircle, MapPin, Clock } from "lucide-react";
 import { useState } from "react";
 import heroImg from "@/assets/hero-shade.jpg";
@@ -39,6 +40,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
+  const { content, phoneHref, whatsappHref } = useSiteContent();
   const [submitted, setSubmitted] = useState(false);
   return (
     <Section eyebrow="Contact" title="Contact Nova Shades - Serving Clients Across Kenya" description="Reach us the way you prefer. We book site visits any day of the week." h1 patterned>
@@ -79,17 +81,17 @@ function ContactPage() {
         </div>
 
         <div className="space-y-6">
-          <a href={site.phoneHref} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-6 hover:border-primary/40">
+          <a href={phoneHref} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-6 hover:border-primary/40">
             <div className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary"><Phone className="h-5 w-5" /></div>
-            <div><div className="font-bold">Call us</div><div className="text-muted-foreground">{site.phone}</div></div>
+            <div><div className="font-bold">Call us</div><div className="text-muted-foreground">{content.phone}</div></div>
           </a>
-          <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-6 hover:border-primary/40">
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-6 hover:border-primary/40">
             <div className="grid h-11 w-11 place-items-center rounded-lg bg-whatsapp/15 text-whatsapp"><MessageCircle className="h-5 w-5" /></div>
             <div><div className="font-bold">WhatsApp</div><div className="text-muted-foreground">Instant chat with our team</div></div>
           </a>
-          <a href={`mailto:${site.email}`} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-6 hover:border-primary/40">
+          <a href={`mailto:${content.email}`} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-6 hover:border-primary/40">
             <div className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary"><Mail className="h-5 w-5" /></div>
-            <div><div className="font-bold">Email</div><div className="text-muted-foreground">{site.email}</div></div>
+            <div><div className="font-bold">Email</div><div className="text-muted-foreground">{content.email}</div></div>
           </a>
           <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-6">
             <div className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary"><Clock className="h-5 w-5" /></div>
