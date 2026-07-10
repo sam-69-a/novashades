@@ -58,7 +58,7 @@ export function useStats() {
 export function AdminBar() {
   const { admin, login, logout } = useAdmin();
   return (
-    <div className="border-b border-white/5 bg-[oklch(0.13_0.04_258)]/60 backdrop-blur">
+    <div className="border-b border-white/5 bg-panel/60 backdrop-blur">
       <div className="container-x flex items-center justify-end gap-2 py-1.5 text-xs">
         {admin ? (
           <>

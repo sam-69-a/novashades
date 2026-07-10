@@ -111,7 +111,7 @@ function Home() {
         </div>
       </Section>
 
-      <Section eyebrow="Selected work" title="A portfolio built on precision" className="border-t border-white/5 bg-[oklch(0.13_0.04_258)]">
+      <Section eyebrow="Selected work" title="A portfolio built on precision" className="border-t border-white/5 bg-panel">
         <div className="mt-14 grid gap-4 md:grid-cols-6 md:grid-rows-2">
           <FeaturedTile img={residential} title="Karen Residence" tag="Residential" span="md:col-span-3 md:row-span-2" />
           <FeaturedTile img={commercial} title="Westlands Business Park" tag="Commercial" span="md:col-span-3" />
@@ -136,7 +136,7 @@ function Home() {
         </div>
       </Section>
 
-      <Section eyebrow="Client stories" title="Trusted by homeowners, developers & institutions" className="border-t border-white/5 bg-[oklch(0.13_0.04_258)]">
+      <Section eyebrow="Client stories" title="Trusted by homeowners, developers & institutions" className="border-t border-white/5 bg-panel">
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { q: "Nova replaced our leaking parking canopy with a PVC tensile that looks better than the building itself. Two years in, zero issues.", a: "Wanjiru M.", r: "Facility Manager, Westlands" },
@@ -189,7 +189,7 @@ function StatsBand({ admin, stats, onSave }: { admin: boolean; stats: SiteStats;
     { key: "support", label: "WhatsApp & phone lines" },
   ];
   return (
-    <section className="border-y border-white/5 bg-[oklch(0.13_0.04_258)]">
+    <section className="border-y border-white/5 bg-panel">
       <div className="container-x grid grid-cols-2 gap-6 py-10 md:grid-cols-4 md:py-14">
         {rows.map((r) => (
           <div key={r.key} className="text-center md:text-left">

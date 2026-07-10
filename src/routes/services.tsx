@@ -65,7 +65,7 @@ function ServicesPage() {
             eyebrow={meta.eyebrow}
             title={meta.title}
             description={meta.description}
-            className={idx % 2 === 1 ? "border-t border-white/5 bg-[oklch(0.13_0.04_258)]" : ""}
+            className={idx % 2 === 1 ? "border-t border-white/5 bg-panel" : ""}
           >
             <div className="mt-12 grid gap-6 md:grid-cols-2">
               {list.map((s) => (
@@ -118,7 +118,7 @@ function ServicesPage() {
         eyebrow="Premium curve"
         title="Curved Car Shade Prices"
         description="Curved shades cost slightly more than cantilever because the pre-bent steel arches take more fabrication time and precision."
-        className="border-t border-white/5 bg-[oklch(0.13_0.04_258)]"
+        className="border-t border-white/5 bg-panel"
       >
         <PriceTableCars rows={prices.curved} admin={prices.admin} onSave={prices.updateCurved} />
       </Section>
@@ -147,7 +147,7 @@ function ServicesPage() {
       </Section>
 
       {/* Fabrication pricing */}
-      <Section eyebrow="Fabrication" title="Gates, Doors, Windows & Grills \u2014 per m\u00b2" className="border-t border-white/5 bg-[oklch(0.13_0.04_258)]">
+      <Section eyebrow="Fabrication" title="Gates, Doors, Windows & Grills \u2014 per m\u00b2" className="border-t border-white/5 bg-panel">
         <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-card">
           <table className="w-full text-sm">
             <thead className="bg-white/5 text-left text-xs uppercase tracking-wider text-muted-foreground">
