@@ -208,6 +208,9 @@ export const services: Service[] = [
     unit: "per metre",
     from: 6500,
   },
+];
+
+
 
 /**
  * Cantilever car shades — installed prices (KES).
