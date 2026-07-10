@@ -2,11 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { site, services } from "@/lib/site";
 import { Logo } from "@/components/site/Logo";
+import { useSiteContent } from "@/lib/content";
 import footerBg from "@/assets/footer-bg.jpg";
 
 export function Footer() {
+  const { content, phoneHref } = useSiteContent();
   return (
-    <footer className="relative isolate overflow-hidden border-t border-white/5">
+    <footer className="relative isolate overflow-hidden border-t border-border">
       <img src={footerBg} alt="" aria-hidden loading="lazy" width={1920} height={720} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-background/85 via-background/90 to-background" />
 
@@ -18,9 +20,9 @@ export function Footer() {
             Engineered structures, secure perimeters and architectural steelwork - designed, fabricated and installed for clients across Kenya.
           </p>
           <div className="mt-5 space-y-2 text-sm text-muted-foreground">
-            <a href={site.phoneHref} className="flex items-center gap-2 hover:text-foreground"><Phone className="h-4 w-4 text-primary" />{site.phone}</a>
-            <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-foreground"><Mail className="h-4 w-4 text-primary" />{site.email}</a>
-            <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" />{site.address}</p>
+            <a href={phoneHref} className="flex items-center gap-2 hover:text-foreground"><Phone className="h-4 w-4 text-primary" />{content.phone}</a>
+            <a href={`mailto:${content.email}`} className="flex items-center gap-2 hover:text-foreground"><Mail className="h-4 w-4 text-primary" />{content.email}</a>
+            <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" />{content.address}</p>
           </div>
         </div>
 
@@ -44,10 +46,10 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/5 bg-background/60 backdrop-blur">
+      <div className="border-t border-border bg-background/60 backdrop-blur">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted-foreground md:flex-row">
           <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <p>Shades • Fencing • Gates • Stairs • Fabrication</p>
+          <p>Shades . Fencing . Gates . Stairs . Fabrication</p>
         </div>
       </div>
     </footer>
