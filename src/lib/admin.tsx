@@ -32,7 +32,7 @@ export function useAdmin() {
     if (p === "nova2026") {
       localStorage.setItem(ADMIN_KEY, "1");
       setAdmin(true);
-      alert("Admin mode enabled — you can now edit prices, portfolio, gallery and journal from any page.");
+      alert("Admin mode enabled - you can now edit prices, portfolio, gallery and journal from any page.");
     } else if (p) alert("Incorrect passcode.");
   };
   const logout = () => { localStorage.removeItem(ADMIN_KEY); setAdmin(false); };
@@ -58,12 +58,12 @@ export function useStats() {
 export function AdminBar() {
   const { admin, login, logout } = useAdmin();
   return (
-    <div className="border-b border-white/5 bg-[oklch(0.13_0.04_258)]/60 backdrop-blur">
+    <div className="border-b border-white/5 bg-panel/60 backdrop-blur">
       <div className="container-x flex items-center justify-end gap-2 py-1.5 text-xs">
         {admin ? (
           <>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-2.5 py-1 text-primary">
-              <Pencil className="h-3 w-3" /> Admin mode active — edit any page
+              <Pencil className="h-3 w-3" /> Admin mode active - edit any page
             </span>
             <button onClick={logout} className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-muted-foreground hover:bg-white/10">
               <LogOut className="h-3 w-3" /> Sign out

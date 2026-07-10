@@ -52,7 +52,7 @@ function AboutPage() {
         </div>
       </Section>
 
-      <Section eyebrow="How we work" title="From Sketch to Signed Handover" className="border-t border-white/5 bg-[oklch(0.13_0.04_258)]">
+      <Section eyebrow="How we work" title="From Sketch to Signed Handover" className="border-t border-white/5 bg-panel">
         <ol className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-4">
           {[
             ["01", "Site survey", "We visit, measure and understand your usage patterns."],

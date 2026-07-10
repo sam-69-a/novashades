@@ -1,10 +1,11 @@
-import { site } from "@/lib/site";
 import { MessageCircle } from "lucide-react";
+import { useSiteContent } from "@/lib/content";
 
 export function WhatsAppFab() {
+  const { whatsappHref } = useSiteContent();
   return (
     <a
-      href={site.whatsappHref}
+      href={whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

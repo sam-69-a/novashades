@@ -9,7 +9,10 @@ export function Section({
   return (
     <section className={`relative py-20 md:py-28 ${className}`}>
       {patterned && (
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-pattern opacity-[0.08]" />
+        <>
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 bg-pattern opacity-25" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-background/80" />
+        </>
       )}
       <div className="container-x">
         {(eyebrow || title || description) && (

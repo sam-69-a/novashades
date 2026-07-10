@@ -18,7 +18,7 @@ export const site = {
   name: "Nova Shades & Fabricators",
   shortName: "Nova Shades",
   tagline: "Kenya's Premium Fabricators",
-  seoTagline: "Kenya's Premium Fabricators — Shades, Fencing, Gates, Stairs & Steelwork",
+  seoTagline: "Kenya's Premium Fabricators - Shades, Fencing, Gates, Stairs & Steelwork",
   phone: "0700 377 733",
   phoneHref: "tel:+254700377733",
   whatsapp: "254700377733",
@@ -26,7 +26,7 @@ export const site = {
   email: "novashades@gmail.com",
   city: "Kenya",
   address: "Serving clients across Kenya",
-  hours: "Reach out any time — we book site visits 7 days a week.",
+  hours: "Reach out any time - we book site visits 7 days a week.",
 };
 
 export type ServiceCategory = "shade" | "fencing" | "fabrication";
@@ -49,7 +49,7 @@ export const services: Service[] = [
     name: "Cantilever Car Shades",
     category: "shade",
     blurb: "Column-free coverage engineered for premium residences and showrooms.",
-    info: "A cantilever shade is anchored on one side only — so cars can pull in and out without dodging posts. Perfect for driveways where clean access and a modern silhouette matter. Fabricated from box-section steel with tensioned HDPE or PVC fabric.",
+    info: "A cantilever shade is anchored on one side only - so cars can pull in and out without dodging posts. Perfect for driveways where clean access and a modern silhouette matter. Fabricated from box-section steel with tensioned HDPE or PVC fabric.",
     image: svcCantilever,
     unit: "per car",
     from: 120000,
@@ -69,7 +69,7 @@ export const services: Service[] = [
     name: "Curved & Arched Car Shades",
     category: "shade",
     blurb: "Sleek arched profile for hotels, apartments and executive residences.",
-    info: "Curved shades use pre-bent steel arches, a more advanced fabrication process that adds ~15–25% to the price. The reward is a graceful profile, better rain runoff and a premium look that suits hotels, apartments and villas.",
+    info: "Curved shades use pre-bent steel arches, a more advanced fabrication process that adds ~15-25% to the price. The reward is a graceful profile, better rain runoff and a premium look that suits hotels, apartments and villas.",
     image: svcCurved,
     unit: "per car",
     from: 140000,
@@ -81,7 +81,7 @@ export const services: Service[] = [
     blurb: "Architectural sails and canopies for malls, hotels and institutions.",
     info: "High-tension PVC or PTFE fabric stretched across masts and cables. Custom-engineered per project for wind and snow load. Used for hotel courtyards, mall atriums, event decks and landmark entrances.",
     image: svcTensile,
-    unit: "per m²",
+    unit: "per m2",
     from: 6500,
   },
   {
@@ -91,14 +91,14 @@ export const services: Service[] = [
     blurb: "Aluminium and timber pergolas with motorised louver options.",
     info: "Aluminium or timber pergolas with fixed slats or motorised louvers that tilt open and closed. Great for patios, roof terraces and outdoor lounges. Optional integrated LED lighting and rain sensors.",
     image: svcPergola,
-    unit: "per m²",
+    unit: "per m2",
     from: 9500,
   },
   {
     slug: "walkways",
     name: "Walkway Canopies",
     category: "shade",
-    blurb: "Schools, hospitals and campuses — rain-proof pedestrian corridors.",
+    blurb: "Schools, hospitals and campuses - rain-proof pedestrian corridors.",
     info: "Continuous covered walkways linking buildings on schools, hospitals and campuses. Curved polycarbonate or metal roofing on a steel frame. Rain-proof, well-drained and safe for high pedestrian traffic.",
     image: svcWalkway,
     unit: "per m",
@@ -111,7 +111,7 @@ export const services: Service[] = [
     blurb: "UV-blocking sails and structures for resorts and private villas.",
     info: "Triangular shade sails or fixed canopies over pools, decks and lounging areas. UV-stable HDPE fabric in warm resort colours. Anchored to walls, posts or existing structures.",
     image: svcPool,
-    unit: "per m²",
+    unit: "per m2",
     from: 5500,
   },
 
@@ -120,7 +120,7 @@ export const services: Service[] = [
     slug: "clearview",
     name: "Clearview / Anti-Climb Fencing",
     category: "fencing",
-    blurb: "High-security 358 mesh clearview panels — modern, transparent, impossible to climb.",
+    blurb: "High-security 358 mesh clearview panels - modern, transparent, impossible to climb.",
     info: "358 mesh (3\" x 0.5\" x 8-gauge) panels that are almost impossible to climb or cut. Popular for residential estates, embassies, offices and sensitive installations.",
     image: svcClearview,
     unit: "per meter",
@@ -130,7 +130,7 @@ export const services: Service[] = [
     slug: "chainlink",
     name: "Chainlink & Concrete Post Fencing",
     category: "fencing",
-    blurb: "Galvanized chainlink on precast concrete posts — fast, durable perimeter security.",
+    blurb: "Galvanized chainlink on precast concrete posts - fast, durable perimeter security.",
     info: "Precast concrete posts set in concrete footings with galvanized chainlink mesh. Fast to install, low-cost and durable. Optional barbed wire top strands and razor coil.",
     image: svcChainlink,
     unit: "per meter",
@@ -141,7 +141,7 @@ export const services: Service[] = [
     name: "Wrought Iron & Steel Picket Fencing",
     category: "fencing",
     blurb: "Custom-forged pickets and ornamental panels for residential estates.",
-    info: "Ornamental pickets with cast finials — classic or contemporary. Hand-welded in our workshop, primed, and finished in your chosen colour. Adds real curb appeal.",
+    info: "Ornamental pickets with cast finials - classic or contemporary. Hand-welded in our workshop, primed, and finished in your chosen colour. Adds real curb appeal.",
     image: svcPicket,
     unit: "per meter",
     from: 6500,
@@ -153,19 +153,19 @@ export const services: Service[] = [
     name: "Modern Sliding & Swing Gates",
     category: "fabrication",
     blurb: "Automated sliding gates and hand-crafted swing gates in steel and aluminium.",
-    info: "Sliding, swing and cantilever gates in steel, aluminium and steel-timber composite. Optional motorisation with remote, keypad and phone control. Custom designs — send us a sketch or Pinterest board.",
+    info: "Sliding, swing and cantilever gates in steel, aluminium and steel-timber composite. Optional motorisation with remote, keypad and phone control. Custom designs - send us a sketch or Pinterest board.",
     image: svcGate,
-    unit: "per m²",
+    unit: "per m2",
     from: 18000,
   },
   {
     slug: "doors",
     name: "Steel & Aluminium Doors",
     category: "fabrication",
-    blurb: "Pivot, French and security doors — architectural detailing, premium finishes.",
+    blurb: "Pivot, French and security doors - architectural detailing, premium finishes.",
     info: "Pivot, French, sliding and reinforced security doors. Steel, aluminium or composite construction. Multi-point locking, with optional timber cladding.",
     image: svcDoor,
-    unit: "per m²",
+    unit: "per m2",
     from: 15000,
   },
   {
@@ -175,7 +175,7 @@ export const services: Service[] = [
     blurb: "Slim-line aluminium and steel windows in the finish you choose.",
     info: "Slim-line aluminium windows in casement, sliding, awning and fixed configurations. Tinted, laminated or double-glazed options.",
     image: svcWindow,
-    unit: "per m²",
+    unit: "per m2",
     from: 12000,
   },
   {
@@ -185,23 +185,35 @@ export const services: Service[] = [
     blurb: "Contemporary grill designs, glass balustrades and steel handrails.",
     info: "Modern vertical-bar grills, glass balustrades and steel handrails for balconies, staircases and mezzanines. Custom designs welded and finished in the workshop.",
     image: svcGrill,
-    unit: "per m²",
+    unit: "per m2",
     from: 8000,
   },
   {
     slug: "stairs",
-    name: "In-House Stairs & Railings",
+    name: "Staircase + Railings (Full Package)",
     category: "fabrication",
-    blurb: "Bespoke internal staircases in steel with oak or mahogany wood finish.",
-    info: "Straight, L-shape, U-shape, spiral and floating staircases fabricated in our workshop from structural steel — topped with oak, mahogany or engineered timber treads. Paired with matching steel, glass or wood balustrades. Ideal for maisonettes, apartments, showrooms and hotels.",
+    blurb: "Complete in-house staircase with matching balustrades - steel structure finished in oak, mahogany or engineered timber.",
+    info: "Straight, L-shape, U-shape, spiral and floating staircases fabricated in our workshop from structural steel and topped with oak, mahogany or engineered timber treads. Paired with matching steel, glass or wood balustrades. Ideal for maisonettes, apartments, showrooms and hotels where the staircase is being built new.",
     image: svcStairs,
     unit: "per flight",
     from: 145000,
   },
+  {
+    slug: "stair-railings",
+    name: "Staircase Railings Only",
+    category: "fabrication",
+    blurb: "Handrails and balustrades for existing concrete or timber staircases - modern steel, glass or wood.",
+    info: "For homes where the staircase is already cast in concrete or built in timber and all that is missing is the safety railing. We fabricate and install modern balustrades in steel, glass, cable or wood picket - custom-designed to match your interior.",
+    image: svcGrill,
+    unit: "per metre",
+    from: 6500,
+  },
 ];
 
+
+
 /**
- * Cantilever car shades — installed prices (KES).
+ * Cantilever car shades - installed prices (KES).
  * Two material tiers: 90% UV non-waterproof HDPE, and 100% UV waterproof PVC.
  */
 export type CarPriceRow = {
@@ -220,7 +232,7 @@ export const cantileverPrices: CarPriceRow[] = [
   { cars: 6, size: "18.0m x 5.5m", hdpe: 515000, pvc: 700000 },
 ];
 
-/** Curved car shades — higher due to pre-bent arches & advanced fabrication. */
+/** Curved car shades - higher due to pre-bent arches & advanced fabrication. */
 export const curvedPrices: CarPriceRow[] = [
   { cars: 1, size: "3.0m x 5.5m", hdpe: 145000, pvc: 195000 },
   { cars: 2, size: "6.0m x 5.5m", hdpe: 235000, pvc: 315000 },
@@ -266,28 +278,29 @@ export const fabricationPriceByType: Record<string, { name: string; perM2: numbe
   door_security: { name: "Security Door", perM2: 15000, note: "Reinforced steel, multi-lock" },
   window: { name: "Aluminium Window", perM2: 12000, note: "Tinted glass options" },
   grill: { name: "Balcony Grill / Rail", perM2: 8000, note: "Contemporary steel design" },
-  stairs: { name: "In-House Stairs (per flight)", perM2: 145000, note: "Steel structure with wood or steel finish" },
+  stairs: { name: "Staircase + Railings (per flight)", perM2: 145000, note: "Full package: steel structure + timber treads + balustrade" },
+  stair_railings: { name: "Staircase Railings Only (per metre)", perM2: 6500, note: "For existing concrete or timber staircases" },
 };
 
 /** We install countrywide. */
 export const counties = ["Nairobi", "Nakuru", "Mombasa", "Kisumu", "Eldoret", "Naivasha", "Nyeri", "Machakos", "Kiambu", "Thika"];
 
-/** FAQ content — rendered on services page & used for FAQPage JSON-LD. */
+/** FAQ content - rendered on services page & used for FAQPage JSON-LD. */
 export const faqs = [
   {
     q: "What is the difference between 90% UV and 100% UV waterproof shade materials?",
-    a: "90% UV shade fabric (HDPE) is a breathable knitted cloth that blocks about 90–95% of harmful UV rays and drastically cuts heat, but it lets rain pass through in a fine mist. It is lighter, cheaper, and ideal for parking where dust and sun matter more than rainfall. 100% UV waterproof material (PVC-coated polyester) is a solid membrane that blocks all UV and every drop of rain. It costs 25–40% more because the fabric itself is more expensive, requires stronger frames to carry rainwater load, and needs gutters and drainage detailing.",
+    a: "90% UV shade fabric (HDPE) is a breathable knitted cloth that blocks about 90-95% of harmful UV rays and drastically cuts heat, but it lets rain pass through in a fine mist. It is lighter, cheaper, and ideal for parking where dust and sun matter more than rainfall. 100% UV waterproof material (PVC-coated polyester) is a solid membrane that blocks all UV and every drop of rain. It costs 25-40% more because the fabric itself is more expensive, requires stronger frames to carry rainwater load, and needs gutters and drainage detailing.",
   },
   {
     q: "What factors affect prices in Kenya (across shades, fencing, gates & fabrication)?",
-    a: "Six things move the price on any Nova service: (1) Material choice — PVC waterproof costs more than HDPE; solid steel gates more than tubular; wood-topped stairs more than plain steel. (2) Structure type — curved and cantilever shades cost more than standard four-post; sliding automated gates cost more than manual swing gates. (3) Size and span — wider spans need heavier steel sections. (4) Site conditions — rocky ground, sloped compounds, tie-ins to existing walls and difficult access all add labour. (5) Location — sites far from our base attract transport and accommodation. (6) Finish — the coating, glazing and hardware you choose set the final look and lifespan.",
+    a: "Six things move the price on any Nova service: (1) Material choice - PVC waterproof costs more than HDPE; solid steel gates more than tubular; wood-topped stairs more than plain steel. (2) Structure type - curved and cantilever shades cost more than standard four-post; sliding automated gates cost more than manual swing gates. (3) Size and span - wider spans need heavier steel sections. (4) Site conditions - rocky ground, sloped compounds, tie-ins to existing walls and difficult access all add labour. (5) Location - sites far from our base attract transport and accommodation. (6) Finish - the coating, glazing and hardware you choose set the final look and lifespan.",
   },
   {
     q: "How long does installation take?",
-    a: "Small residential shades take 3–5 days from site survey to handover. Larger commercial projects (10+ bays, tensile structures, full perimeter fencing) run 2–4 weeks depending on fabrication load.",
+    a: "Small residential shades take 3-5 days from site survey to handover. Larger commercial projects (10+ bays, tensile structures, full perimeter fencing) run 2-4 weeks depending on fabrication load.",
   },
   {
     q: "Do you install across Kenya?",
-    a: "Yes — we install countrywide. Nairobi, Nakuru, Mombasa, Kisumu, Eldoret, Naivasha and beyond. Sites outside our metro attract transport and accommodation costs, quoted transparently up-front.",
+    a: "Yes - we install countrywide. Nairobi, Nakuru, Mombasa, Kisumu, Eldoret, Naivasha and beyond. Sites outside our metro attract transport and accommodation costs, quoted transparently up-front.",
   },
 ];
