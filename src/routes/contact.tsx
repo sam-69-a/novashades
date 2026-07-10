@@ -95,12 +95,12 @@ function ContactPage() {
           </a>
           <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-6">
             <div className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary"><Clock className="h-5 w-5" /></div>
-            <div><div className="font-bold">Availability</div><div className="text-muted-foreground">{site.hours}</div></div>
+            <div><div className="font-bold">Availability</div><div className="text-muted-foreground">{content.hours}</div></div>
           </div>
           <div className="rounded-2xl border border-white/10 bg-card p-6">
             <div className="flex items-start gap-4">
               <div className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary"><MapPin className="h-5 w-5" /></div>
-              <div><div className="font-bold">Workshop</div><div className="text-muted-foreground">{site.address}</div></div>
+              <div><div className="font-bold">Workshop</div><div className="text-muted-foreground">{content.address}</div></div>
             </div>
             <div className="mt-4 aspect-video overflow-hidden rounded-lg border border-white/10">
               <iframe title="Nova Shades Kenya coverage" src="https://www.google.com/maps?q=Kenya&output=embed" className="h-full w-full grayscale" loading="lazy" />

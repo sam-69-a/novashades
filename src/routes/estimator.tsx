@@ -92,9 +92,9 @@ function EstimatorPage() {
     };
   }, [mode, cars, shadeType, materialId, addons, fenceType, fenceMeters, fabType, fabM2, prices]);
 
-  const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    `Hi Nova, I'd like a formal quote:\n• ${result.summaryLine}\n• Estimated: KSh ${Math.round(result.total).toLocaleString()}`
-  )}`;
+  const waLink = waRoot.replace(/\?text=.*/, "") + "?text=" + encodeURIComponent(
+    `Hi Nova, I\'d like a formal quote:\n- ${result.summaryLine}\n- Estimated: KSh ${Math.round(result.total).toLocaleString()}`
+  );
 
   return (
     <Section eyebrow="Instant estimator" title="Price Your Project in 30 Seconds" description="Transparent numbers. Refine on-site during your survey." h1 patterned>
@@ -212,7 +212,7 @@ function EstimatorPage() {
               <Phone className="h-4 w-4" /> {content.phone}
             </a>
           </div>
-          <p className="mt-4 text-center text-xs text-muted-foreground">{site.hours}</p>
+          <p className="mt-4 text-center text-xs text-muted-foreground">{content.hours}</p>
         </div>
       </div>
     </Section>
