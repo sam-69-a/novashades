@@ -190,15 +190,24 @@ export const services: Service[] = [
   },
   {
     slug: "stairs",
-    name: "In-House Stairs & Railings",
+    name: "Staircase + Railings (Full Package)",
     category: "fabrication",
-    blurb: "Bespoke internal staircases in steel with oak or mahogany wood finish.",
-    info: "Straight, L-shape, U-shape, spiral and floating staircases fabricated in our workshop from structural steel — topped with oak, mahogany or engineered timber treads. Paired with matching steel, glass or wood balustrades. Ideal for maisonettes, apartments, showrooms and hotels.",
+    blurb: "Complete in-house staircase with matching balustrades - steel structure finished in oak, mahogany or engineered timber.",
+    info: "Straight, L-shape, U-shape, spiral and floating staircases fabricated in our workshop from structural steel and topped with oak, mahogany or engineered timber treads. Paired with matching steel, glass or wood balustrades. Ideal for maisonettes, apartments, showrooms and hotels where the staircase is being built new.",
     image: svcStairs,
     unit: "per flight",
     from: 145000,
   },
-];
+  {
+    slug: "stair-railings",
+    name: "Staircase Railings Only",
+    category: "fabrication",
+    blurb: "Handrails and balustrades for existing concrete or timber staircases - modern steel, glass or wood.",
+    info: "For homes where the staircase is already cast in concrete or built in timber and all that is missing is the safety railing. We fabricate and install modern balustrades in steel, glass, cable or wood picket - custom-designed to match your interior.",
+    image: svcGrill,
+    unit: "per metre",
+    from: 6500,
+  },
 
 /**
  * Cantilever car shades — installed prices (KES).
