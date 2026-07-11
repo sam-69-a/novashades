@@ -26,20 +26,20 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
 
 export function Logo({ variant = "default", showTagline = true }: { variant?: "default" | "compact"; showTagline?: boolean }) {
   return (
-    <span className="flex items-center gap-2.5">
-      <LogoMark />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[15px] font-black tracking-[0.14em] text-foreground">
+    <span className="flex items-center gap-2 sm:gap-2.5">
+      <LogoMark className="h-8 w-8 sm:h-9 sm:w-9" />
+      <span className="flex min-w-0 flex-col leading-none">
+        <span className="font-display text-[13px] font-black tracking-[0.12em] text-foreground sm:text-[15px] sm:tracking-[0.14em]">
           NOVA <span className="text-primary">SHADES</span>
-          {variant === "default" && <span className="text-foreground/70"> &amp; FABRICATORS</span>}
+          {variant === "default" && <span className="hidden text-foreground/70 sm:inline"> &amp; FABRICATORS</span>}
         </span>
         {showTagline && (
-          <span className="mt-1 font-display text-[9px] font-semibold uppercase tracking-[0.24em] text-primary/80">
+          <span className="mt-1 hidden font-display text-[9px] font-semibold uppercase tracking-[0.24em] text-primary/80 sm:inline">
             {site.seoTagline.split(" ").slice(0, 5).join(" ")}
           </span>
         )}
       </span>
-      <span className="sr-only">{site.name} \u2014 {site.seoTagline}</span>
+      <span className="sr-only">{site.name} — {site.seoTagline}</span>
     </span>
   );
 }
