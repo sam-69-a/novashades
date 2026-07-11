@@ -54,7 +54,7 @@ function Home() {
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <img src={heroImg} alt="Premium cantilever car parking shade at dusk" width={1920} height={1280} className="h-full w-full object-cover" fetchPriority="high" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-background/35 to-background/85 light:from-background/25 light:via-background/15 light:to-background/70" />
         </div>
         <div className="container-x relative flex min-h-[80vh] flex-col items-center justify-center py-20 text-center md:min-h-[88vh] md:py-32">
           <div className="mx-auto max-w-3xl">
