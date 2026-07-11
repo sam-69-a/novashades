@@ -51,22 +51,22 @@
 :root {
   --radius: 0.75rem;
 
-  /* Dark (default) — reduced blue saturation */
-  --background: oklch(0.17 0.025 258);
+  /* Dark (default) — lifted background so hero/pattern imagery reads through */
+  --background: oklch(0.22 0.022 258);
   --foreground: oklch(0.98 0.005 240);
-  --card: oklch(0.22 0.03 258);
+  --card: oklch(0.26 0.028 258);
   --card-foreground: oklch(0.98 0.005 240);
-  --popover: oklch(0.22 0.03 258);
+  --popover: oklch(0.26 0.028 258);
   --popover-foreground: oklch(0.98 0.005 240);
 
   --primary: oklch(0.78 0.14 235);
   --primary-foreground: oklch(0.16 0.04 258);
 
-  --secondary: oklch(0.30 0.04 258);
+  --secondary: oklch(0.32 0.035 258);
   --secondary-foreground: oklch(0.98 0.005 240);
 
-  --muted: oklch(0.26 0.025 258);
-  --muted-foreground: oklch(0.74 0.015 250);
+  --muted: oklch(0.30 0.022 258);
+  --muted-foreground: oklch(0.78 0.015 250);
 
   --accent: oklch(0.78 0.14 235);
   --accent-foreground: oklch(0.16 0.04 258);
@@ -79,12 +79,12 @@
   --ring: oklch(0.78 0.14 235);
 
   --ink: oklch(0.10 0.03 258);
-  --steel: oklch(0.32 0.04 258);
+  --steel: oklch(0.34 0.035 258);
   --sky: oklch(0.78 0.14 235);
   --whatsapp: oklch(0.68 0.18 145);
 
-  /* Alternate section band — muted, less blue */
-  --panel: oklch(0.20 0.02 258);
+  /* Alternate section band — lifted so it doesn't crush images behind */
+  --panel: oklch(0.24 0.02 258);
 }
 
 .light {
@@ -116,7 +116,8 @@
   --sky: oklch(0.55 0.16 240);
   --whatsapp: oklch(0.55 0.18 145);
 
-  --panel: oklch(0.96 0.008 250);
+  /* Softer band so photography behind still reads */
+  --panel: oklch(0.94 0.012 250);
 }
 
 @utility container-x {
