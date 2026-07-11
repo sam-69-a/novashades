@@ -142,7 +142,16 @@
 }
 
 @utility panel-band {
-  background: var(--panel);
+  background-color: color-mix(in oklab, var(--panel) 82%, transparent);
+  background-image: url("/bg-pattern.jpg");
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: soft-light;
+}
+
+.light .panel-band {
+  background-color: color-mix(in oklab, var(--panel) 78%, transparent);
+  background-blend-mode: overlay;
 }
 
 @utility text-balance {
