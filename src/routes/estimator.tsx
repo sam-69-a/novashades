@@ -98,10 +98,10 @@ function EstimatorPage() {
 
   return (
     <Section eyebrow="Instant estimator" title="Price Your Project in 30 Seconds" description="Transparent numbers. Refine on-site during your survey." h1 patterned>
-      <div className="mx-auto mt-10 inline-flex rounded-xl border border-white/10 bg-card p-1">
+      <div className="mx-auto mt-10 grid w-full max-w-md grid-cols-3 rounded-xl border border-white/10 bg-card p-1 sm:inline-grid sm:w-auto">
         {(["shade", "fencing", "fabrication"] as Mode[]).map(m => (
-          <button key={m} onClick={() => setMode(m)}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold capitalize transition-colors ${mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+          <button key={m} type="button" onClick={() => setMode(m)}
+            className={`rounded-lg px-3 py-2 text-center text-sm font-semibold capitalize transition-colors sm:px-4 ${mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>
             {m === "fabrication" ? "Gates & Grills" : m === "shade" ? "Shades" : "Fencing"}
           </button>
         ))}
