@@ -7,7 +7,7 @@ import { usePrices } from "@/lib/prices";
 import { Calculator, MessageCircle, Phone, ArrowRight } from "lucide-react";
 import svcCantilever from "@/assets/svc-cantilever.jpg";
 
-const title = "Instant Cost Estimator \u2014 Car Shades, Fencing & Fabrication in Nairobi | Nova Shades";
+const title = "Instant Cost Estimator — Car Shades, Fencing & Fabrication in Nairobi | Nova Shades";
 const description = "Get an instant, transparent estimate for your car parking shade, fencing, gate, door or balcony grill project in Nairobi. No sign-up.";
 
 export const Route = createFileRoute("/estimator")({
@@ -66,7 +66,7 @@ function EstimatorPage() {
         total: subtotal + addonTotal,
         summary: [
           ["Cars", `${cars}`],
-          ["Coverage", `~${area} m\u00b2`],
+          ["Coverage", `~${area} m²`],
           ["Structure", shadeTypes.find(s => s.id === shadeType)!.name],
           ["Material", mat.name],
           ["Extras", `KSh ${addonTotal.toLocaleString()}`],
@@ -87,8 +87,8 @@ function EstimatorPage() {
     const total = f.perM2 * fabM2;
     return {
       total,
-      summary: [["Item", f.name], ["Spec", f.note], ["Size", `${fabM2} m\u00b2`], ["Rate", `KSh ${f.perM2.toLocaleString()}/m\u00b2`]] as [string, string][],
-      summaryLine: `${f.name}, ${fabM2}m\u00b2`,
+      summary: [["Item", f.name], ["Spec", f.note], ["Size", `${fabM2} m²`], ["Rate", `KSh ${f.perM2.toLocaleString()}/m²`]] as [string, string][],
+      summaryLine: `${f.name}, ${fabM2}m²`,
     };
   }, [mode, cars, shadeType, materialId, addons, fenceType, fenceMeters, fabType, fabM2, prices]);
 
@@ -98,10 +98,10 @@ function EstimatorPage() {
 
   return (
     <Section eyebrow="Instant estimator" title="Price Your Project in 30 Seconds" description="Transparent numbers. Refine on-site during your survey." h1 patterned>
-      <div className="mx-auto mt-10 inline-flex rounded-xl border border-white/10 bg-card p-1">
+      <div className="mx-auto mt-10 grid w-full max-w-md grid-cols-3 rounded-xl border border-white/10 bg-card p-1 sm:inline-grid sm:w-auto">
         {(["shade", "fencing", "fabrication"] as Mode[]).map(m => (
-          <button key={m} onClick={() => setMode(m)}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold capitalize transition-colors ${mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+          <button key={m} type="button" onClick={() => setMode(m)}
+            className={`rounded-lg px-3 py-2 text-center text-sm font-semibold capitalize transition-colors sm:px-4 ${mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>
             {m === "fabrication" ? "Gates & Grills" : m === "shade" ? "Shades" : "Fencing"}
           </button>
         ))}
@@ -179,7 +179,7 @@ function EstimatorPage() {
               <div>
                 <div className="mb-3 flex items-baseline justify-between">
                   <label className="text-sm font-medium">Size</label>
-                  <span className="font-display text-2xl font-bold text-primary">{fabM2} m\u00b2</span>
+                  <span className="font-display text-2xl font-bold text-primary">{fabM2} m²</span>
                 </div>
                 <input type="range" min={1} max={40} value={fabM2} onChange={(e) => setFabM2(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
               </div>

@@ -69,38 +69,36 @@ function ServicesPage() {
           >
             <div className="mt-12 grid gap-6 lg:grid-cols-2">
               {list.map((s) => (
-                <article key={s.slug} className="group overflow-hidden rounded-2xl border border-border bg-card transition-all hover:border-primary/40">
-                  <div className="grid gap-0 md:grid-cols-2">
-                    <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto md:min-h-[320px]">
-                      <img
-                        src={s.image}
-                        alt={`${s.name} - Nova Shades & Fabricators`}
-                        loading="lazy" width={1024} height={768}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                    <div
-                      className="relative flex flex-col justify-center p-7"
-                      style={{ backgroundImage: `url(${s.image})`, backgroundSize: "cover", backgroundPosition: "center" }}
-                    >
-                      <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/92 to-background/85" />
-                      <div className="relative">
-                        <h3 className="text-2xl font-bold">{s.name}</h3>
-                        <p className="mt-2 text-muted-foreground">{s.blurb}</p>
-                        <p className="mt-3 text-sm leading-relaxed text-foreground/80">{s.info}</p>
-                        <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                          <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Engineered wind-load calculations</li>
-                          <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Certified welded steel structure</li>
-                          <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Installed across Kenya</li>
-                        </ul>
-                        <div className="mt-6 flex flex-wrap gap-3">
-                          <Link to="/estimator" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:scale-[1.02] transition-transform">
-                            Estimate <ArrowRight className="h-4 w-4" />
-                          </Link>
-                          <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-border bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10">
-                            WhatsApp us
-                          </a>
-                        </div>
+                <article key={s.slug} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:border-primary/40">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <img
+                      src={s.image}
+                      alt={`${s.name} - Nova Shades & Fabricators`}
+                      loading="lazy" width={1280} height={800}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div
+                    className="relative flex flex-col justify-center p-6 sm:p-7"
+                    style={{ backgroundImage: `url(${s.image})`, backgroundSize: "cover", backgroundPosition: "center" }}
+                  >
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-background/94 via-background/90 to-background/82" />
+                    <div className="relative">
+                      <h3 className="text-2xl font-bold">{s.name}</h3>
+                      <p className="mt-2 text-muted-foreground">{s.blurb}</p>
+                      <p className="mt-3 text-sm leading-relaxed text-foreground/80">{s.info}</p>
+                      <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                        <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Engineered wind-load calculations</li>
+                        <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Certified welded steel structure</li>
+                        <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Installed across Kenya</li>
+                      </ul>
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        <Link to="/estimator" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:scale-[1.02] transition-transform">
+                          Estimate <ArrowRight className="h-4 w-4" />
+                        </Link>
+                        <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-border bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10">
+                          WhatsApp us
+                        </a>
                       </div>
                     </div>
                   </div>

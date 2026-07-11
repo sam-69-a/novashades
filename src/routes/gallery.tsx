@@ -6,7 +6,7 @@ import svcTensile from "@/assets/svc-tensile.jpg";
 import svcCurved from "@/assets/svc-curved.jpg";
 import svcGate from "@/assets/svc-gate.jpg";
 
-const title = "Project Gallery \u2014 Photos & Videos of Nova Shades Installations in Nairobi";
+const title = "Project Gallery — Photos & Videos of Nova Shades Installations in Nairobi";
 const description = "Browse photos and videos of car shades, fencing, gates and steel fabrication projects delivered by Nova Shades & Fabricators across Nairobi.";
 
 export const Route = createFileRoute("/gallery")({
@@ -29,9 +29,9 @@ const KEY = "nova_gallery_v1";
 const ADMIN_KEY = "nova_admin_v1";
 
 const seed: Media[] = [
-  { id: "g1", kind: "image", src: svcTensile, caption: "Tensile canopy \u2014 hotel courtyard, Nairobi" },
-  { id: "g2", kind: "image", src: svcCurved, caption: "Curved shade \u2014 apartments in Kilimani" },
-  { id: "g3", kind: "image", src: svcGate, caption: "Sliding gate \u2014 Karen residence" },
+  { id: "g1", kind: "image", src: svcTensile, caption: "Tensile canopy — hotel courtyard, Nairobi" },
+  { id: "g2", kind: "image", src: svcCurved, caption: "Curved shade — apartments in Kilimani" },
+  { id: "g3", kind: "image", src: svcGate, caption: "Sliding gate — Karen residence" },
 ];
 
 function GalleryPage() {

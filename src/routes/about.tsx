@@ -3,7 +3,7 @@ import { Section } from "@/components/site/Section";
 import { Award, Users, Wrench, Leaf } from "lucide-react";
 import heroImg from "@/assets/hero-shade.jpg";
 
-const title = "About Nova Shades \u2014 Nairobi's Premium Shade & Fabrication Engineers";
+const title = "About Nova Shades — Nairobi's Premium Shade & Fabrication Engineers";
 const description = "Nova Shades & Fabricators is a Nairobi-based design-build studio specialising in architectural shade, fencing and steel fabrication across Kenya.";
 
 export const Route = createFileRoute("/about")({
@@ -35,12 +35,12 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <>
-      <Section eyebrow="About Nova" title="About Nova Shades & Fabricators \u2014 Built by Engineers" description="Founded in Nairobi to raise the bar for architectural shade, fencing and steel fabrication in East Africa." h1 patterned>
+      <Section eyebrow="About Nova" title="About Nova Shades & Fabricators — Built by Engineers" description="Founded in Nairobi to raise the bar for architectural shade, fencing and steel fabrication in East Africa." h1 patterned>
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {[
             { icon: Award, t: "Vision", b: "To be East Africa's most trusted shade & fabrication brand." },
             { icon: Users, t: "Mission", b: "Deliver structures that outlive the buildings they serve." },
-            { icon: Wrench, t: "Craft", b: "In-house workshop \u2014 no outsourced fabrication surprises." },
+            { icon: Wrench, t: "Craft", b: "In-house workshop — no outsourced fabrication surprises." },
             { icon: Leaf, t: "Values", b: "Safety, transparency, and long-term client relationships." },
           ].map((v) => (
             <div key={v.t} className="rounded-2xl border border-white/10 bg-card p-6">
