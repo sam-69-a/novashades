@@ -105,7 +105,7 @@ function Home() {
                 <h3 className="text-lg font-bold">{s.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{s.blurb}</p>
                 <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary">
-                  Learn more <ArrowRight className="h-4 w-4" />
+                  View {s.name} details <ArrowRight className="h-4 w-4" />
                 </div>
               </div>
             </Link>
