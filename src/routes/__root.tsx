@@ -51,8 +51,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-const title = "Nova Shades & Fabricators - Kenya's Premium Fabricators";
-const description = "Kenya's premium fabricators. Car shades, clearview fencing, modern gates, doors, windows, in-house stairs and balcony grills - designed and installed for clients across the country.";
+const title = "Nova Shades & Fabricators | Kenya Fabricators";
+const description = "Kenya's premium fabricators: car shades, clearview fencing, gates, doors, windows, stairs and balcony grills installed countrywide.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -70,12 +70,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { title: "NOVA SHADES & FABRICATORS" },
-      { property: "og:title", content: "NOVA SHADES & FABRICATORS" },
-      { name: "twitter:title", content: "NOVA SHADES & FABRICATORS" },
-      { name: "description", content: "Nova Shades & Fabricators designs and installs cantilever & curved car shades, tensile canopies, clearview fencing, modern gates, doors, windows, in-house stair" },
-      { property: "og:description", content: "Nova Shades & Fabricators designs and installs cantilever & curved car shades, tensile canopies, clearview fencing, modern gates, doors, windows, in-house stair" },
-      { name: "twitter:description", content: "Nova Shades & Fabricators designs and installs cantilever & curved car shades, tensile canopies, clearview fencing, modern gates, doors, windows, in-house stair" },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/MEfJcEVo19XtvAR8J4h60PHFVrD2/social-images/social-1783632235246-project-hospitality.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/MEfJcEVo19XtvAR8J4h60PHFVrD2/social-images/social-1783632235246-project-hospitality.webp" },
     ],

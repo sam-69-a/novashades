@@ -32,6 +32,29 @@ export const Route = createFileRoute("/services")({
           acceptedAnswer: { "@type": "Answer", text: f.a },
         })),
       }),
+    }, {
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        itemListElement: services.map((s, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "Product",
+            name: s.name,
+            description: s.blurb,
+            image: s.image,
+            brand: { "@type": "Brand", name: site.name },
+            offers: {
+              "@type": "Offer",
+              priceCurrency: "KES",
+              price: s.from,
+              availability: "https://schema.org/InStock",
+            },
+          },
+        })),
+      }),
     }],
   }),
   component: ServicesPage,

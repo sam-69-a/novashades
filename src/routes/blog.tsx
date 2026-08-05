@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Section } from "@/components/site/Section";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import heroImg from "@/assets/hero-shade.jpg";
 
@@ -25,6 +25,14 @@ export const Route = createFileRoute("/blog")({
         "@type": "Blog",
         name: "Nova Shades Journal",
         description,
+        blogPost: seed.map(p => ({
+          "@type": "BlogPosting",
+          headline: p.t,
+          description: p.d,
+          articleSection: p.cat,
+          author: { "@type": "Organization", name: "Nova Shades & Fabricators" },
+          publisher: { "@type": "Organization", name: "Nova Shades & Fabricators" },
+        })),
       }),
     }],
   }),
@@ -154,8 +162,8 @@ function BlogPage() {
               <F label="Category" v={editing.cat} onC={(v) => setEditing({ ...editing, cat: v })} />
               <F label="Short description" v={editing.d} onC={(v) => setEditing({ ...editing, d: v })} />
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-muted-foreground">Body</label>
-                <textarea value={editing.body} onChange={(e) => setEditing({ ...editing, body: e.target.value })} rows={8} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary" />
+                <label htmlFor="blog-post-body" className="mb-1.5 block text-xs font-medium text-muted-foreground">Body</label>
+                <textarea id="blog-post-body" value={editing.body} onChange={(e) => setEditing({ ...editing, body: e.target.value })} rows={8} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary" />
               </div>
               <button onClick={commit} className="flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-primary-foreground"><Save className="h-4 w-4" /> Save</button>
             </div>
@@ -167,10 +175,11 @@ function BlogPage() {
 }
 
 function F({ label, v, onC }: { label: string; v: string; onC: (v: string) => void }) {
+  const id = useId();
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-muted-foreground">{label}</label>
-      <input value={v} onChange={(e) => onC(e.target.value)} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary" />
+      <label htmlFor={id} className="mb-1.5 block text-xs font-medium text-muted-foreground">{label}</label>
+      <input id={id} value={v} onChange={(e) => onC(e.target.value)} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary" />
     </div>
   );
 }

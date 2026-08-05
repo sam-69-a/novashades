@@ -11,8 +11,8 @@ import { services, site } from "@/lib/site";
 import { useAdmin, useStats, defaultStats, type SiteStats } from "@/lib/admin";
 import { useSiteContent, defaultContent, type SiteContent } from "@/lib/content";
 
-const title = "Nova Shades & Fabricators - Kenya's Premium Car Shades, Fencing & Steel Fabrication";
-const description = "Kenya's premium fabricators. Car shades, clearview fencing, modern gates, doors, windows, in-house stairs and balcony grills - designed and installed for clients across the country.";
+const title = "Car Shades, Fencing & Steel Fabrication Kenya | Nova";
+const description = "Nova Shades & Fabricators installs car shades, clearview fencing, gates, doors, windows, stairs and balcony grills across Kenya.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
         description: site.seoTagline,
         telephone: site.phone,
         email: site.email,
-        address: { "@type": "PostalAddress", addressCountry: "KE" },
+        address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
         areaServed: "Kenya",
         priceRange: "$$",
       }),
@@ -105,7 +105,7 @@ function Home() {
                 <h3 className="text-lg font-bold">{s.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{s.blurb}</p>
                 <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary">
-                  Learn more <ArrowRight className="h-4 w-4" />
+                  View {s.name} details <ArrowRight className="h-4 w-4" />
                 </div>
               </div>
             </Link>
