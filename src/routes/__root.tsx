@@ -71,7 +71,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/MEfJcEVo19XtvAR8J4h60PHFVrD2/social-images/social-1783632235246-project-hospitality.webp" },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/MEfJcEVo19XtvAR8J4h60PHFVrD2/social-images/social-1783632235246-project-hospitality.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/MEfJcEVo19XtvAR8J4h60PHFVrD2/social-images/social-1783632235246-project-hospitality.webp" },
     ],
     links: [
