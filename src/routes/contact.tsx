@@ -62,15 +62,15 @@ function ContactPage() {
               </div>
               <Field label="Email" name="email" type="email" required />
               <div>
-                <label className="mb-1.5 block text-sm font-medium">Service</label>
-                <select className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary">
+                <label htmlFor="contact-service" className="mb-1.5 block text-sm font-medium">Service</label>
+                <select id="contact-service" name="service" className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary">
                   {services.map(s => <option key={s.slug}>{s.name}</option>)}
                 </select>
               </div>
               <Field label="Site location" name="location" placeholder="e.g. Karen, Nairobi" />
               <div>
-                <label className="mb-1.5 block text-sm font-medium">Project brief</label>
-                <textarea rows={4} className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" placeholder="Tell us about your project - number of cars, roofing preference, any details..." />
+                <label htmlFor="contact-brief" className="mb-1.5 block text-sm font-medium">Project brief</label>
+                <textarea id="contact-brief" name="brief" rows={4} className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" placeholder="Tell us about your project - number of cars, roofing preference, any details..." />
               </div>
               <button type="submit" className="w-full rounded-md bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-elevated hover:scale-[1.01] transition-transform">
                 Request survey
@@ -113,10 +113,11 @@ function ContactPage() {
 }
 
 function Field({ label, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) {
+  const id = useId();
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium">{label}</label>
-      <input {...props} className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" />
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium">{label}</label>
+      <input id={id} {...props} className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary" />
     </div>
   );
 }
