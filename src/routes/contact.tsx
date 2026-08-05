@@ -3,7 +3,7 @@ import { Section } from "@/components/site/Section";
 import { site, services } from "@/lib/site"
 import { useSiteContent } from "@/lib/content";
 import { Phone, Mail, MessageCircle, MapPin, Clock } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import heroImg from "@/assets/hero-shade.jpg";
 
 const title = "Contact Nova Shades - Book a Site Survey in Nairobi";

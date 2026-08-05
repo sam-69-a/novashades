@@ -118,10 +118,10 @@ function EstimatorPage() {
             <div className="space-y-8">
               <div>
                 <div className="mb-3 flex items-baseline justify-between">
-                  <label className="text-sm font-medium">Number of cars / bays</label>
+                  <label htmlFor="est-cars" className="text-sm font-medium">Number of cars / bays</label>
                   <span className="font-display text-2xl font-bold text-primary">{cars}</span>
                 </div>
-                <input type="range" min={1} max={10} value={cars} onChange={(e) => setCars(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
+                <input id="est-cars" type="range" min={1} max={10} value={cars} onChange={(e) => setCars(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
               </div>
               <ChoiceGroup label="Structure type">
                 {shadeTypes.map(s => <Chip key={s.id} active={shadeType === s.id} onClick={() => setShadeType(s.id)}>{s.name}</Chip>)}
@@ -135,7 +135,7 @@ function EstimatorPage() {
                 ))}
               </ChoiceGroup>
               <div>
-                <label className="mb-3 block text-sm font-medium">Optional extras</label>
+                <span className="mb-3 block text-sm font-medium">Optional extras</span>
                 <div className="grid gap-2 sm:grid-cols-3">
                   {[["lights", "LED lighting"], ["gutters", "Rain gutters"], ["branding", "Branding / signage"]].map(([k, l]) => (
                     <label key={k} className={`flex cursor-pointer items-center gap-2 rounded-lg border p-3 text-sm ${addons[k] ? "border-primary bg-primary/10" : "border-white/10 bg-background hover:bg-white/5"}`}>
@@ -159,10 +159,10 @@ function EstimatorPage() {
               </ChoiceGroup>
               <div>
                 <div className="mb-3 flex items-baseline justify-between">
-                  <label className="text-sm font-medium">Perimeter length</label>
+                  <label htmlFor="est-meters" className="text-sm font-medium">Perimeter length</label>
                   <span className="font-display text-2xl font-bold text-primary">{fenceMeters} m</span>
                 </div>
-                <input type="range" min={10} max={500} step={5} value={fenceMeters} onChange={(e) => setFenceMeters(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
+                <input id="est-meters" type="range" min={10} max={500} step={5} value={fenceMeters} onChange={(e) => setFenceMeters(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
               </div>
             </div>
           )}
@@ -178,10 +178,10 @@ function EstimatorPage() {
               </ChoiceGroup>
               <div>
                 <div className="mb-3 flex items-baseline justify-between">
-                  <label className="text-sm font-medium">Size</label>
+                  <label htmlFor="est-size" className="text-sm font-medium">Size</label>
                   <span className="font-display text-2xl font-bold text-primary">{fabM2} m²</span>
                 </div>
-                <input type="range" min={1} max={40} value={fabM2} onChange={(e) => setFabM2(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
+                <input id="est-size" type="range" min={1} max={40} value={fabM2} onChange={(e) => setFabM2(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
               </div>
             </div>
           )}
@@ -220,7 +220,7 @@ function EstimatorPage() {
 }
 
 function ChoiceGroup({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div><label className="mb-2 block text-sm font-medium">{label}</label><div className="flex flex-wrap gap-2">{children}</div></div>;
+  return <div><span className="mb-2 block text-sm font-medium">{label}</span><div className="flex flex-wrap gap-2">{children}</div></div>;
 }
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
