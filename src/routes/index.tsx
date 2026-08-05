@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
         description: site.seoTagline,
         telephone: site.phone,
         email: site.email,
-        address: { "@type": "PostalAddress", addressCountry: "KE" },
+        address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
         areaServed: "Kenya",
         priceRange: "$$",
       }),
