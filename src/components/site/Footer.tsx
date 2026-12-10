@@ -12,17 +12,17 @@ export function Footer() {
       <img src={footerBg} alt="" aria-hidden loading="lazy" width={1920} height={720} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-background/85 via-background/90 to-background" />
 
-      <div className="container-x grid gap-10 py-14 md:grid-cols-4">
-        <div className="md:col-span-2">
+      <div className="container-x grid justify-items-center gap-10 py-14 text-center md:grid-cols-4">
+        <div className="md:col-span-2 md:col-start-2">
           <Logo />
           <p className="mt-2 text-xs font-semibold uppercase tracking-[0.22em] text-primary">{site.tagline}</p>
           <p className="mt-4 max-w-md text-sm text-muted-foreground">
             Engineered structures, secure perimeters and architectural steelwork - designed, fabricated and installed for clients across Kenya.
           </p>
           <div className="mt-5 space-y-2 text-sm text-muted-foreground">
-            <a href={phoneHref} className="flex items-center gap-2 hover:text-foreground"><Phone className="h-4 w-4 text-primary" />{content.phone}</a>
-            <a href={`mailto:${content.email}`} className="flex items-center gap-2 hover:text-foreground"><Mail className="h-4 w-4 text-primary" />{content.email}</a>
-            <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" />{content.address}</p>
+            <a href={phoneHref} className="flex items-center justify-center gap-2 hover:text-foreground"><Phone className="h-4 w-4 text-primary" />{content.phone}</a>
+            <a href={`mailto:${content.email}`} className="flex items-center justify-center gap-2 hover:text-foreground"><Mail className="h-4 w-4 text-primary" />{content.email}</a>
+            <p className="flex items-center justify-center gap-2"><MapPin className="h-4 w-4 text-primary" />{content.address}</p>
           </div>
         </div>
 
@@ -47,7 +47,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border bg-background/60 backdrop-blur">
-        <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted-foreground md:flex-row">
+        <div className="container-x flex flex-col items-center justify-center gap-2 py-5 text-center text-xs text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved. <span className="text-primary">Live deployment check</span></p>
           <p>Shades . Fencing . Gates . Stairs . Fabrication</p>
         </div>
