@@ -48,7 +48,7 @@ export function Footer() {
       </div>
       <div className="border-t border-border bg-background/60 backdrop-blur">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted-foreground md:flex-row">
-          <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved. <span className="text-primary">Live deployment check</span></p>
           <p>Shades . Fencing . Gates . Stairs . Fabrication</p>
         </div>
       </div>
