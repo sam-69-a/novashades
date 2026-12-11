@@ -14,6 +14,8 @@ import svcWindow from "@/assets/svc-window.jpg";
 import svcGrill from "@/assets/svc-grill.jpg";
 import svcStairs from "@/assets/svc-stairs.jpg";
 
+export const siteUrl = (import.meta.env.VITE_SITE_URL?.trim() || "https://novashades.lovable.app").replace(/\/+$/, "");
+
 export const site = {
   name: "Nova Shades & Fabricators",
   shortName: "Nova Shades",
@@ -59,7 +61,7 @@ export const services: Service[] = [
     name: "Standard Car Parking Shades",
     category: "shade",
     blurb: "Cost-effective HDPE and PVC parking shades for homes and offices.",
-    info: "Our most affordable structure. Four upright posts, a rigid steel frame and tensioned shade cloth. Blocks up to 90% UV and drops parking-lot heat significantly. Ideal for compounds, offices and estates where budget matters.",
+    info: "A four-post layout with a steel frame and tensioned shade cloth. The open weave allows airflow; confirm the specific fabric's shade rating and care instructions with the supplier.",
     image: svcStandard,
     unit: "per car",
     from: 85000,
@@ -69,7 +71,7 @@ export const services: Service[] = [
     name: "Curved & Arched Car Shades",
     category: "shade",
     blurb: "Sleek arched profile for hotels, apartments and executive residences.",
-    info: "Curved shades use pre-bent steel arches, a more advanced fabrication process that adds ~15-25% to the price. The reward is a graceful profile, better rain runoff and a premium look that suits hotels, apartments and villas.",
+    info: "Curved shades use formed steel arches to create a different profile from a flat canopy. The final price and drainage layout depend on the span, cover material and site conditions.",
     image: svcCurved,
     unit: "per car",
     from: 140000,
@@ -79,7 +81,7 @@ export const services: Service[] = [
     name: "Tensile Fabric Structures",
     category: "shade",
     blurb: "Architectural sails and canopies for malls, hotels and institutions.",
-    info: "High-tension PVC or PTFE fabric stretched across masts and cables. Custom-engineered per project for wind and snow load. Used for hotel courtyards, mall atriums, event decks and landmark entrances.",
+    info: "Tensioned fabric supported by masts and cables. The design, connections and fabric specification should be selected for the span, site exposure and intended use.",
     image: svcTensile,
     unit: "per m2",
     from: 6500,
@@ -214,7 +216,7 @@ export const services: Service[] = [
 
 /**
  * Cantilever car shades - installed prices (KES).
- * Two material tiers: 90% UV non-waterproof HDPE, and 100% UV waterproof PVC.
+ * Two cover tiers: breathable non-waterproof HDPE cloth and waterproof PVC-coated fabric.
  */
 export type CarPriceRow = {
   cars: number;
@@ -257,9 +259,9 @@ export const shadeServiceMultiplier: Record<string, number> = {
 };
 
 export const materials = [
-  { id: "hdpe", name: "HDPE 90% UV (non-waterproof)", multiplier: 1.0, note: "Breathable shade cloth" },
-  { id: "pvc", name: "PVC 100% UV (waterproof)", multiplier: 1.35, note: "Fully rain-proof" },
-  { id: "ptfe", name: "PTFE Architectural", multiplier: 2.0, note: "25-year lifespan" },
+  { id: "hdpe", name: "HDPE shade cloth (not waterproof)", multiplier: 1.0, note: "Breathable cover; confirm shade rating" },
+  { id: "pvc", name: "PVC-coated fabric (waterproof)", multiplier: 1.35, note: "Requires suitable slope and drainage" },
+  { id: "ptfe", name: "Architectural membrane (PTFE)", multiplier: 2.0, note: "Confirm exact specification and warranty" },
 ];
 
 export const fencingPriceByType: Record<string, { name: string; perMeter: number; note: string }> = {
@@ -271,15 +273,15 @@ export const fencingPriceByType: Record<string, { name: string; perMeter: number
   picket_pr: { name: "Premium Wrought Iron", perMeter: 9500, note: "Custom design, cast finials" },
 };
 
-export const fabricationPriceByType: Record<string, { name: string; perM2: number; note: string }> = {
-  gate_sliding: { name: "Automated Sliding Gate", perM2: 22000, note: "Includes motor, remote, sensors" },
-  gate_swing: { name: "Swing Gate (Manual)", perM2: 15000, note: "Hand-crafted steel with panels" },
-  door_pivot: { name: "Modern Pivot Door", perM2: 25000, note: "Steel + timber composite" },
-  door_security: { name: "Security Door", perM2: 15000, note: "Reinforced steel, multi-lock" },
-  window: { name: "Aluminium Window", perM2: 12000, note: "Tinted glass options" },
-  grill: { name: "Balcony Grill / Rail", perM2: 8000, note: "Contemporary steel design" },
-  stairs: { name: "Staircase + Railings (per flight)", perM2: 145000, note: "Full package: steel structure + timber treads + balustrade" },
-  stair_railings: { name: "Staircase Railings Only (per metre)", perM2: 6500, note: "For existing concrete or timber staircases" },
+export const fabricationPriceByType: Record<string, { name: string; unit: "m²" | "metre" | "flight"; rate: number; note: string }> = {
+  gate_sliding: { name: "Automated Sliding Gate", unit: "m²", rate: 22000, note: "Includes motor, remote, sensors" },
+  gate_swing: { name: "Swing Gate (Manual)", unit: "m²", rate: 15000, note: "Hand-crafted steel with panels" },
+  door_pivot: { name: "Modern Pivot Door", unit: "m²", rate: 25000, note: "Steel + timber composite" },
+  door_security: { name: "Security Door", unit: "m²", rate: 15000, note: "Reinforced steel, multi-lock" },
+  window: { name: "Aluminium Window", unit: "m²", rate: 12000, note: "Tinted glass options" },
+  grill: { name: "Balcony Grill / Rail", unit: "m²", rate: 8000, note: "Contemporary steel design" },
+  stairs: { name: "Staircase + Railings", unit: "flight", rate: 145000, note: "Full package: steel structure + timber treads + balustrade" },
+  stair_railings: { name: "Staircase Railings Only", unit: "metre", rate: 6500, note: "For existing concrete or timber staircases" },
 };
 
 /** We install countrywide. */
@@ -288,16 +290,16 @@ export const counties = ["Nairobi", "Nakuru", "Mombasa", "Kisumu", "Eldoret", "N
 /** FAQ content - rendered on services page & used for FAQPage JSON-LD. */
 export const faqs = [
   {
-    q: "What is the difference between 90% UV and 100% UV waterproof shade materials?",
-    a: "90% UV shade fabric (HDPE) is a breathable knitted cloth that blocks about 90-95% of harmful UV rays and drastically cuts heat, but it lets rain pass through in a fine mist. It is lighter, cheaper, and ideal for parking where dust and sun matter more than rainfall. 100% UV waterproof material (PVC-coated polyester) is a solid membrane that blocks all UV and every drop of rain. It costs 25-40% more because the fabric itself is more expensive, requires stronger frames to carry rainwater load, and needs gutters and drainage detailing.",
+    q: "How do breathable shade cloth and waterproof PVC differ?",
+    a: "Breathable shade cloth allows air and rain to pass through, while a suitable PVC-coated cover can provide rain protection when the design includes an appropriate slope and drainage path. Ask for the exact product specification, warranty and care instructions before choosing.",
   },
   {
     q: "What factors affect prices in Kenya (across shades, fencing, gates & fabrication)?",
-    a: "Six things move the price on any Nova service: (1) Material choice - PVC waterproof costs more than HDPE; solid steel gates more than tubular; wood-topped stairs more than plain steel. (2) Structure type - curved and cantilever shades cost more than standard four-post; sliding automated gates cost more than manual swing gates. (3) Size and span - wider spans need heavier steel sections. (4) Site conditions - rocky ground, sloped compounds, tie-ins to existing walls and difficult access all add labour. (5) Location - sites far from our base attract transport and accommodation. (6) Finish - the coating, glazing and hardware you choose set the final look and lifespan.",
+    a: "Price depends on the selected materials, structure type, dimensions, site conditions, access, location and finish. Ask for a written scope that identifies the specifications, exclusions, travel costs and taxes included in the quote.",
   },
   {
     q: "How long does installation take?",
-    a: "Small residential shades take 3-5 days from site survey to handover. Larger commercial projects (10+ bays, tensile structures, full perimeter fencing) run 2-4 weeks depending on fabrication load.",
+    a: "Timing depends on the design, materials, site preparation, approvals and current fabrication schedule. Request a project-specific timeline with your formal quotation.",
   },
   {
     q: "Do you install across Kenya?",

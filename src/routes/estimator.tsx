@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Section } from "@/components/site/Section";
-import { materials, site, shadePriceByCars, shadeServiceMultiplier } from "@/lib/site"
+import { materials, site, siteUrl, shadePriceByCars, shadeServiceMultiplier } from "@/lib/site"
 import { useSiteContent } from "@/lib/content";
 import { usePrices } from "@/lib/prices";
 import { Calculator, MessageCircle, Phone, ArrowRight } from "lucide-react";
-import svcCantilever from "@/assets/svc-cantilever.jpg";
 
 const title = "Instant Cost Estimator — Car Shades, Fencing & Fabrication in Nairobi | Nova Shades";
 const description = "Get an instant, transparent estimate for your car parking shade, fencing, gate, door or balcony grill project in Nairobi. No sign-up.";
@@ -17,10 +16,10 @@ export const Route = createFileRoute("/estimator")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:url", content: "/estimator" },
-      { property: "og:image", content: svcCantilever },
+      { property: "og:url", content: `${siteUrl}/estimator` },
+      { property: "og:image", content: `${siteUrl}/og.jpg` },
     ],
-    links: [{ rel: "canonical", href: "/estimator" }],
+    links: [{ rel: "canonical", href: `${siteUrl}/estimator` }],
   }),
   component: EstimatorPage,
 });
@@ -49,7 +48,17 @@ function EstimatorPage() {
   const [fenceMeters, setFenceMeters] = useState(30);
 
   const [fabType, setFabType] = useState("gate_sliding");
-  const [fabM2, setFabM2] = useState(9);
+  const [fabQuantity, setFabQuantity] = useState(9);
+  const fabOption = prices.fabrication[fabType];
+  const fabQuantityLabel = fabOption.unit === "m²" ? "Area" : fabOption.unit === "metre" ? "Length" : "Flights";
+  const fabQuantityMax = fabOption.unit === "m²" ? 40 : fabOption.unit === "metre" ? 500 : 6;
+  const fabQuantityStep = fabOption.unit === "metre" ? 5 : 1;
+
+  const chooseFabType = (id: string) => {
+    const option = prices.fabrication[id];
+    setFabType(id);
+    setFabQuantity(option.unit === "flight" ? 1 : option.unit === "metre" ? 10 : 9);
+  };
 
   const result = useMemo(() => {
     if (mode === "shade") {
@@ -84,13 +93,13 @@ function EstimatorPage() {
       };
     }
     const f = prices.fabrication[fabType];
-    const total = f.perM2 * fabM2;
+    const total = f.rate * fabQuantity;
     return {
       total,
-      summary: [["Item", f.name], ["Spec", f.note], ["Size", `${fabM2} m²`], ["Rate", `KSh ${f.perM2.toLocaleString()}/m²`]] as [string, string][],
-      summaryLine: `${f.name}, ${fabM2}m²`,
+      summary: [["Item", f.name], ["Spec", f.note], ["Quantity", `${fabQuantity} ${f.unit}`], ["Rate", `KSh ${f.rate.toLocaleString()} / ${f.unit}`]] as [string, string][],
+      summaryLine: `${f.name}, ${fabQuantity} ${f.unit}`,
     };
-  }, [mode, cars, shadeType, materialId, addons, fenceType, fenceMeters, fabType, fabM2, prices]);
+  }, [mode, cars, shadeType, materialId, addons, fenceType, fenceMeters, fabType, fabQuantity, prices]);
 
   const waLink = waRoot.replace(/\?text=.*/, "") + "?text=" + encodeURIComponent(
     `Hi Nova, I\'d like a formal quote:\n- ${result.summaryLine}\n- Estimated: KSh ${Math.round(result.total).toLocaleString()}`
@@ -171,17 +180,17 @@ function EstimatorPage() {
             <div className="space-y-8">
               <ChoiceGroup label="Item type">
                 {Object.entries(prices.fabrication).map(([id, f]) => (
-                  <Chip key={id} active={fabType === id} onClick={() => setFabType(id)}>
+                  <Chip key={id} active={fabType === id} onClick={() => chooseFabType(id)}>
                     <span className="block">{f.name}</span><span className="block text-xs opacity-70">{f.note}</span>
                   </Chip>
                 ))}
               </ChoiceGroup>
               <div>
                 <div className="mb-3 flex items-baseline justify-between">
-                  <label htmlFor="est-size" className="text-sm font-medium">Size</label>
-                  <span className="font-display text-2xl font-bold text-primary">{fabM2} m²</span>
+                  <label htmlFor="est-quantity" className="text-sm font-medium">{fabQuantityLabel}</label>
+                  <span className="font-display text-2xl font-bold text-primary">{fabQuantity} {fabOption.unit}</span>
                 </div>
-                <input id="est-size" type="range" min={1} max={40} value={fabM2} onChange={(e) => setFabM2(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
+                <input id="est-quantity" type="range" min={1} max={fabQuantityMax} step={fabQuantityStep} value={fabQuantity} onChange={(e) => setFabQuantity(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
               </div>
             </div>
           )}

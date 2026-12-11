@@ -30,7 +30,7 @@ export function Footer() {
           <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground/80">Services</h4>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
             {services.slice(0, 8).map(s => (
-              <li key={s.slug}><Link to="/services" className="hover:text-foreground">{s.name}</Link></li>
+              <li key={s.slug}><a href={`/services/${s.category}#${s.slug}`} className="hover:text-foreground">{s.name}</a></li>
             ))}
           </ul>
         </div>
@@ -43,6 +43,7 @@ export function Footer() {
             <li><Link to="/estimator" className="hover:text-foreground">Cost Estimator</Link></li>
             <li><Link to="/blog" className="hover:text-foreground">Journal</Link></li>
             <li><Link to="/contact" className="hover:text-foreground">Book a Site Survey</Link></li>
+            <li><Link to="/admin" className="hover:text-foreground">Admin login</Link></li>
           </ul>
         </div>
       </div>

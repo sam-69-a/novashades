@@ -3,14 +3,12 @@ import { Phone, MessageCircle, Menu, X, Sun, Moon } from "lucide-react";
 import { useState } from "react";
 import { site } from "@/lib/site";
 import { Logo } from "@/components/site/Logo";
-import { AdminBar } from "@/lib/admin";
 import { useSiteContent, useTheme } from "@/lib/content";
 
 const nav = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Portfolio" },
-  { to: "/gallery", label: "Gallery" },
   { to: "/estimator", label: "Estimator" },
   { to: "/blog", label: "Journal" },
   { to: "/about", label: "About" },
@@ -23,7 +21,6 @@ export function Header() {
   const { mode, toggle } = useTheme();
   return (
     <>
-      <AdminBar />
       <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-xl">
         <div className="container-x flex h-16 items-center gap-3 md:h-20 md:gap-4">
           <Link to="/" aria-label={site.name} className="shrink-0">

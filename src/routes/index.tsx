@@ -1,15 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Ruler, HardHat, Sparkles, Star, MapPin, Phone, Save, Pencil, Mail } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowRight, Ruler, HardHat, Sparkles, Star, MapPin, Phone } from "lucide-react";
 import heroImg from "@/assets/hero-shade.jpg";
 import residential from "@/assets/project-residential.jpg";
 import commercial from "@/assets/project-commercial.jpg";
 import hospitality from "@/assets/project-hospitality.jpg";
 import institutional from "@/assets/project-institutional.jpg";
 import { Section } from "@/components/site/Section";
-import { services, site } from "@/lib/site";
-import { useAdmin, useStats, defaultStats, type SiteStats } from "@/lib/admin";
-import { useSiteContent, defaultContent, type SiteContent } from "@/lib/content";
+import { services, site, siteUrl } from "@/lib/site";
+import { useSiteContent } from "@/lib/content";
 
 const title = "Car Shades, Fencing & Steel Fabrication Kenya | Nova";
 const description = "Nova Shades & Fabricators installs car shades, clearview fencing, gates, doors, windows, stairs and balcony grills across Kenya.";
@@ -21,23 +19,23 @@ export const Route = createFileRoute("/")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:url", content: "/" },
-      { property: "og:image", content: heroImg },
-      { name: "twitter:image", content: heroImg },
+      { property: "og:url", content: siteUrl },
+      { property: "og:image", content: `${siteUrl}/og.jpg` },
+      { name: "twitter:image", content: `${siteUrl}/og.jpg` },
     ],
-    links: [{ rel: "canonical", href: "/" }, { rel: "preload", as: "image", href: heroImg, fetchpriority: "high" }],
+    links: [{ rel: "canonical", href: `${siteUrl}/` }, { rel: "preload", as: "image", href: heroImg, fetchpriority: "high" }],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
+        "@type": "Organization",
         name: site.name,
+        url: siteUrl,
+        image: `${siteUrl}/og.jpg`,
         description: site.seoTagline,
         telephone: site.phone,
         email: site.email,
-        address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
         areaServed: "Kenya",
-        priceRange: "$$",
       }),
     }],
   }),
@@ -45,9 +43,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { admin } = useAdmin();
-  const { stats, update: saveStats } = useStats();
-  const { content, update: saveContent, reset: resetContent, phoneHref } = useSiteContent();
+  const { content, phoneHref } = useSiteContent();
 
   return (
     <>
@@ -77,27 +73,19 @@ function Home() {
               </Link>
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-muted-foreground">
-              <span className="flex items-center gap-2"><Star className="h-4 w-4 text-primary" /> 4.9/5 across 240+ reviews</span>
-              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Installed across Kenya</span>
+              <span className="flex items-center gap-2"><Star className="h-4 w-4 text-primary" /> For homes, businesses and institutions</span>
+              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Serving projects across Kenya</span>
             </div>
           </div>
         </div>
       </section>
 
-      {admin && (
-        <AdminHomeEditor
-          content={content}
-          onSave={saveContent}
-          onReset={resetContent}
-        />
-      )}
-
-      <StatsBand admin={admin} stats={stats} onSave={saveStats} />
+      <StatsBand />
 
       <Section eyebrow="What we build" title="From driveways to hotel courtyards" description="Every Nova project is designed, engineered and finished by our own team - fabricated in-house where possible, or assembled on site when the structure is too large to transport." patterned>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.slice(0, 6).map((s) => (
-            <Link key={s.slug} to="/services" className="group overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/40">
+            <a key={s.slug} href={`/services/${s.category}#${s.slug}`} className="group overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/40">
               <div className="aspect-[16/10] overflow-hidden">
                 <img src={s.image} alt={s.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
@@ -108,7 +96,7 @@ function Home() {
                   View {s.name} details <ArrowRight className="h-4 w-4" />
                 </div>
               </div>
-            </Link>
+            </a>
           ))}
         </div>
         <div className="mt-10 text-center">
@@ -118,21 +106,21 @@ function Home() {
         </div>
       </Section>
 
-      <Section eyebrow="Selected work" title="A portfolio built on precision" className="panel-band border-t border-border">
+      <Section eyebrow="Design inspiration" title="Explore shade and fabrication styles" description="Illustrative design visuals. Ask Nova for photographs of completed installations and examples suited to your site." className="panel-band border-t border-border">
         <div className="mt-14 grid gap-4 md:grid-cols-6 md:grid-rows-2">
-          <FeaturedTile img={residential} title="Karen Residence" tag="Residential" span="md:col-span-3 md:row-span-2" />
-          <FeaturedTile img={commercial} title="Westlands Business Park" tag="Commercial" span="md:col-span-3" />
-          <FeaturedTile img={hospitality} title="Naivasha Lodge Patio" tag="Hospitality" span="md:col-span-2" />
-          <FeaturedTile img={institutional} title="Runda School Walkway" tag="Institutional" span="md:col-span-1" />
+          <FeaturedTile img={residential} title="Residential carport" tag="Design concept" span="md:col-span-3 md:row-span-2" />
+          <FeaturedTile img={commercial} title="Multi-bay parking canopy" tag="Design concept" span="md:col-span-3" />
+          <FeaturedTile img={hospitality} title="Outdoor pergola" tag="Design concept" span="md:col-span-2" />
+          <FeaturedTile img={institutional} title="Covered walkway" tag="Design concept" span="md:col-span-1" />
         </div>
       </Section>
 
       <Section eyebrow="Why Nova" title="Engineering-first. Design-obsessed.">
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {[
-            { icon: Ruler, title: "In-house structural design", body: "Every canopy is calculated for wind load, span and fabric tension - signed off by a registered engineer before fabrication starts." },
-            { icon: HardHat, title: "Certified installation crews", body: "Trained on rigging, welding and safe working at height. OSHA compliant, insured, uniformed." },
-            { icon: Sparkles, title: "Finish exactly to your brief", body: "You choose the colour, coating and hardware. We fabricate around your specification - not around ours." },
+            { icon: Ruler, title: "Start with your site", body: "The intended use, available space, access and measurements help shape the right structure." },
+            { icon: HardHat, title: "Compare materials", body: "Discuss shade cloth, waterproof covers, steel finishes and other options before requesting a formal quote." },
+            { icon: Sparkles, title: "Plan the details", body: "Share your preferred colours, finish and practical requirements so the proposal reflects your priorities." },
           ].map((f) => (
             <div key={f.title} className="glass rounded-2xl p-7 text-center">
               <f.icon className="mx-auto h-8 w-8 text-primary" />
@@ -143,21 +131,17 @@ function Home() {
         </div>
       </Section>
 
-      <Section eyebrow="Client stories" title="Trusted by homeowners, developers & institutions" className="panel-band border-t border-border">
+      <Section eyebrow="Prepare for a quote" title="A few details help us understand your project" className="panel-band border-t border-border">
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { q: "Nova replaced our leaking parking canopy with a PVC tensile that looks better than the building itself. Two years in, zero issues.", a: "Wanjiru M.", r: "Facility Manager, Westlands" },
-            { q: "The cantilever they installed at our showroom spans 9 metres with no columns. Clients notice it before they notice the cars.", a: "David K.", r: "Auto Dealership Owner" },
-            { q: "Pricing was transparent from the estimator on their website. Installation was 3 days, tidy crew, and paperwork was ready before payment.", a: "Aisha O.", r: "Homeowner, Karen" },
-          ].map((t) => (
-            <figure key={t.a} className="rounded-2xl border border-border bg-card p-7">
-              <div className="flex gap-0.5 text-primary">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
-              <blockquote className="mt-4 text-sm leading-relaxed text-foreground/90">&ldquo;{t.q}&rdquo;</blockquote>
-              <figcaption className="mt-5 text-sm">
-                <div className="font-semibold">{t.a}</div>
-                <div className="text-muted-foreground">{t.r}</div>
-              </figcaption>
-            </figure>
+            { title: "Site photos", body: "A couple of clear photos can help explain the space, access and nearby structures." },
+            { title: "Approximate size", body: "Share the number of parking bays, fence length, gate opening or other useful measurements." },
+            { title: "Town or county", body: "Your location helps the team confirm survey availability and any travel costs." },
+          ].map((item) => (
+            <article key={item.title} className="rounded-2xl border border-border bg-card p-7">
+              <h3 className="text-xl font-bold">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+            </article>
           ))}
         </div>
       </Section>
@@ -185,90 +169,23 @@ function Home() {
   );
 }
 
-function AdminHomeEditor({ content, onSave, onReset }: { content: SiteContent; onSave: (c: SiteContent) => void; onReset: () => void }) {
-  const [draft, setDraft] = useState(content);
-  useEffect(() => setDraft(content), [content]);
-  const field = (key: keyof SiteContent, label: string, multiline = false) => (
-    <label className="block text-left">
-      <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</span>
-      {multiline ? (
-        <textarea value={draft[key]} onChange={(e) => setDraft({ ...draft, [key]: e.target.value })} rows={3}
-          className="w-full rounded-md border border-primary/40 bg-background px-3 py-2 text-sm" />
-      ) : (
-        <input value={draft[key]} onChange={(e) => setDraft({ ...draft, [key]: e.target.value })}
-          className="w-full rounded-md border border-primary/40 bg-background px-3 py-2 text-sm" />
-      )}
-    </label>
-  );
-  return (
-    <section className="border-y border-primary/30 bg-primary/5">
-      <div className="container-x py-6">
-        <div className="mb-4 flex items-center gap-2 text-primary">
-          <Pencil className="h-4 w-4" />
-          <span className="text-sm font-semibold">Admin - edit home page & contact info</span>
-        </div>
-        <div className="grid gap-3 md:grid-cols-2">
-          {field("heroTag", "Hero tagline")}
-          {field("heroTitleA", "Hero title (line 1)")}
-          {field("heroTitleB", "Hero title (line 2, gradient)")}
-          <div className="md:col-span-2">{field("heroDescription", "Hero description", true)}</div>
-          <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"><Phone className="mr-1 inline h-3 w-3" /> Phone number</span>
-            <input value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value })} className="w-full rounded-md border border-primary/40 bg-background px-3 py-2 text-sm" />
-          </label>
-          <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"><Mail className="mr-1 inline h-3 w-3" /> Email</span>
-            <input value={draft.email} onChange={(e) => setDraft({ ...draft, email: e.target.value })} className="w-full rounded-md border border-primary/40 bg-background px-3 py-2 text-sm" />
-          </label>
-          {field("address", "Address / service area")}
-          {field("hours", "Availability text")}
-        </div>
-        <div className="mt-4 flex flex-wrap justify-end gap-2">
-          <button onClick={() => { setDraft(defaultContent); onReset(); }} className="rounded-md border border-border bg-white/5 px-3 py-1.5 text-xs">Reset</button>
-          <button onClick={() => onSave(draft)} className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground">
-            <Save className="h-3.5 w-3.5" /> Save changes
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function StatsBand({ admin, stats, onSave }: { admin: boolean; stats: SiteStats; onSave: (s: SiteStats) => void }) {
-  const [draft, setDraft] = useState(stats);
-  useEffect(() => setDraft(stats), [stats]);
-  const rows: { key: keyof SiteStats; label: string }[] = [
-    { key: "structures", label: "Structures installed" },
-    { key: "experience", label: "Engineering experience" },
-    { key: "bookingDays", label: "Book any day of the week" },
-    { key: "support", label: "WhatsApp & phone lines" },
+function StatsBand() {
+  const rows = [
+    ["Shades", "Parking and outdoor cover"],
+    ["Fencing", "Perimeter options"],
+    ["Gates", "Manual and automated"],
+    ["Fabrication", "Doors, stairs and metalwork"],
   ];
   return (
     <section className="panel-band border-y border-border">
       <div className="container-x grid grid-cols-2 gap-6 py-10 text-center md:grid-cols-4 md:py-14">
-        {rows.map((r) => (
-          <div key={r.key}>
-            {admin ? (
-              <input
-                value={draft[r.key]}
-                onChange={(e) => setDraft({ ...draft, [r.key]: e.target.value })}
-                className="w-full rounded border border-primary/40 bg-background px-2 py-1 text-center font-display text-3xl font-bold text-primary md:text-4xl"
-              />
-            ) : (
-              <div className="font-display text-4xl font-bold text-primary md:text-5xl">{stats[r.key]}</div>
-            )}
-            <div className="mt-1 text-sm text-muted-foreground">{r.label}</div>
+        {rows.map(([value, label]) => (
+          <div key={label}>
+            <div className="font-display text-4xl font-bold text-primary md:text-5xl">{value}</div>
+            <div className="mt-1 text-sm text-muted-foreground">{label}</div>
           </div>
         ))}
       </div>
-      {admin && (
-        <div className="container-x flex items-center justify-end gap-2 pb-6">
-          <button onClick={() => { setDraft(defaultStats); onSave(defaultStats); }} className="rounded-md border border-border bg-white/5 px-3 py-1.5 text-xs">Reset</button>
-          <button onClick={() => onSave(draft)} className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground">
-            <Save className="h-3.5 w-3.5" /> Save stats
-          </button>
-        </div>
-      )}
     </section>
   );
 }
@@ -281,6 +198,7 @@ function FeaturedTile({ img, title, tag, span }: { img: string; title: string; t
       <div className="absolute inset-x-0 bottom-0 p-6 text-center">
         <span className="text-xs font-semibold uppercase tracking-wider text-primary">{tag}</span>
         <h3 className="mt-1 text-xl font-bold text-foreground md:text-2xl">{title}</h3>
+        <span className="mt-1 block text-xs text-foreground/75">Illustrative concept</span>
       </div>
     </Link>
   );

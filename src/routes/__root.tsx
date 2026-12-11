@@ -15,7 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
-import { site } from "@/lib/site";
+import { site, siteUrl } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -71,8 +71,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/MEfJcEVo19XtvAR8J4h60PHFVrD2/social-images/social-1783632235246-project-hospitality.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/MEfJcEVo19XtvAR8J4h60PHFVrD2/social-images/social-1783632235246-project-hospitality.webp" },
+      { property: "og:image", content: `${siteUrl}/og.jpg` },
+      { name: "twitter:image", content: `${siteUrl}/og.jpg` },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -85,14 +85,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "LocalBusiness",
+          "@type": "Organization",
           name: site.name,
-          image: "/og.jpg",
+          url: siteUrl,
+          image: `${siteUrl}/og.jpg`,
           telephone: site.phone,
           email: site.email,
-          address: { "@type": "PostalAddress", addressCountry: "KE" },
           areaServed: "Kenya",
-          priceRange: "$$",
+          description: site.seoTagline,
         }),
       },
     ],

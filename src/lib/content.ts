@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { site as defaultSite } from "@/lib/site";
+import { getSupabaseBrowserClient } from "@/lib/supabase";
 
-const KEY = "nova_content_v1";
 const THEME_KEY = "nova_theme_v1";
 
 export type SiteContent = {
@@ -44,31 +44,29 @@ export function whatsappOf(phone: string) {
 export function useSiteContent() {
   const [content, setContent] = useState<SiteContent>(defaultContent);
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) setContent({ ...defaultContent, ...JSON.parse(raw) });
-    } catch { /* noop */ }
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === KEY) {
-        try { setContent({ ...defaultContent, ...JSON.parse(e.newValue || "{}") }); } catch { /* noop */ }
+    let active = true;
+    const load = async () => {
+      const supabase = getSupabaseBrowserClient();
+      if (!supabase) return;
+      const { data, error } = await supabase
+        .from("site_config")
+        .select("config")
+        .eq("id", "main")
+        .maybeSingle();
+      if (!error && data?.config && active) {
+        setContent({ ...defaultContent, ...data.config });
       }
     };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    void load();
+    window.addEventListener("nova-site-content-updated", load);
+    return () => {
+      active = false;
+      window.removeEventListener("nova-site-content-updated", load);
+    };
   }, []);
-  const update = (next: SiteContent) => {
-    setContent(next);
-    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* noop */ }
-  };
-  const reset = () => {
-    setContent(defaultContent);
-    try { localStorage.removeItem(KEY); } catch { /* noop */ }
-  };
   const wa = whatsappOf(content.phone);
   return {
     content,
-    update,
-    reset,
     phoneHref: phoneHrefOf(content.phone),
     whatsappHref: wa.href,
     whatsappNumber: wa.number,

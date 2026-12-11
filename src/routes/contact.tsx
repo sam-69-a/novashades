@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Section } from "@/components/site/Section";
-import { site, services } from "@/lib/site"
+import { site, siteUrl, services } from "@/lib/site"
 import { useSiteContent } from "@/lib/content";
 import { Phone, Mail, MessageCircle, MapPin, Clock } from "lucide-react";
 import { useId, useState } from "react";
-import heroImg from "@/assets/hero-shade.jpg";
 
 const title = "Contact Nova Shades - Book a Site Survey in Nairobi";
 const description = "Call, WhatsApp or request an on-site survey. Nova Shades installs across Nairobi - reach out any time, we book site visits 7 days a week.";
@@ -16,10 +15,10 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:url", content: "/contact" },
-      { property: "og:image", content: heroImg },
+      { property: "og:url", content: `${siteUrl}/contact` },
+      { property: "og:image", content: `${siteUrl}/og.jpg` },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: `${siteUrl}/contact` }],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({
@@ -27,11 +26,12 @@ export const Route = createFileRoute("/contact")({
         "@type": "ContactPage",
         name: title,
         mainEntity: {
-          "@type": "LocalBusiness",
+          "@type": "Organization",
           name: site.name,
+          url: siteUrl,
           telephone: site.phone,
           email: site.email,
-          address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
+          areaServed: "Kenya",
         },
       }),
     }],
@@ -40,27 +40,46 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const { content, phoneHref, whatsappHref } = useSiteContent();
-  const [submitted, setSubmitted] = useState(false);
+  const { content, phoneHref, whatsappHref, whatsappNumber } = useSiteContent();
+  const [whatsappDraft, setWhatsappDraft] = useState("");
   return (
     <Section eyebrow="Contact" title="Contact Nova Shades - Serving Clients Across Kenya" description="Reach us the way you prefer. We book site visits any day of the week." h1 patterned>
       <div className="mt-14 grid gap-8 md:grid-cols-[1.1fr_1fr]">
         <div className="rounded-2xl border border-white/10 bg-card p-8">
-          {submitted ? (
+          {whatsappDraft ? (
             <div className="py-16 text-center">
               <div className="text-3xl">✓</div>
-              <h3 className="mt-3 text-2xl font-bold">Thanks - we'll be in touch.</h3>
-              <p className="mt-2 text-muted-foreground">Your request is with our estimator team.</p>
+              <h3 className="mt-3 text-2xl font-bold">Your request is ready to send.</h3>
+              <p className="mt-2 text-muted-foreground">WhatsApp will open with your project details. Review the message and press Send to submit your request to Nova.</p>
+              <a href={whatsappDraft} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground">
+                Open WhatsApp draft
+              </a>
+              <button type="button" onClick={() => setWhatsappDraft("")} className="mt-4 block w-full text-sm text-muted-foreground underline">
+                Edit request details
+              </button>
             </div>
           ) : (
-            <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="space-y-4">
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              const fields = new FormData(e.currentTarget);
+              const message = [
+                "Hello Nova Shades, I would like to request a site survey.",
+                `Name: ${fields.get("name") || ""}`,
+                `Phone: ${fields.get("phone") || ""}`,
+                `Email: ${fields.get("email") || ""}`,
+                `Service: ${fields.get("service") || ""}`,
+                `Site location: ${fields.get("location") || "Not provided"}`,
+                `Project brief: ${fields.get("brief") || "Not provided"}`,
+              ].join("\n");
+              setWhatsappDraft(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
+            }} className="space-y-4">
               <h2 className="text-2xl font-bold">Book a site survey</h2>
               <p className="text-sm text-muted-foreground">Distant sites are quoted for transport up-front - this covers travel where the destination is far and helps us commit our team fully to your project.</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Full name" name="name" required />
                 <Field label="Phone" name="phone" type="tel" required />
               </div>
-              <Field label="Email" name="email" type="email" required />
+              <Field label="Email (optional)" name="email" type="email" />
               <div>
                 <label htmlFor="contact-service" className="mb-1.5 block text-sm font-medium">Service</label>
                 <select id="contact-service" name="service" className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary">
@@ -75,7 +94,7 @@ function ContactPage() {
               <button type="submit" className="w-full rounded-md bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-elevated hover:scale-[1.01] transition-transform">
                 Request survey
               </button>
-              <p className="text-center text-xs text-muted-foreground">Prefer instant? <Link to="/estimator" className="text-primary underline">Try the estimator</Link></p>
+              <p className="text-center text-xs text-muted-foreground">This prepares a WhatsApp message; it is sent only after you press Send in WhatsApp. <Link to="/estimator" className="text-primary underline">Try the estimator</Link></p>
             </form>
           )}
         </div>
@@ -100,11 +119,9 @@ function ContactPage() {
           <div className="rounded-2xl border border-white/10 bg-card p-6">
             <div className="flex items-start gap-4">
               <div className="grid h-11 w-11 place-items-center rounded-lg bg-primary/10 text-primary"><MapPin className="h-5 w-5" /></div>
-              <div><div className="font-bold">Workshop</div><div className="text-muted-foreground">{content.address}</div></div>
+              <div><div className="font-bold">Service area</div><div className="text-muted-foreground">{content.address}</div></div>
             </div>
-            <div className="mt-4 aspect-video overflow-hidden rounded-lg border border-white/10">
-              <iframe title="Nova Shades Kenya coverage" src="https://www.google.com/maps?q=Kenya&output=embed" className="h-full w-full grayscale" loading="lazy" />
-            </div>
+            <p className="mt-4 text-sm text-muted-foreground">Contact us with your town or county to confirm survey availability and any travel costs.</p>
           </div>
         </div>
       </div>

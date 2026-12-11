@@ -1,13 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowRight, Check, Pencil, Save, X, ShieldCheck } from "lucide-react";
+import { ArrowRight, X, ShieldCheck } from "lucide-react";
 import { Section } from "@/components/site/Section";
-import { services, site, faqs, type ServiceCategory, type CarPriceRow } from "@/lib/site";
+import { services, site, siteUrl, faqs, type ServiceCategory, type CarPriceRow } from "@/lib/site";
 import { usePrices } from "@/lib/prices";
-import svcCantilever from "@/assets/svc-cantilever.jpg";
 
 const title = "Car Shades, Fencing, Gates, Stairs & Fabrication Services in Kenya | Nova Shades";
-const description = "Cantilever & curved car shades, tensile structures, clearview fencing, chainlink, wrought iron, modern gates, doors, windows, in-house stairs and balcony grills. Transparent Kenya prices.";
+const description = "Explore car shades, tensile structures, fencing, gates, doors, windows, stairs and balcony grills, with indicative starting prices for selected options.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -16,11 +14,11 @@ export const Route = createFileRoute("/services")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:url", content: "/services" },
-      { property: "og:image", content: svcCantilever },
-      { name: "twitter:image", content: svcCantilever },
+      { property: "og:url", content: `${siteUrl}/services` },
+      { property: "og:image", content: `${siteUrl}/og.jpg` },
+      { name: "twitter:image", content: `${siteUrl}/og.jpg` },
     ],
-    links: [{ rel: "canonical", href: "/services" }],
+    links: [{ rel: "canonical", href: `${siteUrl}/services` }],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({
@@ -41,17 +39,11 @@ export const Route = createFileRoute("/services")({
           "@type": "ListItem",
           position: i + 1,
           item: {
-            "@type": "Product",
+            "@type": "Service",
             name: s.name,
             description: s.blurb,
-            image: s.image,
-            brand: { "@type": "Brand", name: site.name },
-            offers: {
-              "@type": "Offer",
-              priceCurrency: "KES",
-              price: s.from,
-              availability: "https://schema.org/InStock",
-            },
+            provider: { "@type": "Organization", name: site.name },
+            areaServed: "Kenya",
           },
         })),
       }),
@@ -110,17 +102,12 @@ function ServicesPage() {
                       <h3 className="text-2xl font-bold">{s.name}</h3>
                       <p className="mt-2 text-muted-foreground">{s.blurb}</p>
                       <p className="mt-3 text-sm leading-relaxed text-foreground/80">{s.info}</p>
-                      <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                        <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Engineered wind-load calculations</li>
-                        <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Certified welded steel structure</li>
-                        <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Installed across Kenya</li>
-                      </ul>
                       <div className="mt-6 flex flex-wrap gap-3">
                         <Link to="/estimator" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:scale-[1.02] transition-transform">
                           Estimate <ArrowRight className="h-4 w-4" />
                         </Link>
-                        <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-border bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10">
-                          WhatsApp us
+                        <a href={`/services/${cat}#${s.slug}`} className="inline-flex items-center gap-2 rounded-md border border-border bg-white/5 px-4 py-2 text-sm font-semibold hover:bg-white/10">
+                          View {meta.eyebrow.toLowerCase()} details
                         </a>
                       </div>
                     </div>
@@ -136,10 +123,10 @@ function ServicesPage() {
       <Section
         eyebrow="Transparent pricing"
         title="Cantilever Car Shade Prices"
-        description="Installed prices for 1 to 6 car cantilever shades. HDPE (90% UV, non-waterproof) and PVC (100% UV, waterproof)."
+        description="Indicative installed prices for 1 to 6 car cantilever shades. Compare breathable HDPE cloth with waterproof PVC-coated fabric."
         className="border-t border-white/5"
       >
-        <PriceTableCars rows={prices.cantilever} admin={prices.admin} onSave={prices.updateCantilever} />
+        <PriceTableCars rows={prices.cantilever} />
       </Section>
 
       {/* Curved pricing table */}
@@ -149,7 +136,7 @@ function ServicesPage() {
         description="Curved shades cost slightly more than cantilever because the pre-bent steel arches take more fabrication time and precision."
         className="border-t border-white/5 bg-panel"
       >
-        <PriceTableCars rows={prices.curved} admin={prices.admin} onSave={prices.updateCurved} />
+        <PriceTableCars rows={prices.curved} />
       </Section>
 
       {/* Fencing pricing */}
@@ -163,11 +150,7 @@ function ServicesPage() {
               {Object.entries(prices.fencing).map(([id, f]) => (
                 <tr key={id} className="border-t border-white/5">
                   <td className="p-4"><div className="font-medium">{f.name}</div><div className="text-xs text-muted-foreground">{f.note}</div></td>
-                  <td className="p-4 text-right font-display font-bold text-primary">
-                    {prices.admin ? (
-                      <input type="number" defaultValue={f.perMeter} onBlur={(e) => prices.updateFencing(id, +e.target.value)} className="w-28 rounded border border-primary/40 bg-background px-2 py-1 text-right" />
-                    ) : `KSh ${f.perMeter.toLocaleString()}`}
-                  </td>
+                  <td className="p-4 text-right font-display font-bold text-primary">KSh {f.perMeter.toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>
@@ -176,37 +159,24 @@ function ServicesPage() {
       </Section>
 
       {/* Fabrication pricing */}
-      <Section eyebrow="Fabrication" title="Gates, Doors, Windows & Grills - per m2" className="border-t border-white/5 bg-panel">
+      <Section eyebrow="Fabrication" title="Gates, doors, windows, stairs & grills - indicative rates" className="border-t border-white/5 bg-panel">
         <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-card">
           <table className="w-full text-sm">
             <thead className="bg-white/5 text-left text-xs uppercase tracking-wider text-muted-foreground">
-              <tr><th className="p-4">Item</th><th className="p-4 text-right">Price / m2 (KES)</th></tr>
+              <tr><th className="p-4">Item</th><th className="p-4">Unit</th><th className="p-4 text-right">Rate (KES)</th></tr>
             </thead>
             <tbody>
               {Object.entries(prices.fabrication).map(([id, f]) => (
                 <tr key={id} className="border-t border-white/5">
                   <td className="p-4"><div className="font-medium">{f.name}</div><div className="text-xs text-muted-foreground">{f.note}</div></td>
-                  <td className="p-4 text-right font-display font-bold text-primary">
-                    {prices.admin ? (
-                      <input type="number" defaultValue={f.perM2} onBlur={(e) => prices.updateFabrication(id, +e.target.value)} className="w-28 rounded border border-primary/40 bg-background px-2 py-1 text-right" />
-                    ) : `KSh ${f.perM2.toLocaleString()}`}
-                  </td>
+                  <td className="p-4 text-muted-foreground">{f.unit}</td>
+                  <td className="p-4 text-right font-display font-bold text-primary">KSh {f.rate.toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <div className="mt-8 flex items-center justify-center gap-3">
-          <button onClick={prices.toggleAdmin} className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-muted-foreground hover:bg-white/10">
-            {prices.admin ? "Exit admin (prices locked)" : "Admin - edit prices"}
-          </button>
-          {prices.admin && (
-            <button onClick={prices.reset} className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-xs hover:bg-white/10">
-              Reset to defaults
-            </button>
-          )}
-        </div>
       </Section>
 
       {/* FAQ / educational content */}
@@ -230,13 +200,7 @@ function ServicesPage() {
   );
 }
 
-function PriceTableCars({ rows, admin, onSave }: { rows: CarPriceRow[]; admin: boolean; onSave: (rows: CarPriceRow[]) => void }) {
-  const [draft, setDraft] = useState(rows);
-  const [dirty, setDirty] = useState(false);
-  const update = (i: number, field: "hdpe" | "pvc" | "size", v: string | number) => {
-    const next = draft.map((r, idx) => idx === i ? { ...r, [field]: v } : r);
-    setDraft(next); setDirty(true);
-  };
+function PriceTableCars({ rows }: { rows: CarPriceRow[] }) {
   return (
     <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-card">
       <table className="w-full text-sm">
@@ -244,45 +208,21 @@ function PriceTableCars({ rows, admin, onSave }: { rows: CarPriceRow[]; admin: b
           <tr>
             <th className="p-4">Bays</th>
             <th className="p-4">Approx. size</th>
-            <th className="p-4 text-right">HDPE - 90% UV (non-waterproof)</th>
-            <th className="p-4 text-right">PVC - 100% UV (waterproof)</th>
+              <th className="p-4 text-right">HDPE shade cloth (not waterproof)</th>
+              <th className="p-4 text-right">PVC-coated fabric (waterproof)</th>
           </tr>
         </thead>
         <tbody>
-          {(admin ? draft : rows).map((r, i) => (
+          {rows.map((r) => (
             <tr key={r.cars} className="border-t border-white/5">
               <td className="p-4 font-display text-lg font-bold text-primary">{r.cars} car{r.cars > 1 ? "s" : ""}</td>
-              <td className="p-4 text-muted-foreground">
-                {admin ? (
-                  <input defaultValue={r.size} onChange={(e) => update(i, "size", e.target.value)} className="w-full rounded border border-primary/40 bg-background px-2 py-1" />
-                ) : r.size}
-              </td>
-              <td className="p-4 text-right font-medium">
-                {admin ? (
-                  <input type="number" defaultValue={r.hdpe} onChange={(e) => update(i, "hdpe", +e.target.value)} className="w-32 rounded border border-primary/40 bg-background px-2 py-1 text-right" />
-                ) : `KSh ${r.hdpe.toLocaleString()}`}
-              </td>
-              <td className="p-4 text-right font-display font-bold text-primary">
-                {admin ? (
-                  <input type="number" defaultValue={r.pvc} onChange={(e) => update(i, "pvc", +e.target.value)} className="w-32 rounded border border-primary/40 bg-background px-2 py-1 text-right" />
-                ) : `KSh ${r.pvc.toLocaleString()}`}
-              </td>
+              <td className="p-4 text-muted-foreground">{r.size}</td>
+              <td className="p-4 text-right font-medium">KSh {r.hdpe.toLocaleString()}</td>
+              <td className="p-4 text-right font-display font-bold text-primary">KSh {r.pvc.toLocaleString()}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      {admin && (
-        <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-white/5 p-4">
-          <p className="text-xs text-muted-foreground"><Pencil className="mr-1 inline h-3 w-3" /> Edit any cell, then save.</p>
-          <button
-            onClick={() => { onSave(draft); setDirty(false); }}
-            disabled={!dirty}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-40"
-          >
-            <Save className="h-4 w-4" /> Save prices
-          </button>
-        </div>
-      )}
     </div>
   );
 }

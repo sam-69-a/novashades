@@ -1,8 +1,11 @@
 import { MessageCircle } from "lucide-react";
+import { useLocation } from "@tanstack/react-router";
 import { useSiteContent } from "@/lib/content";
 
 export function WhatsAppFab() {
   const { whatsappHref } = useSiteContent();
+  const { pathname } = useLocation();
+  if (pathname === "/admin") return null;
   return (
     <a
       href={whatsappHref}
