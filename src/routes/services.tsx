@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, X, ShieldCheck } from "lucide-react";
 import { Section } from "@/components/site/Section";
 import { services, site, siteUrl, faqs, type ServiceCategory, type CarPriceRow } from "@/lib/site";
@@ -59,7 +59,9 @@ const categoryMeta: Record<ServiceCategory, { eyebrow: string; title: string; de
 };
 
 function ServicesPage() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const prices = usePrices();
+  if (pathname !== "/services") return <Outlet />;
 
   return (
     <>
@@ -180,7 +182,7 @@ function ServicesPage() {
       </Section>
 
       {/* FAQ / educational content */}
-      <Section eyebrow="What to know" title="90% vs 100% Waterproof - and Factors Affecting Prices in Kenya" description="Quick answers to the questions we hear most often." className="border-t border-white/5">
+      <Section eyebrow="What to know" title="Materials, pricing and project planning" description="Quick answers to the questions we hear most often." className="border-t border-white/5">
         <div className="mx-auto mt-10 max-w-3xl space-y-4">
           {faqs.map((f) => (
             <details key={f.q} className="group rounded-2xl border border-white/10 bg-card p-6 open:border-primary/40">
