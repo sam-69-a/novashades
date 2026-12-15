@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, X, ShieldCheck } from "lucide-react";
 import { Section } from "@/components/site/Section";
-import { services, site, siteUrl, faqs, type ServiceCategory, type CarPriceRow } from "@/lib/site";
+import { services, site, siteUrl, faqs, standardShadeStartingPricePerBay, tensileShadeStartingPricePerSqm, type ServiceCategory, type CarPriceRow } from "@/lib/site";
 import { usePrices } from "@/lib/prices";
 
 const title = "Car Shades, Fencing, Gates, Stairs & Fabrication Services in Kenya | Nova Shades";
@@ -135,10 +135,25 @@ function ServicesPage() {
       <Section
         eyebrow="Premium curve"
         title="Curved Car Shade Prices"
-        description="Curved shades cost slightly more than cantilever because the pre-bent steel arches take more fabrication time and precision."
+        description="Published installed prices by bay count and cover type. Confirm final dimensions, drainage and site conditions before ordering."
         className="border-t border-white/5 bg-panel"
       >
         <PriceTableCars rows={prices.curved} />
+      </Section>
+
+      <Section eyebrow="Other car-shade profiles" title="Standard, tensile and custom shade pricing" className="border-t border-white/5">
+        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-card">
+          <table className="w-full text-sm">
+            <thead className="bg-white/5 text-left text-xs uppercase tracking-wider text-muted-foreground">
+              <tr><th className="p-4">Structure</th><th className="p-4">Current price basis</th></tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-white/5"><td className="p-4 font-medium">Standard four-post</td><td className="p-4">HDPE starts at KSh {standardShadeStartingPricePerBay.toLocaleString()} per bay. Multi-bay and waterproof-cover prices are confirmed by quote.</td></tr>
+              <tr className="border-t border-white/5"><td className="p-4 font-medium">Tensile / sail canopy</td><td className="p-4">HDPE starts at KSh {tensileShadeStartingPricePerSqm.toLocaleString()} per m²; final price depends on span, fabric and site requirements.</td></tr>
+              <tr className="border-t border-white/5"><td className="p-4 font-medium">Pyramid / conic and back-to-back layouts</td><td className="p-4">Custom quote after dimensions, access and support locations are confirmed.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </Section>
 
       {/* Fencing pricing */}

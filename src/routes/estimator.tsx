@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Section } from "@/components/site/Section";
-import { materials, site, siteUrl, shadePriceByCars, shadeServiceMultiplier } from "@/lib/site"
+import { carShadeMaterials, siteUrl, standardShadeStartingPricePerBay, tensileShadeStartingPricePerSqm } from "@/lib/site";
 import { useSiteContent } from "@/lib/content";
 import { usePrices } from "@/lib/prices";
 import { Calculator, MessageCircle, Phone, ArrowRight } from "lucide-react";
 
-const title = "Instant Cost Estimator — Car Shades, Fencing & Fabrication in Nairobi | Nova Shades";
-const description = "Get an instant, transparent estimate for your car parking shade, fencing, gate, door or balcony grill project in Nairobi. No sign-up.";
+const title = "Project Estimator — Car Shades, Fencing & Fabrication in Kenya | Nova Shades";
+const description = "Estimate a car shade using Nova's published starting rates, or get a custom quote for a site-specific design.";
 
 export const Route = createFileRoute("/estimator")({
   head: () => ({
@@ -27,12 +27,12 @@ export const Route = createFileRoute("/estimator")({
 type Mode = "shade" | "fencing" | "fabrication";
 
 const shadeTypes = [
-  { id: "standard", name: "Standard Shade" },
-  { id: "cantilever", name: "Cantilever" },
-  { id: "curved", name: "Curved / Arched" },
-  { id: "tensile", name: "Tensile Structure" },
-  { id: "pergolas", name: "Pergola / Louvered" },
-];
+  { id: "standard", name: "Standard 4-post", hint: "Posts at the corners; HDPE starting rate per bay." },
+  { id: "cantilever", name: "Cantilever", hint: "Support posts sit along one side for a more open bay." },
+  { id: "curved", name: "Curved / arch", hint: "Arched roof profile; use the published curved-shade schedule." },
+  { id: "pyramid", name: "Pyramid / conic", hint: "Custom profile; price after site measurements." },
+  { id: "tensile", name: "Tensile / sail canopy", hint: "Tensioned fabric; estimate by covered area." },
+] as const;
 
 function EstimatorPage() {
   const prices = usePrices();
@@ -42,7 +42,8 @@ function EstimatorPage() {
   const [cars, setCars] = useState(2);
   const [shadeType, setShadeType] = useState("cantilever");
   const [materialId, setMaterialId] = useState("hdpe");
-  const [addons, setAddons] = useState<Record<string, boolean>>({ lights: false, gutters: false, branding: false });
+  const [shadeWidth, setShadeWidth] = useState(3.5);
+  const [shadeLength, setShadeLength] = useState(5.5);
 
   const [fenceType, setFenceType] = useState("clearview");
   const [fenceMeters, setFenceMeters] = useState(30);
@@ -62,25 +63,42 @@ function EstimatorPage() {
 
   const result = useMemo(() => {
     if (mode === "shade") {
-      const base = shadePriceByCars[cars as keyof typeof shadePriceByCars] ?? 0;
-      const svcMult = shadeServiceMultiplier[shadeType] ?? 1;
-      const mat = materials.find(m => m.id === materialId)!;
-      const subtotal = base * svcMult * mat.multiplier;
-      const area = cars * 15;
-      const addonTotal =
-        (addons.lights ? 22000 * cars : 0) +
-        (addons.gutters ? 3500 * Math.ceil(area / 10) : 0) +
-        (addons.branding ? 18000 : 0);
+      const style = shadeTypes.find((item) => item.id === shadeType)!;
+      const material = carShadeMaterials.find((item) => item.id === materialId)!;
+      const rows = shadeType === "curved" ? prices.curved : prices.cantilever;
+      const row = rows.find((item) => item.cars === cars);
+      const area = shadeWidth * shadeLength;
+      let total: number | null = null;
+      let pricingNote = "Custom design; request a site-specific quote.";
+      let sizeLine = `${cars} bay${cars === 1 ? "" : "s"}`;
+
+      if ((shadeType === "cantilever" || shadeType === "curved") && row) {
+        total = materialId === "hdpe" ? row.hdpe : row.pvc;
+        sizeLine = `${row.cars} bay${row.cars === 1 ? "" : "s"} · ${row.size}`;
+        pricingNote = "Uses Nova's published installed price schedule.";
+      } else if (shadeType === "standard" && materialId === "hdpe" && cars === 1) {
+        total = standardShadeStartingPricePerBay;
+        pricingNote = `Starting price for one standard bay; published from KSh ${standardShadeStartingPricePerBay.toLocaleString()}.`;
+        sizeLine = "1 bay · approx. 3.5m × 5.5m";
+      } else if (shadeType === "standard" && materialId === "hdpe") {
+        pricingNote = "Multi-bay standard layouts are quoted to their actual dimensions and support layout; request a custom quote.";
+      } else if (shadeType === "tensile" && materialId === "hdpe") {
+        total = Math.ceil(area * tensileShadeStartingPricePerSqm / 1000) * 1000;
+        pricingNote = `Starting rate KSh ${tensileShadeStartingPricePerSqm.toLocaleString()} per m²; final fabric and structure specification affects the quote.`;
+        sizeLine = `${shadeWidth}m × ${shadeLength}m · ${area.toFixed(1)} m²`;
+      } else if (shadeType === "standard" || shadeType === "tensile") {
+        pricingNote = "A current public rate is not listed for this material and style combination. Request a custom quote.";
+      }
       return {
-        total: subtotal + addonTotal,
+        total,
+        pricingNote,
         summary: [
-          ["Cars", `${cars}`],
-          ["Coverage", `~${area} m²`],
-          ["Structure", shadeTypes.find(s => s.id === shadeType)!.name],
-          ["Material", mat.name],
-          ["Extras", `KSh ${addonTotal.toLocaleString()}`],
+          ["Structure", style.name],
+          ["Layout / size", sizeLine],
+          ["Cover", material.name],
+          ["Price basis", pricingNote],
         ] as [string, string][],
-        summaryLine: `${shadeTypes.find(s => s.id === shadeType)!.name} for ${cars} car${cars > 1 ? "s" : ""}, ${mat.name}`,
+        summaryLine: `${style.name}, ${sizeLine}, ${material.name}`,
       };
     }
     if (mode === "fencing") {
@@ -88,6 +106,7 @@ function EstimatorPage() {
       const total = f.perMeter * fenceMeters;
       return {
         total,
+        pricingNote: "Indicative estimate from the displayed per-metre rate; confirm site details in the formal quote.",
         summary: [["Fence type", f.name], ["Spec", f.note], ["Length", `${fenceMeters} m`], ["Rate", `KSh ${f.perMeter.toLocaleString()}/m`]] as [string, string][],
         summaryLine: `${f.name}, ${fenceMeters}m`,
       };
@@ -96,17 +115,21 @@ function EstimatorPage() {
     const total = f.rate * fabQuantity;
     return {
       total,
+      pricingNote: "Indicative estimate from the displayed unit rate; confirm specifications in the formal quote.",
       summary: [["Item", f.name], ["Spec", f.note], ["Quantity", `${fabQuantity} ${f.unit}`], ["Rate", `KSh ${f.rate.toLocaleString()} / ${f.unit}`]] as [string, string][],
       summaryLine: `${f.name}, ${fabQuantity} ${f.unit}`,
     };
-  }, [mode, cars, shadeType, materialId, addons, fenceType, fenceMeters, fabType, fabQuantity, prices]);
+  }, [mode, cars, shadeType, materialId, shadeWidth, shadeLength, fenceType, fenceMeters, fabType, fabQuantity, prices]);
 
+  const estimateLine = result.total === null
+    ? "- Please confirm the price for this custom specification."
+    : `- Indicative estimate: KSh ${Math.round(result.total).toLocaleString()}`;
   const waLink = waRoot.replace(/\?text=.*/, "") + "?text=" + encodeURIComponent(
-    `Hi Nova, I\'d like a formal quote:\n- ${result.summaryLine}\n- Estimated: KSh ${Math.round(result.total).toLocaleString()}`
+    `Hi Nova, I\'d like a formal quote:\n- ${result.summaryLine}\n${estimateLine}`
   );
 
   return (
-    <Section eyebrow="Instant estimator" title="Price Your Project in 30 Seconds" description="Transparent numbers. Refine on-site during your survey." h1 patterned>
+    <Section eyebrow="Project estimator" title="Build a realistic project estimate" description="Shade estimates use Nova's published rates where available. Custom profiles and unlisted materials need a site-specific quote." h1 patterned>
       <div className="mx-auto mt-10 grid w-full max-w-md grid-cols-3 rounded-xl border border-white/10 bg-card p-1 sm:inline-grid sm:w-auto">
         {(["shade", "fencing", "fabrication"] as Mode[]).map(m => (
           <button key={m} type="button" onClick={() => setMode(m)}
@@ -125,35 +148,30 @@ function EstimatorPage() {
 
           {mode === "shade" && (
             <div className="space-y-8">
-              <div>
+              {shadeType !== "tensile" && <div>
                 <div className="mb-3 flex items-baseline justify-between">
                   <label htmlFor="est-cars" className="text-sm font-medium">Number of cars / bays</label>
                   <span className="font-display text-2xl font-bold text-primary">{cars}</span>
                 </div>
-                <input id="est-cars" type="range" min={1} max={10} value={cars} onChange={(e) => setCars(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
-              </div>
-              <ChoiceGroup label="Structure type">
-                {shadeTypes.map(s => <Chip key={s.id} active={shadeType === s.id} onClick={() => setShadeType(s.id)}>{s.name}</Chip>)}
+                <input id="est-cars" type="range" min={1} max={6} value={cars} onChange={(e) => setCars(+e.target.value)} className="w-full accent-[color:var(--primary)]" />
+              </div>}
+              <ChoiceGroup label="Car shade structure type">
+                {shadeTypes.map(s => <Chip key={s.id} active={shadeType === s.id} onClick={() => setShadeType(s.id)}>
+                  <span className="block">{s.name}</span><span className="mt-1 block max-w-64 text-xs opacity-70">{s.hint}</span>
+                </Chip>)}
               </ChoiceGroup>
-              <ChoiceGroup label="Roofing material">
-                {materials.map(m => (
+              <ChoiceGroup label="Roof cover">
+                {carShadeMaterials.map(m => (
                   <Chip key={m.id} active={materialId === m.id} onClick={() => setMaterialId(m.id)}>
                     <span className="block">{m.name}</span>
                     <span className="block text-xs opacity-70">{m.note}</span>
                   </Chip>
                 ))}
               </ChoiceGroup>
-              <div>
-                <span className="mb-3 block text-sm font-medium">Optional extras</span>
-                <div className="grid gap-2 sm:grid-cols-3">
-                  {[["lights", "LED lighting"], ["gutters", "Rain gutters"], ["branding", "Branding / signage"]].map(([k, l]) => (
-                    <label key={k} className={`flex cursor-pointer items-center gap-2 rounded-lg border p-3 text-sm ${addons[k] ? "border-primary bg-primary/10" : "border-white/10 bg-background hover:bg-white/5"}`}>
-                      <input type="checkbox" checked={!!addons[k]} onChange={(e) => setAddons({ ...addons, [k]: e.target.checked })} className="accent-[color:var(--primary)]" />
-                      {l}
-                    </label>
-                  ))}
-                </div>
-              </div>
+              {shadeType === "tensile" && <div className="grid gap-4 sm:grid-cols-2">
+                <label className="text-sm font-medium">Width (metres)<input type="number" min={1} max={40} step={0.5} value={shadeWidth} onChange={(e) => setShadeWidth(Math.min(40, Math.max(1, Number(e.target.value) || 1)))} className="mt-2 w-full rounded-lg border border-white/10 bg-background px-3 py-2" /></label>
+                <label className="text-sm font-medium">Length (metres)<input type="number" min={1} max={100} step={0.5} value={shadeLength} onChange={(e) => setShadeLength(Math.min(100, Math.max(1, Number(e.target.value) || 1)))} className="mt-2 w-full rounded-lg border border-white/10 bg-background px-3 py-2" /></label>
+              </div>}
             </div>
           )}
 
@@ -201,9 +219,9 @@ function EstimatorPage() {
         </div>
 
         <div className="sticky top-24 h-fit rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/15 via-card to-card p-8 shadow-elevated">
-          <div className="text-sm font-semibold uppercase tracking-wider text-primary">Estimated project</div>
-          <div className="mt-3 font-display text-5xl font-black text-balance">KSh {Math.round(result.total).toLocaleString()}</div>
-          <p className="mt-2 text-sm text-muted-foreground">Indicative, VAT exclusive. Final quote after site survey.</p>
+          <div className="text-sm font-semibold uppercase tracking-wider text-primary">Project estimate</div>
+          <div className="mt-3 font-display text-4xl font-black text-balance">{result.total === null ? "Request a quote" : `KSh ${Math.round(result.total).toLocaleString()}`}</div>
+          <p className="mt-2 text-sm text-muted-foreground">{mode === "shade" ? result.pricingNote : "Indicative estimate. Confirm final scope, transport and taxes in the formal quote."}</p>
 
           <dl className="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm">
             {result.summary.map(([k, v]) => (
@@ -215,7 +233,7 @@ function EstimatorPage() {
 
           <div className="mt-6 space-y-3">
             <a href={waLink} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-primary-foreground hover:scale-[1.01] transition-transform">
-              <MessageCircle className="h-4 w-4" /> Send to WhatsApp <ArrowRight className="h-4 w-4" />
+              <MessageCircle className="h-4 w-4" /> Request formal quote <ArrowRight className="h-4 w-4" />
             </a>
             <a href={phoneHref} className="flex w-full items-center justify-center gap-2 rounded-md border border-white/15 bg-white/5 px-4 py-3 font-semibold hover:bg-white/10">
               <Phone className="h-4 w-4" /> {content.phone}

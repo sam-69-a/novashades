@@ -50,18 +50,18 @@ export const services: Service[] = [
     slug: "cantilever",
     name: "Cantilever Car Shades",
     category: "shade",
-    blurb: "Column-free coverage engineered for premium residences and showrooms.",
-    info: "A cantilever shade is anchored on one side only - so cars can pull in and out without dodging posts. Perfect for driveways where clean access and a modern silhouette matter. Fabricated from box-section steel with tensioned HDPE or PVC fabric.",
+    blurb: "A single-row profile with the supporting posts along one side of the parking bay.",
+    info: "Cantilever shades keep the opposite side of the bay clear of support posts. Choose breathable HDPE shade cloth or a waterproof PVC-coated cover; final dimensions and foundations depend on the site.",
     image: svcCantilever,
     unit: "per car",
     from: 120000,
   },
   {
     slug: "standard",
-    name: "Standard Car Parking Shades",
+    name: "Standard Four-Post Car Shades",
     category: "shade",
-    blurb: "Cost-effective HDPE and PVC parking shades for homes and offices.",
-    info: "A four-post layout with a steel frame and tensioned shade cloth. The open weave allows airflow; confirm the specific fabric's shade rating and care instructions with the supplier.",
+    blurb: "A practical four-post layout for individual bays and shared parking rows.",
+    info: "The frame is supported near the corners of the covered area. HDPE shade cloth has a published starting rate of KSh 85,000 per bay; multi-bay layouts and waterproof covers need a project-specific quote.",
     image: svcStandard,
     unit: "per car",
     from: 85000,
@@ -70,8 +70,8 @@ export const services: Service[] = [
     slug: "curved",
     name: "Curved & Arched Car Shades",
     category: "shade",
-    blurb: "Sleek arched profile for hotels, apartments and executive residences.",
-    info: "Curved shades use formed steel arches to create a different profile from a flat canopy. The final price and drainage layout depend on the span, cover material and site conditions.",
+    blurb: "An arched roof profile, often selected for homes, apartments and business parking.",
+    info: "The curved frame changes the roof profile and needs a suitable fall and drainage plan. Published prices vary by bay count and by HDPE or PVC cover; confirm dimensions and site conditions before ordering.",
     image: svcCurved,
     unit: "per car",
     from: 140000,
@@ -81,7 +81,7 @@ export const services: Service[] = [
     name: "Tensile Fabric Structures",
     category: "shade",
     blurb: "Architectural sails and canopies for malls, hotels and institutions.",
-    info: "Tensioned fabric supported by masts and cables. The design, connections and fabric specification should be selected for the span, site exposure and intended use.",
+    info: "Tensioned fabric supported by masts and cables can cover larger or irregular parking areas. HDPE tensile shade starts from KSh 6,500 per m²; final price depends on span, fabric, foundations and site exposure.",
     image: svcTensile,
     unit: "per m2",
     from: 6500,
@@ -244,25 +244,14 @@ export const curvedPrices: CarPriceRow[] = [
   { cars: 6, size: "18.0m x 5.5m", hdpe: 615000, pvc: 830000 },
 ];
 
-/** Legacy simple per-car pricing kept for the estimator (base HDPE cantilever). */
-export const shadePriceByCars: Record<number, number> = {
-  1: 120000, 2: 195000, 3: 275000, 4: 355000, 5: 435000, 6: 515000,
-  7: 595000, 8: 675000, 9: 755000, 10: 835000,
-};
+/** Current website starting rates used by the car-shade estimator (KES). */
+export const standardShadeStartingPricePerBay = services.find((service) => service.slug === "standard")!.from;
+export const tensileShadeStartingPricePerSqm = services.find((service) => service.slug === "tensile")!.from;
 
-export const shadeServiceMultiplier: Record<string, number> = {
-  standard: 0.72,
-  cantilever: 1.0,
-  curved: 1.20,
-  tensile: 1.55,
-  pergolas: 1.40,
-};
-
-export const materials = [
-  { id: "hdpe", name: "HDPE shade cloth (not waterproof)", multiplier: 1.0, note: "Breathable cover; confirm shade rating" },
-  { id: "pvc", name: "PVC-coated fabric (waterproof)", multiplier: 1.35, note: "Requires suitable slope and drainage" },
-  { id: "ptfe", name: "Architectural membrane (PTFE)", multiplier: 2.0, note: "Confirm exact specification and warranty" },
-];
+export const carShadeMaterials = [
+  { id: "hdpe", name: "HDPE shade cloth", note: "Breathable; rain passes through" },
+  { id: "pvc", name: "PVC-coated fabric", note: "Waterproof cover; drainage and slope are site-specific" },
+] as const;
 
 export const fencingPriceByType: Record<string, { name: string; perMeter: number; note: string }> = {
   clearview: { name: "Clearview / Anti-Climb", perMeter: 4500, note: "1.8m height, 358 mesh" },
