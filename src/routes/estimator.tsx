@@ -27,10 +27,10 @@ export const Route = createFileRoute("/estimator")({
 type Mode = "shade" | "fencing" | "fabrication";
 
 const shadeTypes = [
-  { id: "standard", name: "Standard 4-post", hint: "Posts at the corners; HDPE starting rate per bay." },
-  { id: "cantilever", name: "Cantilever", hint: "Support posts sit along one side for a more open bay." },
+  { id: "standard", name: "Standard 4-post", hint: "Posts at the corners; breathable shade-net price starts per bay." },
+  { id: "cantilever", name: "Cantilever", hint: "Posts along one side keep the opposite edge clear; decorative panels can be custom quoted." },
   { id: "curved", name: "Curved / arch", hint: "Arched roof profile; use the published curved-shade schedule." },
-  { id: "pyramid", name: "Pyramid / conic", hint: "Custom profile; price after site measurements." },
+  { id: "pyramid", name: "Pyramid / conic", hint: "Custom roof profile; price after site measurements." },
   { id: "tensile", name: "Tensile / sail canopy", hint: "Tensioned fabric; estimate by covered area." },
 ] as const;
 
@@ -75,10 +75,13 @@ function EstimatorPage() {
       if ((shadeType === "cantilever" || shadeType === "curved") && row) {
         total = materialId === "hdpe" ? row.hdpe : row.pvc;
         sizeLine = `${row.cars} bay${row.cars === 1 ? "" : "s"} · ${row.size}`;
-        pricingNote = "Uses Nova's published installed price schedule.";
+        const coverPremium = row.pvc - row.hdpe;
+        pricingNote = materialId === "hdpe"
+          ? `Nova's published installed rate. The 100% waterproof cover is KSh ${coverPremium.toLocaleString()} more for this layout.`
+          : `Nova's published installed rate; KSh ${coverPremium.toLocaleString()} above the 90% shade-net option for this layout.`;
       } else if (shadeType === "standard" && materialId === "hdpe" && cars === 1) {
         total = standardShadeStartingPricePerBay;
-        pricingNote = `Starting price for one standard bay; published from KSh ${standardShadeStartingPricePerBay.toLocaleString()}.`;
+        pricingNote = `Starting price for one standard bay; published from KSh ${standardShadeStartingPricePerBay.toLocaleString()}. Confirm the net's shade rating in your quote.`;
         sizeLine = "1 bay · approx. 3.5m × 5.5m";
       } else if (shadeType === "standard" && materialId === "hdpe") {
         pricingNote = "Multi-bay standard layouts are quoted to their actual dimensions and support layout; request a custom quote.";

@@ -51,7 +51,7 @@ export const services: Service[] = [
     name: "Cantilever Car Shades",
     category: "shade",
     blurb: "A single-row profile with the supporting posts along one side of the parking bay.",
-    info: "Cantilever shades keep the opposite side of the bay clear of support posts. Choose breathable HDPE shade cloth or a waterproof PVC-coated cover; final dimensions and foundations depend on the site.",
+    info: "Cantilever shades keep the opposite side of the bay clear of support posts. Choose a breathable 90% shade net or a 100% waterproof cover; final fabric specification, dimensions and foundations depend on the site.",
     image: svcCantilever,
     unit: "per car",
     from: 120000,
@@ -61,7 +61,7 @@ export const services: Service[] = [
     name: "Standard Four-Post Car Shades",
     category: "shade",
     blurb: "A practical four-post layout for individual bays and shared parking rows.",
-    info: "The frame is supported near the corners of the covered area. HDPE shade cloth has a published starting rate of KSh 85,000 per bay; multi-bay layouts and waterproof covers need a project-specific quote.",
+    info: "The frame is supported near the corners of the covered area. Breathable shade net has a published starting rate of KSh 85,000 per bay; multi-bay layouts and waterproof covers need a project-specific quote. Confirm the exact shade rating in the written quotation.",
     image: svcStandard,
     unit: "per car",
     from: 85000,
@@ -71,7 +71,7 @@ export const services: Service[] = [
     name: "Curved & Arched Car Shades",
     category: "shade",
     blurb: "An arched roof profile, often selected for homes, apartments and business parking.",
-    info: "The curved frame changes the roof profile and needs a suitable fall and drainage plan. Published prices vary by bay count and by HDPE or PVC cover; confirm dimensions and site conditions before ordering.",
+    info: "The curved frame changes the roof profile and needs a suitable fall and drainage plan. Published prices vary by bay count and between breathable 90% shade net and 100% waterproof cover; confirm fabric specification and site conditions before ordering.",
     image: svcCurved,
     unit: "per car",
     from: 140000,
@@ -216,7 +216,7 @@ export const services: Service[] = [
 
 /**
  * Cantilever car shades - installed prices (KES).
- * Two cover tiers: breathable non-waterproof HDPE cloth and waterproof PVC-coated fabric.
+ * Two cover tiers: breathable shade net and a waterproof PVC-coated cover. Confirm exact net shade rating and cover specification in each quote.
  */
 export type CarPriceRow = {
   cars: number;
@@ -249,8 +249,8 @@ export const standardShadeStartingPricePerBay = services.find((service) => servi
 export const tensileShadeStartingPricePerSqm = services.find((service) => service.slug === "tensile")!.from;
 
 export const carShadeMaterials = [
-  { id: "hdpe", name: "HDPE shade cloth", note: "Breathable; rain passes through" },
-  { id: "pvc", name: "PVC-coated fabric", note: "Waterproof cover; drainage and slope are site-specific" },
+  { id: "hdpe", name: "90% shade net · non-waterproof", note: "Breathable; lets rain through. Confirm the fabric's stated shade rating." },
+  { id: "pvc", name: "100% waterproof cover", note: "PVC-coated cover; specify drainage, slope and exact fabric in the quote." },
 ] as const;
 
 export const fencingPriceByType: Record<string, { name: string; perMeter: number; note: string }> = {
@@ -279,8 +279,8 @@ export const counties = ["Nairobi", "Nakuru", "Mombasa", "Kisumu", "Eldoret", "N
 /** FAQ content - rendered on services page & used for FAQPage JSON-LD. */
 export const faqs = [
   {
-    q: "How do breathable shade cloth and waterproof PVC differ?",
-    a: "Breathable shade cloth allows air and rain to pass through, while a suitable PVC-coated cover can provide rain protection when the design includes an appropriate slope and drainage path. Ask for the exact product specification, warranty and care instructions before choosing.",
+    q: "What is the difference between 90% shade net and a 100% waterproof cover?",
+    a: "90% describes the shade rating of a breathable net; it is not a waterproof rating and rain passes through. A 100% waterproof cover is a different fabric system, commonly PVC-coated, and needs a suitable slope and drainage path. Confirm the exact fabric specification, warranty and care instructions in the written quote.",
   },
   {
     q: "What factors affect prices in Kenya (across shades, fencing, gates & fabrication)?",

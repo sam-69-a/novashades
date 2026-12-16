@@ -10,12 +10,12 @@ export const articles: Article[] = [
   {
     slug: "hdpe-vs-waterproof-shade-fabric",
     category: "Materials",
-    title: "HDPE vs waterproof shade fabric: which should you choose?",
-    description: "Compare breathable HDPE shade cloth with waterproof PVC before choosing a car shade or canopy.",
+    title: "90% shade net vs 100% waterproof car shade: which should you choose?",
+    description: "Compare breathable 90% shade net with a waterproof cover before choosing a car shade in Kenya.",
     paragraphs: [
-      "HDPE shade cloth is a breathable knitted material. It reduces direct sun and lets air move through, but it does not keep rain out. It can suit parking areas where airflow and sun protection matter most.",
-      "PVC-coated fabric forms a waterproof membrane when it is correctly detailed. It needs a suitable frame, slope and drainage plan so rainwater does not collect on the cover.",
-      "The best choice depends on how the area is used, the local weather exposure, the design and the project budget. Ask for the material specification and warranty terms for the exact product being quoted.",
+      "A 90% shade rating describes how much sunlight a shade net is designed to block under its stated test conditions. It is not a waterproof rating. Breathable HDPE net lets air and rain pass through, which suits customers prioritising shade and airflow.",
+      "A 100% waterproof cover is a different fabric system, commonly PVC-coated, intended to shed rain. It needs a frame with suitable fall, tensioning and drainage so water does not pool. Ask the installer to identify the exact product rather than relying only on a percentage label.",
+      "On Nova's published cantilever and curved schedules, the waterproof-cover upgrade is priced separately for every bay count. Compare the two rates for your layout, then confirm the fabric specification, dimensions, site conditions, installation scope, transport, taxes and warranty in the written quotation.",
     ],
   },
   {
