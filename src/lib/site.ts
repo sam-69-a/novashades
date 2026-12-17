@@ -15,6 +15,14 @@ import svcStairs from "@/assets/svc-stairs.jpg";
 
 export const siteUrl = (import.meta.env.VITE_SITE_URL?.trim() || "https://novashades.lovable.app").replace(/\/+$/, "");
 
+export const defaultWhatsAppMessage = [
+  "Hello Nova Shades & Fabricators,",
+  "I found your website and would like a quotation.",
+  "Service I'm interested in:",
+  "My location:",
+  "Please let me know what measurements or site photos you need and the next steps. Thank you.",
+].join("\n");
+
 export const site = {
   name: "Nova Shades & Fabricators",
   shortName: "Nova Shades",
@@ -23,7 +31,7 @@ export const site = {
   phone: "0700 377 733",
   phoneHref: "tel:+254700377733",
   whatsapp: "254700377733",
-  whatsappHref: "https://wa.me/254700377733?text=Hello%20Nova%20Shades%2C%20I%27d%20like%20a%20quote.",
+  whatsappHref: `https://wa.me/254700377733?text=${encodeURIComponent(defaultWhatsAppMessage)}`,
   email: "novashades@gmail.com",
   city: "Kenya",
   address: "Serving clients across Kenya",

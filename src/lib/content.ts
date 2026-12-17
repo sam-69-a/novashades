@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { site as defaultSite } from "@/lib/site";
+import { defaultWhatsAppMessage, site as defaultSite } from "@/lib/site";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 
 const THEME_KEY = "nova_theme_v1";
@@ -37,7 +37,7 @@ export function whatsappOf(phone: string) {
   const intl = d.startsWith("0") ? `254${d.slice(1)}` : d;
   return {
     number: intl,
-    href: `https://wa.me/${intl}?text=${encodeURIComponent("Hello Nova Shades, I'd like a quote.")}`,
+    href: `https://wa.me/${intl}?text=${encodeURIComponent(defaultWhatsAppMessage)}`,
   };
 }
 
