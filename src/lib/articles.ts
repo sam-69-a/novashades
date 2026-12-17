@@ -41,14 +41,14 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: "cantilever-vs-standard-car-shades",
+    slug: "pyramid-vs-curved-cantilever-car-shades",
     category: "Design",
-    title: "Cantilever vs standard car shades",
-    description: "Compare a column-free cantilever layout with a conventional four-post shade.",
+    title: "Pyramid vs curved cantilever car shades",
+    description: "Compare Nova's pyramid cantilever design with its premium curved cantilever option.",
     paragraphs: [
-      "A standard four-post structure supports its roof with columns around the covered area. It is a straightforward layout where posts can be placed without blocking vehicle access.",
-      "A cantilever layout supports the cover from one side, leaving the front or side of a bay clear. It can be useful where columns would interfere with parking or circulation, but the foundations and frame need to suit the design loads.",
-      "The right option depends on the site plan, available foundation locations, access needs and budget. Confirm the clearances and support locations during a site assessment.",
+      "Both pyramid and curved car shades are cantilever designs, with their supporting posts arranged along one side to leave the opposite edge clear. The roof profile distinguishes the two options.",
+      "Pyramid is Nova's pyramid-roof cantilever profile. Curved is the premium design and has a higher published price for the same bay count and cover. The estimator and price tables show the 1–6 car schedules and the difference between 90% shade net and the 100% waterproof cover.",
+      "The right choice depends on the site's dimensions, post locations, access, preferred appearance and budget. Confirm the cover specification, clearances, foundations, drainage and installation scope in the written quote.",
     ],
   },
   {

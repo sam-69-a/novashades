@@ -1,5 +1,4 @@
 import svcCantilever from "@/assets/svc-cantilever.jpg";
-import svcStandard from "@/assets/svc-standard.jpg";
 import svcCurved from "@/assets/svc-curved.jpg";
 import svcTensile from "@/assets/svc-tensile.jpg";
 import svcPergola from "@/assets/svc-pergola.jpg";
@@ -41,7 +40,6 @@ export type Service = {
   info: string;
   image: string;
   unit: string;
-  from: number;
 };
 
 export const services: Service[] = [
@@ -51,20 +49,9 @@ export const services: Service[] = [
     name: "Pyramid Cantilever Car Shades",
     category: "shade",
     blurb: "A pyramid-roof cantilever profile with support posts along one side of the parking bays.",
-    info: "Pyramid is Nova's standard cantilever roof profile. Its published schedule covers 1 to 6 cars with either a breathable 90% shade net or a 100% waterproof cover. Confirm the exact fabric specification, dimensions and foundations in the quote.",
+    info: "Pyramid is Nova's pyramid-roof cantilever profile. Its published schedule covers 1 to 6 cars with either a breathable 90% shade net or a 100% waterproof cover. Confirm the exact fabric specification, dimensions and foundations in the quote.",
     image: svcCantilever,
     unit: "per car",
-    from: 120000,
-  },
-  {
-    slug: "standard",
-    name: "Standard Four-Post Car Shades",
-    category: "shade",
-    blurb: "A practical four-post layout for individual bays and shared parking rows.",
-    info: "The frame is supported near the corners of the covered area. Breathable shade net has a published starting rate of KSh 85,000 per bay; multi-bay layouts and waterproof covers need a project-specific quote. Confirm the exact shade rating in the written quotation.",
-    image: svcStandard,
-    unit: "per car",
-    from: 85000,
   },
   {
     slug: "curved",
@@ -74,17 +61,15 @@ export const services: Service[] = [
     info: "Curved is the premium cantilever design and is priced above the pyramid profile for matching bay counts and covers. Its published schedule covers 1 to 6 cars. A suitable fall and drainage plan is required, especially for waterproof cover; confirm fabric and site details before ordering.",
     image: svcCurved,
     unit: "per car",
-    from: 145000,
   },
   {
     slug: "tensile",
     name: "Tensile Fabric Structures",
     category: "shade",
     blurb: "Architectural sails and canopies for malls, hotels and institutions.",
-    info: "Tensioned fabric supported by masts and cables can cover larger or irregular parking areas. HDPE tensile shade starts from KSh 6,500 per m²; final price depends on span, fabric, foundations and site exposure.",
+    info: "Tensioned fabric supported by masts and cables can cover larger or irregular parking areas. Final price depends on span, fabric, foundations and site exposure.",
     image: svcTensile,
     unit: "per m2",
-    from: 6500,
   },
   {
     slug: "pergolas",
@@ -94,7 +79,6 @@ export const services: Service[] = [
     info: "Aluminium or timber pergolas with fixed slats or motorised louvers that tilt open and closed. Great for patios, roof terraces and outdoor lounges. Optional integrated LED lighting and rain sensors.",
     image: svcPergola,
     unit: "per m2",
-    from: 9500,
   },
   {
     slug: "walkways",
@@ -104,7 +88,6 @@ export const services: Service[] = [
     info: "Continuous covered walkways linking buildings on schools, hospitals and campuses. Curved polycarbonate or metal roofing on a steel frame. Rain-proof, well-drained and safe for high pedestrian traffic.",
     image: svcWalkway,
     unit: "per m",
-    from: 7500,
   },
   {
     slug: "pool",
@@ -114,7 +97,6 @@ export const services: Service[] = [
     info: "Triangular shade sails or fixed canopies over pools, decks and lounging areas. UV-stable HDPE fabric in warm resort colours. Anchored to walls, posts or existing structures.",
     image: svcPool,
     unit: "per m2",
-    from: 5500,
   },
 
   // Fencing
@@ -126,7 +108,6 @@ export const services: Service[] = [
     info: "358 mesh (3\" x 0.5\" x 8-gauge) panels that are almost impossible to climb or cut. Popular for residential estates, embassies, offices and sensitive installations.",
     image: svcClearview,
     unit: "per meter",
-    from: 4500,
   },
   {
     slug: "chainlink",
@@ -136,7 +117,6 @@ export const services: Service[] = [
     info: "Precast concrete posts set in concrete footings with galvanized chainlink mesh. Fast to install, low-cost and durable. Optional barbed wire top strands and razor coil.",
     image: svcChainlink,
     unit: "per meter",
-    from: 900,
   },
   {
     slug: "picket",
@@ -146,7 +126,6 @@ export const services: Service[] = [
     info: "Ornamental pickets with cast finials - classic or contemporary. Hand-welded in our workshop, primed, and finished in your chosen colour. Adds real curb appeal.",
     image: svcPicket,
     unit: "per meter",
-    from: 6500,
   },
 
   // Fabrication
@@ -158,7 +137,6 @@ export const services: Service[] = [
     info: "Sliding, swing and cantilever gates in steel, aluminium and steel-timber composite. Optional motorisation with remote, keypad and phone control. Custom designs - send us a sketch or Pinterest board.",
     image: svcGate,
     unit: "per m2",
-    from: 18000,
   },
   {
     slug: "doors",
@@ -168,7 +146,6 @@ export const services: Service[] = [
     info: "Pivot, French, sliding and reinforced security doors. Steel, aluminium or composite construction. Multi-point locking, with optional timber cladding.",
     image: svcDoor,
     unit: "per m2",
-    from: 15000,
   },
   {
     slug: "windows",
@@ -178,7 +155,6 @@ export const services: Service[] = [
     info: "Slim-line aluminium windows in casement, sliding, awning and fixed configurations. Tinted, laminated or double-glazed options.",
     image: svcWindow,
     unit: "per m2",
-    from: 12000,
   },
   {
     slug: "grills",
@@ -188,7 +164,6 @@ export const services: Service[] = [
     info: "Modern vertical-bar grills, forged mild-steel balustrades and welded metal handrails for balconies, staircases and mezzanines. Custom patterns fabricated and finished in the workshop.",
     image: svcGrill,
     unit: "per m2",
-    from: 8000,
   },
   {
     slug: "stairs",
@@ -198,7 +173,6 @@ export const services: Service[] = [
     info: "Straight, L-shape, U-shape, spiral and floating staircases fabricated in our workshop from structural steel and topped with oak, mahogany or engineered timber treads. Paired with matching metallic railings and forged steel balustrades. Ideal for maisonettes, apartments, showrooms and hotels where the staircase is being built new.",
     image: svcStairs,
     unit: "per flight",
-    from: 145000,
   },
   {
     slug: "stair-railings",
@@ -208,7 +182,6 @@ export const services: Service[] = [
     info: "For homes where the staircase is already cast in concrete or built in timber and all that is missing is the safety railing. We fabricate and install modern metallic railings in mild steel, wrought iron and forged patterns - custom-designed to match your interior.",
     image: svcGrill,
     unit: "per metre",
-    from: 6500,
   },
 ];
 
@@ -244,9 +217,15 @@ export const curvedPrices: CarPriceRow[] = [
   { cars: 6, size: "18.0m x 5.5m", hdpe: 615000, pvc: 830000 },
 ];
 
-/** Current website starting rates used by the car-shade estimator (KES). */
-export const standardShadeStartingPricePerBay = services.find((service) => service.slug === "standard")!.from;
-export const tensileShadeStartingPricePerSqm = services.find((service) => service.slug === "tensile")!.from;
+/** Starting rates for shade services that do not have a per-bay price table (KES). */
+export const additionalShadeServiceRates = {
+  pergolas: 9500,
+  walkways: 7500,
+  pool: 5500,
+};
+
+/** Tensile shade starting rate per square metre (KES). */
+export const tensileShadeStartingPricePerSqm = 6500;
 
 export const carShadeMaterials = [
   { id: "hdpe", name: "90% shade net · non-waterproof", note: "Breathable; lets rain through. Confirm the fabric's stated shade rating." },

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Section } from "@/components/site/Section";
-import { carShadeMaterials, siteUrl, standardShadeStartingPricePerBay, tensileShadeStartingPricePerSqm } from "@/lib/site";
+import { carShadeMaterials, siteUrl } from "@/lib/site";
 import { useSiteContent } from "@/lib/content";
 import { usePrices } from "@/lib/prices";
 import { Calculator, MessageCircle, Phone, ArrowRight } from "lucide-react";
@@ -27,8 +27,7 @@ export const Route = createFileRoute("/estimator")({
 type Mode = "shade" | "fencing" | "fabrication";
 
 const shadeTypes = [
-  { id: "standard", name: "Standard 4-post", hint: "Posts at the corners; breathable shade-net price starts per bay." },
-  { id: "pyramid", name: "Pyramid cantilever", hint: "Standard cantilever roof profile; published prices for 1–6 cars." },
+  { id: "pyramid", name: "Pyramid cantilever", hint: "Pyramid-roof cantilever profile; published prices for 1–6 cars." },
   { id: "curved", name: "Curved cantilever · premium", hint: "Premium arched cantilever profile; published prices for 1–6 cars." },
   { id: "tensile", name: "Tensile / sail canopy", hint: "Tensioned fabric; estimate by covered area." },
 ] as const;
@@ -84,17 +83,11 @@ function EstimatorPage() {
         pricingNote = shadeType === "curved"
           ? `Nova's published installed rate. Premium curved design: KSh ${designPremium.toLocaleString()} above pyramid for ${cars} car${cars === 1 ? "" : "s"} with this cover. ${coverNote}`
           : `Nova's published pyramid cantilever rate. Curved premium design: KSh ${designPremium.toLocaleString()} more for ${cars} car${cars === 1 ? "" : "s"} with this cover. ${coverNote}`;
-      } else if (shadeType === "standard" && materialId === "hdpe" && cars === 1) {
-        total = standardShadeStartingPricePerBay;
-        pricingNote = `Starting price for one standard bay; published from KSh ${standardShadeStartingPricePerBay.toLocaleString()}. Confirm the net's shade rating in your quote.`;
-        sizeLine = "1 bay · approx. 3.5m × 5.5m";
-      } else if (shadeType === "standard" && materialId === "hdpe") {
-        pricingNote = "Multi-bay standard layouts are quoted to their actual dimensions and support layout; request a custom quote.";
       } else if (shadeType === "tensile" && materialId === "hdpe") {
-        total = Math.ceil(area * tensileShadeStartingPricePerSqm / 1000) * 1000;
-        pricingNote = `Starting rate KSh ${tensileShadeStartingPricePerSqm.toLocaleString()} per m²; final fabric and structure specification affects the quote.`;
+        total = Math.ceil(area * prices.tensilePerSqm / 1000) * 1000;
+        pricingNote = `Starting rate KSh ${prices.tensilePerSqm.toLocaleString()} per m²; final fabric and structure specification affects the quote.`;
         sizeLine = `${shadeWidth}m × ${shadeLength}m · ${area.toFixed(1)} m²`;
-      } else if (shadeType === "standard" || shadeType === "tensile") {
+      } else if (shadeType === "tensile") {
         pricingNote = "A current public rate is not listed for this material and style combination. Request a custom quote.";
       }
       return {

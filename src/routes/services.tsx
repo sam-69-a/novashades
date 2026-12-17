@@ -1,8 +1,8 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, X, ShieldCheck } from "lucide-react";
 import { Section } from "@/components/site/Section";
-import { services, site, siteUrl, faqs, standardShadeStartingPricePerBay, tensileShadeStartingPricePerSqm, type ServiceCategory, type CarPriceRow } from "@/lib/site";
-import { usePrices } from "@/lib/prices";
+import { services, site, siteUrl, faqs, type ServiceCategory, type CarPriceRow } from "@/lib/site";
+import { getServiceStartingPrice, usePrices } from "@/lib/prices";
 
 const title = "Car Shades, Fencing, Gates, Stairs & Fabrication Services in Kenya | Nova Shades";
 const description = "Explore car shades, tensile structures, fencing, gates, doors, windows, stairs and balcony grills, with indicative starting prices for selected options.";
@@ -103,6 +103,7 @@ function ServicesPage() {
                     <div className="relative">
                       <h3 className="text-2xl font-bold">{s.name}</h3>
                       <p className="mt-2 text-muted-foreground">{s.blurb}</p>
+                      <p className="mt-3 font-display text-lg font-bold text-primary">From KSh {getServiceStartingPrice(s.slug, prices).toLocaleString()} <span className="font-sans text-sm font-normal text-muted-foreground">{s.unit}</span></p>
                       <p className="mt-3 text-sm leading-relaxed text-foreground/80">{s.info}</p>
                       <div className="mt-6 flex flex-wrap gap-3">
                         <Link to="/estimator" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:scale-[1.02] transition-transform">
@@ -125,7 +126,7 @@ function ServicesPage() {
       <Section
         eyebrow="Transparent pricing"
         title="Pyramid Cantilever Car Shade Prices"
-        description="Nova's standard cantilever design, with published installed prices for 1 to 6 cars. Compare the 90% breathable net with the 100% waterproof cover."
+        description="Nova's pyramid-profile cantilever design, with published installed prices for 1 to 6 cars. Compare the 90% breathable net with the 100% waterproof cover."
         className="border-t border-white/5"
       >
         <PriceTableCars rows={prices.pyramidCantilever} />
@@ -141,15 +142,17 @@ function ServicesPage() {
         <PriceTableCars rows={prices.curved} pyramidRows={prices.pyramidCantilever} />
       </Section>
 
-      <Section eyebrow="Other car-shade profiles" title="Standard, tensile and custom shade pricing" className="border-t border-white/5">
+      <Section eyebrow="Other shade services" title="Tensile, pergola, walkway and pool shade starting prices" className="border-t border-white/5">
         <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-card">
           <table className="w-full text-sm">
             <thead className="bg-white/5 text-left text-xs uppercase tracking-wider text-muted-foreground">
               <tr><th className="p-4">Structure</th><th className="p-4">Current price basis</th></tr>
             </thead>
             <tbody>
-              <tr className="border-t border-white/5"><td className="p-4 font-medium">Standard four-post</td><td className="p-4">Breathable shade net starts at KSh {standardShadeStartingPricePerBay.toLocaleString()} per bay. Multi-bay and waterproof-cover prices are confirmed by quote; verify the net's shade rating.</td></tr>
-              <tr className="border-t border-white/5"><td className="p-4 font-medium">Tensile / sail canopy</td><td className="p-4">HDPE starts at KSh {tensileShadeStartingPricePerSqm.toLocaleString()} per m²; final price depends on span, fabric and site requirements. Waterproof membrane options require a custom quote.</td></tr>
+              <tr className="border-t border-white/5"><td className="p-4 font-medium">Tensile / sail canopy</td><td className="p-4">From KSh {prices.tensilePerSqm.toLocaleString()} per m²; final price depends on span, fabric and site requirements. Waterproof membrane options require a custom quote.</td></tr>
+              <tr className="border-t border-white/5"><td className="p-4 font-medium">Pergolas & louvered roofs</td><td className="p-4">From KSh {prices.additionalShadeServices.pergolas.toLocaleString()} per m².</td></tr>
+              <tr className="border-t border-white/5"><td className="p-4 font-medium">Walkway canopies</td><td className="p-4">From KSh {prices.additionalShadeServices.walkways.toLocaleString()} per metre.</td></tr>
+              <tr className="border-t border-white/5"><td className="p-4 font-medium">Pool & patio shades</td><td className="p-4">From KSh {prices.additionalShadeServices.pool.toLocaleString()} per m².</td></tr>
               <tr className="border-t border-white/5"><td className="p-4 font-medium">Back-to-back, multi-row and decorative fascia</td><td className="p-4">Custom quote after dimensions, access and support locations are confirmed.</td></tr>
             </tbody>
           </table>
