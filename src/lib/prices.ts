@@ -68,9 +68,13 @@ export function usePrices() {
 
   useEffect(() => {
     let active = true;
+    let lastLoadAt = 0;
     const load = async () => {
       const supabase = getSupabaseBrowserClient();
       if (!supabase) return;
+      const now = Date.now();
+      if (now - lastLoadAt < 300) return;
+      lastLoadAt = now;
       const { data, error } = await supabase
         .from("site_config")
         .select("config")
@@ -81,11 +85,18 @@ export function usePrices() {
         setPrices(withPriceDefaults(config?.prices));
       }
     };
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") void load();
+    };
     void load();
     window.addEventListener("nova-site-content-updated", load);
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
     return () => {
       active = false;
       window.removeEventListener("nova-site-content-updated", load);
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
     };
   }, []);
 
