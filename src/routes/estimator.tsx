@@ -28,9 +28,8 @@ type Mode = "shade" | "fencing" | "fabrication";
 
 const shadeTypes = [
   { id: "standard", name: "Standard 4-post", hint: "Posts at the corners; breathable shade-net price starts per bay." },
-  { id: "cantilever", name: "Cantilever", hint: "Posts along one side keep the opposite edge clear; decorative panels can be custom quoted." },
-  { id: "curved", name: "Curved / arch", hint: "Arched roof profile; use the published curved-shade schedule." },
-  { id: "pyramid", name: "Pyramid / conic", hint: "Custom roof profile; price after site measurements." },
+  { id: "pyramid", name: "Pyramid cantilever", hint: "Standard cantilever roof profile; published prices for 1–6 cars." },
+  { id: "curved", name: "Curved cantilever · premium", hint: "Premium arched cantilever profile; published prices for 1–6 cars." },
   { id: "tensile", name: "Tensile / sail canopy", hint: "Tensioned fabric; estimate by covered area." },
 ] as const;
 
@@ -40,7 +39,7 @@ function EstimatorPage() {
   const [mode, setMode] = useState<Mode>("shade");
 
   const [cars, setCars] = useState(2);
-  const [shadeType, setShadeType] = useState("cantilever");
+  const [shadeType, setShadeType] = useState("pyramid");
   const [materialId, setMaterialId] = useState("hdpe");
   const [shadeWidth, setShadeWidth] = useState(3.5);
   const [shadeLength, setShadeLength] = useState(5.5);
@@ -65,20 +64,26 @@ function EstimatorPage() {
     if (mode === "shade") {
       const style = shadeTypes.find((item) => item.id === shadeType)!;
       const material = carShadeMaterials.find((item) => item.id === materialId)!;
-      const rows = shadeType === "curved" ? prices.curved : prices.cantilever;
+      const rows = shadeType === "curved" ? prices.curved : prices.pyramidCantilever;
       const row = rows.find((item) => item.cars === cars);
+      const pyramidRow = prices.pyramidCantilever.find((item) => item.cars === cars);
+      const curvedRow = prices.curved.find((item) => item.cars === cars);
       const area = shadeWidth * shadeLength;
       let total: number | null = null;
       let pricingNote = "Custom design; request a site-specific quote.";
       let sizeLine = `${cars} bay${cars === 1 ? "" : "s"}`;
 
-      if ((shadeType === "cantilever" || shadeType === "curved") && row) {
+      if ((shadeType === "pyramid" || shadeType === "curved") && row && pyramidRow && curvedRow) {
         total = materialId === "hdpe" ? row.hdpe : row.pvc;
         sizeLine = `${row.cars} bay${row.cars === 1 ? "" : "s"} · ${row.size}`;
         const coverPremium = row.pvc - row.hdpe;
-        pricingNote = materialId === "hdpe"
-          ? `Nova's published installed rate. The 100% waterproof cover is KSh ${coverPremium.toLocaleString()} more for this layout.`
-          : `Nova's published installed rate; KSh ${coverPremium.toLocaleString()} above the 90% shade-net option for this layout.`;
+        const designPremium = materialId === "hdpe" ? curvedRow.hdpe - pyramidRow.hdpe : curvedRow.pvc - pyramidRow.pvc;
+        const coverNote = materialId === "hdpe"
+          ? `The 100% waterproof cover is KSh ${coverPremium.toLocaleString()} more for this design.`
+          : `The 100% waterproof cover rate is KSh ${coverPremium.toLocaleString()} above the 90% shade-net rate for this design.`;
+        pricingNote = shadeType === "curved"
+          ? `Nova's published installed rate. Premium curved design: KSh ${designPremium.toLocaleString()} above pyramid for ${cars} car${cars === 1 ? "" : "s"} with this cover. ${coverNote}`
+          : `Nova's published pyramid cantilever rate. Curved premium design: KSh ${designPremium.toLocaleString()} more for ${cars} car${cars === 1 ? "" : "s"} with this cover. ${coverNote}`;
       } else if (shadeType === "standard" && materialId === "hdpe" && cars === 1) {
         total = standardShadeStartingPricePerBay;
         pricingNote = `Starting price for one standard bay; published from KSh ${standardShadeStartingPricePerBay.toLocaleString()}. Confirm the net's shade rating in your quote.`;

@@ -48,10 +48,10 @@ export const services: Service[] = [
   // Shades
   {
     slug: "cantilever",
-    name: "Cantilever Car Shades",
+    name: "Pyramid Cantilever Car Shades",
     category: "shade",
-    blurb: "A single-row profile with the supporting posts along one side of the parking bay.",
-    info: "Cantilever shades keep the opposite side of the bay clear of support posts. Choose a breathable 90% shade net or a 100% waterproof cover; final fabric specification, dimensions and foundations depend on the site.",
+    blurb: "A pyramid-roof cantilever profile with support posts along one side of the parking bays.",
+    info: "Pyramid is Nova's standard cantilever roof profile. Its published schedule covers 1 to 6 cars with either a breathable 90% shade net or a 100% waterproof cover. Confirm the exact fabric specification, dimensions and foundations in the quote.",
     image: svcCantilever,
     unit: "per car",
     from: 120000,
@@ -68,13 +68,13 @@ export const services: Service[] = [
   },
   {
     slug: "curved",
-    name: "Curved & Arched Car Shades",
+    name: "Curved Cantilever Car Shades",
     category: "shade",
-    blurb: "An arched roof profile, often selected for homes, apartments and business parking.",
-    info: "The curved frame changes the roof profile and needs a suitable fall and drainage plan. Published prices vary by bay count and between breathable 90% shade net and 100% waterproof cover; confirm fabric specification and site conditions before ordering.",
+    blurb: "A premium curved cantilever roof profile for homes, apartments and business parking.",
+    info: "Curved is the premium cantilever design and is priced above the pyramid profile for matching bay counts and covers. Its published schedule covers 1 to 6 cars. A suitable fall and drainage plan is required, especially for waterproof cover; confirm fabric and site details before ordering.",
     image: svcCurved,
     unit: "per car",
-    from: 140000,
+    from: 145000,
   },
   {
     slug: "tensile",
@@ -225,7 +225,7 @@ export type CarPriceRow = {
   pvc: number;
 };
 
-export const cantileverPrices: CarPriceRow[] = [
+export const pyramidCantileverPrices: CarPriceRow[] = [
   { cars: 1, size: "3.0m x 5.5m", hdpe: 120000, pvc: 165000 },
   { cars: 2, size: "6.0m x 5.5m", hdpe: 195000, pvc: 265000 },
   { cars: 3, size: "9.0m x 5.5m", hdpe: 275000, pvc: 370000 },
@@ -234,7 +234,7 @@ export const cantileverPrices: CarPriceRow[] = [
   { cars: 6, size: "18.0m x 5.5m", hdpe: 515000, pvc: 700000 },
 ];
 
-/** Curved car shades - higher due to pre-bent arches & advanced fabrication. */
+/** Premium curved cantilever car shades - published installed prices (KES). */
 export const curvedPrices: CarPriceRow[] = [
   { cars: 1, size: "3.0m x 5.5m", hdpe: 145000, pvc: 195000 },
   { cars: 2, size: "6.0m x 5.5m", hdpe: 235000, pvc: 315000 },

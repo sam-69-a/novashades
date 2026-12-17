@@ -121,24 +121,24 @@ function ServicesPage() {
         );
       })}
 
-      {/* Cantilever pricing table */}
+      {/* Pyramid cantilever pricing table */}
       <Section
         eyebrow="Transparent pricing"
-        title="Cantilever Car Shade Prices"
-        description="Nova's published installed prices for 1 to 6 bay cantilever shades. Compare the 90% breathable net with the 100% waterproof cover and see the added cover cost for each size."
+        title="Pyramid Cantilever Car Shade Prices"
+        description="Nova's standard cantilever design, with published installed prices for 1 to 6 cars. Compare the 90% breathable net with the 100% waterproof cover."
         className="border-t border-white/5"
       >
-        <PriceTableCars rows={prices.cantilever} />
+        <PriceTableCars rows={prices.pyramidCantilever} />
       </Section>
 
-      {/* Curved pricing table */}
+      {/* Premium curved cantilever pricing table */}
       <Section
         eyebrow="Premium curve"
-        title="Curved Car Shade Prices"
-        description="Nova's published installed prices by bay count and cover type, including the price difference between 90% shade net and the 100% waterproof cover. Confirm final dimensions, drainage and site conditions before ordering."
+        title="Curved Cantilever Car Shade Prices"
+        description="The curved cantilever is Nova's premium design and costs more than the matching pyramid design. Compare both cover prices and the curved-design premium for 1 to 6 cars."
         className="border-t border-white/5 bg-panel"
       >
-        <PriceTableCars rows={prices.curved} />
+        <PriceTableCars rows={prices.curved} pyramidRows={prices.pyramidCantilever} />
       </Section>
 
       <Section eyebrow="Other car-shade profiles" title="Standard, tensile and custom shade pricing" className="border-t border-white/5">
@@ -150,7 +150,7 @@ function ServicesPage() {
             <tbody>
               <tr className="border-t border-white/5"><td className="p-4 font-medium">Standard four-post</td><td className="p-4">Breathable shade net starts at KSh {standardShadeStartingPricePerBay.toLocaleString()} per bay. Multi-bay and waterproof-cover prices are confirmed by quote; verify the net's shade rating.</td></tr>
               <tr className="border-t border-white/5"><td className="p-4 font-medium">Tensile / sail canopy</td><td className="p-4">HDPE starts at KSh {tensileShadeStartingPricePerSqm.toLocaleString()} per m²; final price depends on span, fabric and site requirements. Waterproof membrane options require a custom quote.</td></tr>
-              <tr className="border-t border-white/5"><td className="p-4 font-medium">Pyramid / conic and back-to-back layouts</td><td className="p-4">Custom quote after dimensions, access and support locations are confirmed.</td></tr>
+              <tr className="border-t border-white/5"><td className="p-4 font-medium">Back-to-back, multi-row and decorative fascia</td><td className="p-4">Custom quote after dimensions, access and support locations are confirmed.</td></tr>
             </tbody>
           </table>
         </div>
@@ -217,11 +217,11 @@ function ServicesPage() {
   );
 }
 
-function PriceTableCars({ rows }: { rows: CarPriceRow[] }) {
+function PriceTableCars({ rows, pyramidRows }: { rows: CarPriceRow[]; pyramidRows?: CarPriceRow[] }) {
   return (
     <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-card">
       <div className="overflow-x-auto">
-      <table className="w-full min-w-[760px] text-sm">
+      <table className={`w-full ${pyramidRows ? "min-w-[980px]" : "min-w-[760px]"} text-sm`}>
         <thead className="bg-white/5 text-left text-xs uppercase tracking-wider text-muted-foreground">
           <tr>
             <th className="p-4">Bays</th>
@@ -229,6 +229,7 @@ function PriceTableCars({ rows }: { rows: CarPriceRow[] }) {
             <th className="p-4 text-right">90% shade net<br /><span className="font-normal normal-case">non-waterproof</span></th>
             <th className="p-4 text-right">100% waterproof cover</th>
             <th className="p-4 text-right">Waterproof upgrade</th>
+            {pyramidRows && <th className="p-4 text-right">Curved premium over pyramid<br /><span className="font-normal normal-case">90% net / waterproof cover</span></th>}
           </tr>
         </thead>
         <tbody>
@@ -239,6 +240,7 @@ function PriceTableCars({ rows }: { rows: CarPriceRow[] }) {
               <td className="p-4 text-right font-medium">KSh {r.hdpe.toLocaleString()}</td>
               <td className="p-4 text-right font-display font-bold text-primary">KSh {r.pvc.toLocaleString()}</td>
               <td className="p-4 text-right font-medium">+KSh {(r.pvc - r.hdpe).toLocaleString()}</td>
+              {pyramidRows && <td className="p-4 text-right font-medium">+KSh {(r.hdpe - pyramidRows.find((p) => p.cars === r.cars)!.hdpe).toLocaleString()} / +KSh {(r.pvc - pyramidRows.find((p) => p.cars === r.cars)!.pvc).toLocaleString()}</td>}
             </tr>
           ))}
         </tbody>

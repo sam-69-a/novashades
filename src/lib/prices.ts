@@ -1,5 +1,5 @@
 import {
-  cantileverPrices,
+  pyramidCantileverPrices,
   curvedPrices,
   fencingPriceByType,
   fabricationPriceByType,
@@ -8,7 +8,7 @@ import {
 /** Public price lists are read-only until a shared, authenticated CMS is configured. */
 export function usePrices() {
   return {
-    cantilever: cantileverPrices,
+    pyramidCantilever: pyramidCantileverPrices,
     curved: curvedPrices,
     fencing: fencingPriceByType,
     fabrication: fabricationPriceByType,
